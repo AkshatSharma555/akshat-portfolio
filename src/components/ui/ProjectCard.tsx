@@ -1,4 +1,3 @@
-import React from "react";
 import { motion } from "framer-motion";
 import { FiGithub, FiExternalLink, FiYoutube } from "react-icons/fi";
 import type { ProjectType } from "../../constants/projects";
