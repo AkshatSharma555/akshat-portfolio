@@ -16,10 +16,7 @@ export interface BentoProps {
   disableAnimations?: boolean;
   spotlightRadius?: number;
   particleCount?: number;
-  enableTilt?: boolean;
   glowColor?: string;
-  clickEffect?: boolean;
-  enableMagnetism?: boolean;
 }
 
 const DEFAULT_PARTICLE_COUNT = 12;
@@ -67,9 +64,6 @@ const ParticleCard: React.FC<{
   style?: React.CSSProperties;
   particleCount?: number;
   glowColor?: string;
-  enableTilt?: boolean;
-  clickEffect?: boolean;
-  enableMagnetism?: boolean;
 }> = ({
   children,
   className = '',
@@ -77,9 +71,6 @@ const ParticleCard: React.FC<{
   style,
   particleCount = DEFAULT_PARTICLE_COUNT,
   glowColor = DEFAULT_GLOW_COLOR,
-  enableTilt = true,
-  clickEffect = false,
-  enableMagnetism = false
 }) => {
   const cardRef = useRef<HTMLDivElement>(null);
   const particlesRef = useRef<HTMLDivElement[]>([]);
@@ -396,9 +387,6 @@ const MagicBento: React.FC<BentoProps> = ({
                   disableAnimations={shouldDisableAnimations}
                   particleCount={particleCount}
                   glowColor={glowColor}
-                  enableTilt={false} // Removed tilt for smoother SaaS feel
-                  clickEffect={false}
-                  enableMagnetism={false}
                 >
                   <div className="flex justify-between gap-3 relative mb-6">
                     <span className="font-bold tracking-wider text-blue-500 text-xs uppercase">{card.label}</span>
