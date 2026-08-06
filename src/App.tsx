@@ -3,7 +3,10 @@ import DotGrid from "./components/react-bits/DotGrid";
 import { Hero } from "./components/sections/Hero";
 import { TechStackMarquee } from "./components/ui/TechStackMarquee";
 import { About } from "./components/sections/About";
+import { Services } from "./components/sections/Services";
+import { Projects } from "./components/sections/Projects";
 import { useTheme } from "./hooks/useTheme";
+
 
 const App = () => {
   const { theme } = useTheme();
@@ -30,10 +33,8 @@ const App = () => {
         <Hero />
         <TechStackMarquee />
         <About />
-
-        <section className="h-[50vh] w-full flex items-center justify-center bg-muted/20">
-          <h2 className="text-3xl font-bold opacity-50">END OF ABOUT SECTION</h2>
-        </section>
+        <Services />
+        <Projects />
       </main>
     </div>
   );
