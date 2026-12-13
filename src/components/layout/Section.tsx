@@ -1,17 +1,13 @@
-import { cn } from "../../utils/cn";
+import type { ComponentProps } from "react";
+import { clsx } from "clsx";
+import { Container } from "./Container";
 
-type SectionProps = React.HTMLAttributes<HTMLElement>;
+type SectionProps = ComponentProps<"section"> & { id: string; contentClassName?: string };
 
-export const Section = ({ className, children, ...props }: SectionProps) => {
+export function Section({ className, contentClassName, children, ...props }: SectionProps) {
   return (
-    <section
-      className={cn(
-        "w-full py-20 md:py-32", // Consistent vertical spacing rhythm
-        className
-      )}
-      {...props}
-    >
-      {children}
+    <section tabIndex={-1} {...props} className={clsx("page-section", className)}>
+      <Container className={contentClassName}>{children}</Container>
     </section>
   );
-};
+}

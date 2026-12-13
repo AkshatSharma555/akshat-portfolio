@@ -194,6 +194,7 @@ const GlobalSpotlight: React.FC<{
     if (disableAnimations || !gridRef?.current || !enabled) return;
     const spotlight = document.createElement('div');
     spotlight.className = 'global-spotlight';
+    spotlight.setAttribute('aria-hidden', 'true');
     // Mix-blend-mode removed so it works beautifully in light mode without hiding text
     spotlight.style.cssText = `
       position: fixed;
@@ -207,7 +208,7 @@ const GlobalSpotlight: React.FC<{
         rgba(${glowColor}, 0.01) 40%,
         transparent 60%
       );
-      z-index: 200;
+      z-index: var(--layer-spotlight);
       opacity: 0;
       transform: translate(-50%, -50%);
     `;
@@ -223,7 +224,7 @@ const GlobalSpotlight: React.FC<{
       const cards = gridRef.current.querySelectorAll('.card');
 
       if (!mouseInside) {
-        gsap.to(spotlightRef.current, { opacity: 0, duration: 0.3 });
+        gsap.to(spotlightRef.current, { overwrite: 'auto', opacity: 0, duration: 0.3 });
         cards.forEach(card => {
           (card as HTMLElement).style.setProperty('--glow-intensity', '0');
         });
@@ -251,23 +252,24 @@ const GlobalSpotlight: React.FC<{
         updateCardGlowProperties(cardElement, e.clientX, e.clientY, glowIntensity, spotlightRadius);
       });
 
-      gsap.to(spotlightRef.current, { left: e.clientX, top: e.clientY, duration: 0.1 });
+      gsap.to(spotlightRef.current, { overwrite: 'auto', left: e.clientX, top: e.clientY, duration: 0.1 });
 
       const targetOpacity = minDistance <= proximity ? 1 : minDistance <= fadeDistance ? ((fadeDistance - minDistance) / (fadeDistance - proximity)) : 0;
-      gsap.to(spotlightRef.current, { opacity: targetOpacity, duration: 0.2 });
+      gsap.to(spotlightRef.current, { overwrite: 'auto', opacity: targetOpacity, duration: 0.2 });
     };
 
     const handleMouseLeave = () => {
       gridRef.current?.querySelectorAll('.card').forEach(card => {
         (card as HTMLElement).style.setProperty('--glow-intensity', '0');
       });
-      if (spotlightRef.current) gsap.to(spotlightRef.current, { opacity: 0, duration: 0.3 });
+      if (spotlightRef.current) gsap.to(spotlightRef.current, { overwrite: 'auto', opacity: 0, duration: 0.3 });
     };
 
     document.addEventListener('mousemove', handleMouseMove);
     document.addEventListener('mouseleave', handleMouseLeave);
 
     return () => {
+      handleMouseLeave();
       gsap.killTweensOf(spotlight);
       document.removeEventListener('mousemove', handleMouseMove);
       document.removeEventListener('mouseleave', handleMouseLeave);
@@ -366,10 +368,9 @@ const MagicBento: React.FC<BentoProps> = ({
       
       <BentoCardGrid gridRef={gridRef}>
         {/* 🔥 Standard Equal 3-Column Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full max-w-full">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 w-full max-w-full">
           {cards.map((card, index) => {
-            // Theme specific classes added: bg-white for light, bg-[#0a0a0a] for dark
-            const baseClassName = `card flex flex-col justify-between relative p-6 lg:p-8 rounded-[24px] border border-black/10 dark:border-white/10 font-light overflow-hidden transition-all duration-300 ease-in-out bg-white dark:bg-[#0a0a0a] shadow-sm dark:shadow-none hover:-translate-y-1 ${
+            const baseClassName = `card surface-card flex flex-col justify-between relative p-5 xl:p-7 overflow-hidden ${
               enableBorderGlow ? 'card--border-glow' : ''
             }`;
             
@@ -391,13 +392,13 @@ const MagicBento: React.FC<BentoProps> = ({
                   glowColor={glowColor}
                 >
                   <div className="flex justify-between gap-3 relative mb-6">
-                    <span className="font-bold tracking-wider text-blue-500 text-xs uppercase">{card.label}</span>
+                    <span className="label">{card.label}</span>
                   </div>
                   <div className="flex flex-col relative">
-                    <h3 className="font-semibold text-xl lg:text-2xl m-0 mb-3 tracking-tight text-foreground">
+                    <h3 className="type-card mb-2">
                       {card.title}
                     </h3>
-                    <p className="text-sm lg:text-[15px] leading-relaxed text-muted-foreground">
+                    <p className="support">
                       {card.description}
                     </p>
                   </div>
@@ -408,13 +409,13 @@ const MagicBento: React.FC<BentoProps> = ({
             return (
               <div key={index} className={baseClassName} style={cardStyle}>
                 <div className="flex justify-between gap-3 relative mb-6">
-                  <span className="font-bold tracking-wider text-blue-500 text-xs uppercase">{card.label}</span>
+                  <span className="label">{card.label}</span>
                 </div>
                 <div className="flex flex-col relative">
-                  <h3 className="font-semibold text-xl lg:text-2xl m-0 mb-3 tracking-tight text-foreground">
+                  <h3 className="type-card mb-2">
                     {card.title}
                   </h3>
-                  <p className="text-sm lg:text-[15px] leading-relaxed text-muted-foreground">
+                  <p className="support">
                     {card.description}
                   </p>
                 </div>

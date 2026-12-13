@@ -1,5 +1,11 @@
 # Project status
 
+## Batch 02 • 13 December 2026
+
+Shared system implemented on feat/phase-02-design-system from 61e5aff. Typecheck, lint, 18 tests, production build and both audits pass. See [Batch 02 report](reports/BATCH_02_DESIGN_SYSTEM_REPORT.md) for QA, limitations and handoff. The earlier public assets, profile data, package files and theme storage logic are unchanged. No production operations. Await explicit approval before Batch 03.
+
+## Previous checkpoints
+
 ## Batch 01 • 13 December 2026
 
 Stabilization implemented on fix/phase-01-stabilization. Baseline commit 70a0144 preserves both pre-existing project edits plus Batch 00 documentation. Local work only. TypeScript, production build, lint, 13 tests and both audits pass. See [Batch 01 evidence](reports/BATCH_01_STABILIZATION_REPORT.md) and [roadmap](UPGRADE_ROADMAP.md) for remaining owner assets and deferred work. Awaiting Batch 02 approval. No deployment.

@@ -1,5 +1,11 @@
 # Current architecture
 
+## Batch 02 • design integration
+
+App supplies the pause context, skip link and main landmark. useMotion.ts owns live media subscription, static-mode and shared reveal conventions. No package changes. Section wraps Container, while SectionHeading and utils/headingLabel adapt existing data. Native CTA links share button classes. Button and IconButton handle actions. Ambient controls decorative Framer loops. Follow [tokens and layout](DESIGN_SYSTEM.md), [motion](MOTION_SYSTEM.md) and [React Bits guidance](REACT_BITS_STRATEGY.md). Continue with the same ThemeProvider and content models.
+
+## Previous checkpoints
+
 ## Batch 01 • current implementation
 
 React 19.2.6, TS 6.0.3, Vite 8.4.2, Tailwind 3.4.19, PostCSS 8.5.35, ESLint 10.17.0 and typescript-eslint 8.75.0. Same npm SPA. React Router DOM removed after a repository search found no app usage. Use native fragments, config/nav.ts and scroll tracking. Navbar switches at 1024px. The mobile links form a nonmodal disclosure.

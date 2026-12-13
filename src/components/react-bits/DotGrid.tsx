@@ -67,6 +67,7 @@ const DotGrid: React.FC<DotGridProps> = ({
 }) => {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const invalidate = useRef<() => void>(() => {});
   const dotsRef = useRef<Dot[]>([]);
   const pointerRef = useRef({
     x: 0,
@@ -96,7 +97,7 @@ const DotGrid: React.FC<DotGridProps> = ({
     if (!wrap || !canvas) return;
 
     const { width, height } = wrap.getBoundingClientRect();
-    const dpr = window.devicePixelRatio || 1;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     canvas.width = width * dpr;
     canvas.height = height * dpr;
@@ -128,15 +129,17 @@ const DotGrid: React.FC<DotGridProps> = ({
     }
     gsap.killTweensOf(dotsRef.current);
     dotsRef.current = dots;
+    invalidate.current();
   }, [dotSize, gap]);
 
   useEffect(() => {
     if (!circlePath) return;
 
-    let rafId: number;
+    let rafId = 0;
     const proxSq = proximity * proximity;
 
     const draw = () => {
+      rafId = 0;
       const canvas = canvasRef.current;
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
@@ -169,11 +172,15 @@ const DotGrid: React.FC<DotGridProps> = ({
         ctx.restore();
       }
 
-      rafId = requestAnimationFrame(draw);
     };
 
-    draw();
+    // Batch all pointer and GSAP changes into a single frame and sleep while idle.
+    invalidate.current = () => {
+      if (!rafId) rafId = requestAnimationFrame(draw);
+    };
+    invalidate.current();
     return () => {
+      invalidate.current = () => {};
       cancelAnimationFrame(rafId);
       gsap.killTweensOf(dotsRef.current);
     };
@@ -220,6 +227,7 @@ const DotGrid: React.FC<DotGridProps> = ({
       const rect = canvasRef.current!.getBoundingClientRect();
       pr.x = e.clientX - rect.left;
       pr.y = e.clientY - rect.top;
+      invalidate.current();
 
       for (const dot of dotsRef.current) {
         const dist = Math.hypot(dot.cx - pr.x, dot.cy - pr.y);
@@ -229,9 +237,11 @@ const DotGrid: React.FC<DotGridProps> = ({
           const pushX = dot.cx - pr.x + vx * 0.005;
           const pushY = dot.cy - pr.y + vy * 0.005;
           gsap.to(dot, {
+            onUpdate: invalidate.current,
             inertia: { xOffset: pushX, yOffset: pushY, resistance },
             onComplete: () => {
               gsap.to(dot, {
+                onUpdate: invalidate.current,
                 xOffset: 0,
                 yOffset: 0,
                 duration: returnDuration,
@@ -245,6 +255,7 @@ const DotGrid: React.FC<DotGridProps> = ({
     };
 
     const onClick = (e: MouseEvent) => {
+      if (e.detail === 0) return;
       const rect = canvasRef.current!.getBoundingClientRect();
       const cx = e.clientX - rect.left;
       const cy = e.clientY - rect.top;
@@ -257,9 +268,11 @@ const DotGrid: React.FC<DotGridProps> = ({
           const pushX = (dot.cx - cx) * shockStrength * falloff;
           const pushY = (dot.cy - cy) * shockStrength * falloff;
           gsap.to(dot, {
+            onUpdate: invalidate.current,
             inertia: { xOffset: pushX, yOffset: pushY, resistance },
             onComplete: () => {
               gsap.to(dot, {
+                onUpdate: invalidate.current,
                 xOffset: 0,
                 yOffset: 0,
                 duration: returnDuration,

@@ -9,6 +9,10 @@ import { ProjectCard } from "./components/ui/ProjectCard";
 import { projectsData } from "./constants/projects";
 import html from "../index.html?raw";
 
+import { Button, IconButton } from "./components/ui/Button";
+import { headingLabel } from "./utils/headingLabel";
+import { SectionHeading } from "./components/ui/SectionHeading";
+
 beforeEach(() => {
   vi.stubGlobal("matchMedia", (media: string) => ({
     media, matches: false, addEventListener() {}, removeEventListener() {},
@@ -149,4 +153,73 @@ it("keeps the retired host and unverified production metadata out of HTML", () =
   const page = new DOMParser().parseFromString(html, "text/html");
   expect(page.querySelector('link[rel="canonical"], meta[property$=":url"]')).toBeNull();
   expect(page.title).toContain("Akshat Sharma");
+});
+
+it("supports named icon buttons and suppresses disabled and busy actions", async () => {
+  const action = vi.fn();
+  const user = userEvent.setup();
+  render(<>
+    <Button onClick={action} disabled>Download</Button>
+    <Button loading variant="secondary" onClick={action}>Save</Button>
+    <IconButton aria-label="Next card" onClick={action}><span aria-hidden="true">+</span></IconButton>
+  </>);
+  await user.click(screen.getByRole("button", { name: "Download" }));
+  const busy = screen.getByRole("button", { name: "Save" });
+  expect(busy.getAttribute("aria-busy")).toBe("true");
+  await user.click(busy);
+  expect(action).not.toHaveBeenCalled();
+  await user.tab();
+  expect(document.activeElement).toBe(screen.getByRole("button", { name: "Next card" }));
+  await user.keyboard("{Enter}");
+  expect(action).toHaveBeenCalledOnce();
+});
+
+it("keeps heading semantics with and without supporting content", () => {
+  const view = render(<SectionHeading {...headingLabel("02 — Work")} title="Examples" description="Details" divider />);
+  expect(screen.getByRole("heading", { level: 2 }).textContent).toBe("Examples");
+  expect(screen.getByText("02")).toBeTruthy();
+  expect(screen.getByText("Details")).toBeTruthy();
+  view.rerender(<SectionHeading {...headingLabel("Work")} title="Examples" />);
+  expect(screen.queryByText("Details")).toBeNull();
+  expect(screen.queryByText("02")).toBeNull();
+  expect(screen.getByText("Work")).toBeTruthy();
+});
+
+it("makes the skip link the first keyboard destination and exposes three section headings", async () => {
+  app();
+  const user = userEvent.setup();
+  await user.tab();
+  const skip = screen.getByRole("link", { name: "Skip to content" });
+  expect(document.activeElement).toBe(skip);
+  expect(skip.getAttribute("href")).toBe("#" + screen.getByRole("main").id);
+  expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(3);
+});
+
+it("renders static, immediately readable content for reduced motion", () => {
+  vi.stubGlobal("matchMedia", (media: string) => ({
+    matches: media.includes("reduced-motion") || media.includes("pointer: fine"),
+    addEventListener() {}, removeEventListener() {},
+  }));
+  app();
+  expect(document.querySelector("canvas, .stack-track, .global-spotlight")).toBeNull();
+  expect(screen.getByText("SOFTWARE ENGINEER")).toBeTruthy();
+  expect(screen.queryByRole("button", { name: "Pause animations" })).toBeNull();
+  for (const title of screen.getAllByRole("heading")) {
+    expect(title.closest('[style*="opacity: 0"]')).toBeNull();
+  }
+  expect(within(screen.getByRole("group", { name: "Technology stack" })).getAllByText("React")).toHaveLength(1);
+});
+
+it("pauses animated content without losing the technology list or theme", async () => {
+  app();
+  const user = userEvent.setup();
+  const stack = screen.getByRole("group", { name: "Technology stack" });
+  expect(within(stack).getAllByRole("listitem")).toHaveLength(16);
+  await user.click(screen.getByRole("button", { name: "Pause animations" }));
+  expect(stack.querySelector(".stack-track")).toBeNull();
+  expect(within(stack).getAllByRole("listitem")).toHaveLength(16);
+  await user.click(themeButton());
+  expect(rootTheme().contains("light")).toBe(true);
+  await user.click(screen.getByRole("button", { name: "Resume animations" }));
+  expect(stack.querySelector(".stack-track")).toBeTruthy();
 });

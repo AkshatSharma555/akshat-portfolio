@@ -1,5 +1,13 @@
 # Design review
 
+## Batch 02 review • 13 December 2026
+
+[Design system](DESIGN_SYSTEM.md) supersedes the baseline palette and component guidance. Light supporting copy improved from 3.33:1 to 6.22:1 on the page. Default white-on-blue action contrast is 6.23:1 light and 5.56:1 dark. Browser-computed foreground, supporting copy, controls, tech chips and surface values were sampled at 1440px. Flat token measurements do not certify every composite state.
+
+The original portrait, orbital effects, numbered sections, marquee, engineering diagram and blue cues remain. All four section headings now share their left edge. Services and Projects share the heading and divider. The tablet hero height is capped relative to width. About is a semantic h2. Project cards show complete descriptions and stable image frames. The skip link, motion control and keyboard-accessible navigation are present. Continue physical-device, zoom, screen reader and sustained performance work before release.
+
+## Historical Batch 00
+
 Preserve the uppercase name, blue portrait, compact floating header, restrained borders, numbered sections and modular cards. The desktop hierarchy reads clearly. The largest improvements come from working destinations, readable secondary text and less competing motion.
 
 | Surface | Observation and direction | Owner input |

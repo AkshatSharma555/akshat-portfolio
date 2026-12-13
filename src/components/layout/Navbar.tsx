@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { Sun, Moon, Menu, X } from "lucide-react";
+import { useStaticMotion } from "../../hooks/useMotion";
+import { IconButton } from "../ui/Button";
+import { Sun, Moon, Menu, X, Pause, Play } from "lucide-react";
 import { motion } from "framer-motion";
 import PillNav from "../react-bits/PillNav";
 import { navLinks } from "../../config/nav";
@@ -24,7 +26,8 @@ function useActiveSection() {
   return active;
 }
 
-export const Navbar = () => {
+export const Navbar = ({ onToggleMotion }: { onToggleMotion?: () => void }) => {
+  const still = useStaticMotion();
   const { theme, toggleTheme } = useTheme();
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
@@ -39,7 +42,7 @@ export const Navbar = () => {
 
   return (
     <header
-      className="fixed top-6 inset-x-0 z-50 flex justify-center px-4 md:px-8 pointer-events-none"
+      className="fixed top-6 inset-x-0 layer-nav flex justify-center px-4 md:px-8 pointer-events-none"
       onBlur={event => {
         if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
       }}
@@ -50,35 +53,41 @@ export const Navbar = () => {
         }
       }}
     >
-      <nav aria-label="Main" className="pointer-events-auto flex items-center justify-between px-8 py-3.5 w-full max-w-6xl rounded-full bg-[#f5f5f7]/90 dark:bg-[#09090b]/90 backdrop-blur-lg border border-border shadow-sm transition-colors duration-300">
+      <nav aria-label="Main" className="pointer-events-auto flex items-center justify-between px-4 sm:px-7 py-2.5 w-full max-w-6xl rounded-full nav-glass backdrop-blur-lg border border-border">
         <a href="#home" onClick={() => setOpen(false)} className="font-extrabold tracking-tighter text-xl text-foreground">
           AKSHAT.
         </a>
         <div className="hidden lg:flex items-center">
           <PillNav items={navLinks} activeHref={active} />
         </div>
-        <div className="flex items-center gap-4">
-          <button onClick={toggleTheme} className="p-2.5 rounded-full hover:bg-muted text-foreground" aria-label="Toggle Theme">
+        <div className="flex items-center gap-1">
+          {onToggleMotion && (
+            <IconButton aria-label={still ? "Resume animations" : "Pause animations"}
+              title={still ? "Resume animations" : "Pause animations"} onClick={onToggleMotion}>
+              {still ? <Play size={17} /> : <Pause size={17} />}
+            </IconButton>
+          )}
+          <IconButton onClick={toggleTheme} aria-label="Toggle Theme">
             {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
-          </button>
-          <button
+          </IconButton>
+          <IconButton
             ref={toggle}
-            className="lg:hidden p-2 text-foreground"
+            className="lg:hidden"
             aria-label="Navigation menu"
             aria-controls="mobile-links"
             aria-expanded={open}
             onClick={() => setOpen(value => !value)}
           >
             {open ? <X size={20} /> : <Menu size={20} />}
-          </button>
+          </IconButton>
         </div>
         <div id="mobile-links" hidden={!open} className="absolute top-20 left-4 right-4 lg:hidden">
           {open && (
             <motion.ul
-              initial={window.matchMedia("(prefers-reduced-motion: reduce)").matches ? false : { opacity: 0, y: -12 }}
+              initial={still ? false : { opacity: 0, y: -12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.2 }}
-              className="rounded-2xl border border-border bg-background text-foreground shadow-xl p-4"
+              className="floating-panel text-foreground p-4"
             >
               {navLinks.map(link => (
                 <li key={link.href}>

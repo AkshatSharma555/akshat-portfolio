@@ -1,5 +1,15 @@
 # Issue register and delivery order
 
+## Batch 02 disposition
+
+- A10 foundation implemented. Semantic headings, skip link, focus, menu and controls, single accessible technology list. Continue assistive technology and zoom checks.
+- A11 foundation implemented. Semantic colors and verified flat text pairs. Recheck composites with each section change.
+- A12 shared motion policy, pause, visibility gates and event-driven drawing implemented. Device profiling remains a later gate.
+- A14 smaller JS and CSS relative to Batch 01. Keep image optimization in scope for Batch 05/14. A15 adds five behavior tests.
+- A16 tablet rhythm improved. Batch 03, after approval, focuses on landing composition, navigation and owner-approved positioning. Existing missing media and unverified destinations stay deferred. No new scope started.
+
+## Previous checkpoints
+
 ## Batch 01 disposition
 
 - Resolved in scope — A01 build, A02 advisory baseline, A03 published navigation, A04 work CTAs, A06 tablet/menu, A07 lint, A15 initial automated foundation.

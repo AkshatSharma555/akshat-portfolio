@@ -1,5 +1,6 @@
 'use client';
 import React, { useEffect, useRef } from 'react';
+import { useStaticMotion } from '../../hooks/useMotion';
 import { gsap } from 'gsap';
 
 export type PillNavItem = {
@@ -18,6 +19,7 @@ const PillNav: React.FC<PillNavProps> = ({
   activeHref,
   className = '',
 }) => {
+  const still = useStaticMotion();
   const circleRefs = useRef<Array<HTMLSpanElement | null>>([]);
   const tlRefs = useRef<Array<gsap.core.Timeline | null>>([]);
   const activeTweenRefs = useRef<Array<gsap.core.Tween | null>>([]);
@@ -84,7 +86,7 @@ const PillNav: React.FC<PillNavProps> = ({
     }
 
     const navItems = navItemsRef.current;
-    if (navItems && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (navItems && !still) {
       gsap.set(navItems, { width: 0, overflow: 'hidden' });
       gsap.to(navItems, {
         width: 'auto',
@@ -98,13 +100,16 @@ const PillNav: React.FC<PillNavProps> = ({
       window.removeEventListener('resize', onResize);
       timelines.forEach(timeline => timeline?.kill());
       tweens.forEach(tween => tween?.kill());
-      if (navItems) gsap.killTweensOf(navItems);
+      if (navItems) {
+        gsap.killTweensOf(navItems);
+        gsap.set(navItems, { clearProps: 'width,overflow' });
+      }
     };
-  }, [items]);
+  }, [items, still]);
 
   const handleEnter = (i: number) => {
     const tl = tlRefs.current[i];
-    if (!tl || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!tl || still) return;
     activeTweenRefs.current[i]?.kill();
     activeTweenRefs.current[i] = tl.tweenTo(tl.duration(), {
       duration: 0.3,
@@ -115,7 +120,7 @@ const PillNav: React.FC<PillNavProps> = ({
 
   const handleLeave = (i: number) => {
     const tl = tlRefs.current[i];
-    if (!tl || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!tl || still) return;
     activeTweenRefs.current[i]?.kill();
     activeTweenRefs.current[i] = tl.tweenTo(0, {
       duration: 0.2,
@@ -126,7 +131,7 @@ const PillNav: React.FC<PillNavProps> = ({
 
   return (
     <div className={`relative z-10 flex items-center ${className}`}>
-      <div ref={navItemsRef} className="relative items-center flex h-[36px]">
+      <div ref={navItemsRef} className="relative items-center flex h-[44px]">
         <ul className="list-none flex items-stretch m-0 p-0 h-full gap-2">
           {items.map((item, i) => {
             const isActive = activeHref === item.href;
@@ -137,7 +142,7 @@ const PillNav: React.FC<PillNavProps> = ({
                   aria-current={isActive ? 'location' : undefined}
                   href={item.href}
                   className={`relative overflow-hidden inline-flex items-center justify-center h-full no-underline rounded-full box-border font-medium text-[15px] transition-colors duration-300 whitespace-nowrap cursor-pointer px-5 ${
-                    isActive ? 'text-foreground font-semibold' : 'text-zinc-700 dark:text-muted-foreground dark:hover:text-foreground'
+                    isActive ? 'text-foreground font-semibold' : 'text-muted-foreground hover:text-foreground'
                   }`}
                   onMouseEnter={() => handleEnter(i)}
                   onMouseLeave={() => handleLeave(i)}

@@ -1,4 +1,13 @@
-# Decisions • Batch 00
+# Decisions
+
+## Batch 02 decisions • 13 December 2026
+
+- Keep electric blue #3b82f6 for decoration. Use separate foreground, focus and filled-action colors. Use a local system stack, since no Satoshi asset is supplied. Keep both palettes in CSS and map semantic colors in Tailwind 3.
+- Share only used primitives. Compose additive classes using the installed clsx. Pulling the existing conflict resolver into these primitives produced a 504.07 kB JS bundle. Keep utils/cn available for callers with real utility conflicts.
+- Retain native scroll snapping and focusable fragment destinations with a 104px offset. No evidence that a Lenis dependency is justified for current keyboard, touch or animation behavior. No packages changed.
+- Respect reduced motion at render time and provide a manual session pause. Keep hero and About content, project ordering and the existing imagery. No CMS abstraction or future section added.
+
+## Previous checkpoints
 
 ## Batch 01 decisions • 13 December 2026
 

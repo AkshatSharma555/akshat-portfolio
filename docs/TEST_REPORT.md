@@ -1,4 +1,41 @@
-# Batch 00 checks • 13 December 2026
+# Verification history
+
+## Batch 02 • 13 December 2026
+
+Verified clean fix/phase-01-stabilization at 61e5aff before branching. Baseline npm.cmd run typecheck, npm.cmd run lint, npm.cmd test (13), npm.cmd run build, npm.cmd audit, npm.cmd audit --omit=dev and git diff --check each exited 0.
+
+| Final command | Exit | Result |
+|---|---:|---|
+|npm.cmd run typecheck|0|No errors|
+|npm.cmd run lint|0|No errors or warnings|
+|npm.cmd test|0|18 passed, 0 failed in 7.98s|
+|npm.cmd run build|0|2185 modules, 1.81s Vite bundling|
+|npm.cmd audit|0|0 findings|
+|npm.cmd audit --omit=dev|0|0 findings|
+|git diff --check|0|No whitespace errors|
+
+Preserved the original 13 cases. Added disabled/busy/keyboard action variants, optional headings, keyboard skip and three h2 elements, static reduced motion and the pause/list/theme interaction. An intermediate Fast Refresh error was corrected by moving the label parser out of the component file. One initial new assertion counted React in project tags as well as the stack. Scoped it to the stack.
+
+### Chrome 159 • production preview
+
+npm.cmd run dev -- --host 127.0.0.1 --strictPort returned 1 because the checkout was already served on localhost:5173. Reused that process for development QA and left it running. It cached old Tailwind utilities. Moving important stacking and panel rules to the CSS component layer restored the nav above content (z-index 50 vs 10). A fresh npm.cmd run preview -- --host 127.0.0.1 --strictPort served dist on 4173. Temporary previews stopped via Ctrl+C (exit 1). Isolated headless Chrome, DPR 1, touch emulation below 1024px. Screenshots outside Git in the chat workspace. Both themes produced these CSS-pixel measurements.
+
+| Viewport | Document scroll width | Nav overflow | Left edge of h1 and all h2 | Next / Previous scrollLeft |
+|---|---:|---:|---:|---|
+|360×844|360|0|22|341 / 0|
+|390×844|390|0|23|367 / 0|
+|768×1024|753|0|46|384 / 0|
+|1024×900|1009|0|61|910 / 0|
+|1280×900|1265|0|77|Not sampled|
+|1440×900|1425|0|89|1272 / 0|
+
+No document overflow. The decorative orbit deliberately extends past the hero shell and clips within its section. No overflow measured in other section shells. Compared Batch 01 desktop, tablet and mobile screenshots. At 768 the revised hero leaves room for the technology strip. The full project text can make cards taller at intermediate widths.
+
+- Light persisted after reload. Tab exposed the skip link with a 3px outline. Enter moved focus to main. About, Services and both work links reached expected targets with 104px offset and active navigation. The narrow menu supported Tab, Escape, focus return and selection. All ten project titles matched original order and sampled action heights were at least 44px.
+- Desktop pointer input exercised the dark canvas. Hovering Services created eight particles and a visible spotlight. At 1440 and 390 pause removed the moving track and canvas. Live reduced-motion emulation showed zero browser animations, automatic scrolling and three visible section headings. Reduced-motion reload at 360 also showed zero animations. No captured console warnings/errors, exceptions or failed local requests.
+- See [contrast samples](DESIGN_SYSTEM.md) and [bundle sizes](reports/BATCH_02_DESIGN_SYSTEM_REPORT.md). No Lighthouse, physical-device, other browser engine, screen-reader, sustained frame-rate or full conformance claims.
+
+## Historical results
 
 ## Batch 01 • 13 December 2026
 

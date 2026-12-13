@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { MotionPaused, useMedia } from "./hooks/useMotion";
 import { Navbar } from "./components/layout/Navbar";
 import DotGrid from "./components/react-bits/DotGrid";
 import { Hero } from "./components/sections/Hero";
@@ -11,32 +13,38 @@ import { useTheme } from "./hooks/useTheme";
 const App = () => {
   const { theme } = useTheme();
 
+  const [paused, setPaused] = useState(false);
+  const reduced = useMedia("(prefers-reduced-motion: reduce)");
+  const fine = useMedia("(hover: hover) and (pointer: fine)");
   return (
-    <div className="relative min-h-screen w-full bg-background text-foreground transition-colors duration-300">
-      {theme === "dark" && (
-        <div className="fixed top-0 left-0 w-screen h-screen z-0 overflow-hidden pointer-events-none">
-          <DotGrid
-            dotSize={2}
-            gap={15}
-            baseColor="#27272a"
-            activeColor="#3b82f6"
-            proximity={120}
-            shockRadius={250}
-            shockStrength={3}
-          />
-        </div>
-      )}
+    <MotionPaused.Provider value={paused}>
+      <div data-paused={paused} className="relative min-h-screen w-full bg-background text-foreground">
+        <a className="skip btn btn-primary" href="#main">Skip to content</a>
+        {theme === "dark" && !reduced && !paused && fine && (
+          <div aria-hidden="true" className="fixed inset-0 layer-art overflow-hidden pointer-events-none">
+            <DotGrid
+              dotSize={2}
+              gap={15}
+              baseColor="#27272a"
+              activeColor="#3b82f6"
+              proximity={120}
+              shockRadius={250}
+              shockStrength={3}
+            />
+          </div>
+        )}
 
-      <Navbar />
+        <Navbar onToggleMotion={reduced ? undefined : () => setPaused(value => !value)} />
 
-      <main className="relative z-10 w-full flex flex-col items-center">
-        <Hero />
-        <TechStackMarquee />
-        <About />
-        <Services />
-        <Projects />
-      </main>
-    </div>
+        <main id="main" tabIndex={-1} className="relative layer-page w-full flex flex-col items-center">
+          <Hero />
+          <TechStackMarquee />
+          <About />
+          <Services />
+          <Projects />
+        </main>
+      </div>
+    </MotionPaused.Provider>
   );
 };
 

@@ -1,11 +1,11 @@
-import { motion } from "framer-motion";
+import { Ambient } from "./Ambient";
 import { HeroPortrait } from "./HeroPortrait";
 
 /* ==========================================
    SVG FILTER
 ========================================== */
 const SVGFilters = () => (
-  <svg className="hidden">
+  <svg aria-hidden="true" className="hidden">
     <defs>
       <filter id="neon-bloom" x="-50%" y="-50%" width="200%" height="200%">
         <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur1" />
@@ -28,7 +28,7 @@ const SVGFilters = () => (
 const GlowingRing = ({ size, duration, thickness = 2, reverse = false, color = "59, 130, 246" }: { size: string; duration: number; thickness?: number; reverse?: boolean; color?: string }) => (
   <div className="absolute flex items-center justify-center" style={{ width: size, height: size }}>
     <div className="absolute inset-0 rounded-full border border-blue-500/10 dark:border-white/5" />
-    <motion.div
+    <Ambient
       animate={{ rotate: reverse ? -360 : 360 }}
       transition={{ duration: duration, repeat: Infinity, ease: "linear" }}
       className="absolute inset-0 rounded-full"
@@ -45,13 +45,13 @@ const GlowingRing = ({ size, duration, thickness = 2, reverse = false, color = "
           filter: "url(#neon-bloom)", marginTop: `-${thickness}px`
         }}
       />
-    </motion.div>
+    </Ambient>
   </div>
 );
 
 const RingSystem = () => (
   <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10" style={{ perspective: "1500px" }}>
-    <motion.div
+    <Ambient
       // YAHAN CHANGE KIYA HAI: rotateX ko 15 aur rotateY ko -15 kiya hai.
       // Isse rings vertical (khadi) ho jayengi aur thoda sa premium 3D tilt aayega.
       initial={{ rotateX: 15, rotateY: -15, rotateZ: 0 }} 
@@ -63,7 +63,7 @@ const RingSystem = () => (
       <GlowingRing size="650px" duration={30} thickness={1} />
       <GlowingRing size="460px" duration={22} thickness={2} reverse={true} color="147, 197, 253" />
       <GlowingRing size="300px" duration={15} thickness={3} />
-    </motion.div>
+    </Ambient>
   </div>
 );
 
@@ -72,7 +72,7 @@ const RingSystem = () => (
 ========================================== */
 const GlassCodeCard = () => (
   <div className="absolute top-[25%] right-0 md:right-[5%] lg:right-[10%] z-20" style={{ perspective: "1000px" }}>
-    <motion.div
+    <Ambient
       animate={{ y: [-10, 10, -10] }}
       transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
       className="flex items-center justify-center rounded-2xl overflow-hidden relative group backdrop-blur-xl"
@@ -85,10 +85,10 @@ const GlassCodeCard = () => (
       }}
     >
       <div className="absolute inset-0 bg-blue-500/10 blur-xl opacity-50" />
-      <span className="relative text-4xl font-mono font-black text-transparent bg-clip-text bg-gradient-to-br from-blue-300 to-blue-600 dark:from-blue-200 dark:to-blue-500" style={{ filter: "drop-shadow(0 0 10px rgba(59,130,246,0.5))" }}>
+      <span aria-hidden="true" className="relative text-4xl font-mono font-black text-transparent bg-clip-text bg-gradient-to-br from-blue-300 to-blue-600 dark:from-blue-200 dark:to-blue-500" style={{ filter: "drop-shadow(0 0 10px rgba(59,130,246,0.5))" }}>
         {"</>"}
       </span>
-    </motion.div>
+    </Ambient>
   </div>
 );
 
@@ -96,7 +96,7 @@ const GlassCodeCard = () => (
    SPHERES COMPONENT
 ========================================== */
 const FloatingSphere = ({ size, delay, positionCSS, className }: { size: string; delay: number; positionCSS: React.CSSProperties; className: string }) => (
-  <motion.div
+  <Ambient
     animate={{ y: [-15, 15, -15] }}
     transition={{ duration: 7, delay, repeat: Infinity, ease: "easeInOut" }}
     className={`absolute rounded-full backdrop-blur-md ${className}`}
@@ -113,7 +113,7 @@ const FloatingSphere = ({ size, delay, positionCSS, className }: { size: string;
 ========================================== */
 export const HeroVisual = () => {
   return (
-    <div className="relative w-full h-full min-h-[60vh] md:min-h-[85vh] flex items-end justify-center pointer-events-none">
+    <div className="relative w-full h-full min-h-0 flex items-end justify-center pointer-events-none">
       <SVGFilters />
       
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[40%] w-[65%] aspect-square bg-blue-600/25 dark:bg-blue-500/20 rounded-full blur-[100px] z-0" />
