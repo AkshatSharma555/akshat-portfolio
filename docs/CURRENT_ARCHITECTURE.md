@@ -1,5 +1,13 @@
 # Current architecture
 
+## Batch 01 • current implementation
+
+React 19.2.6, TS 6.0.3, Vite 8.4.2, Tailwind 3.4.19, PostCSS 8.5.35, ESLint 10.17.0 and typescript-eslint 8.75.0. Same npm SPA. React Router DOM removed after a repository search found no app usage. Use native fragments, config/nav.ts and scroll tracking. Navbar switches at 1024px. The mobile links form a nonmodal disclosure.
+
+ThemeProvider.tsx owns state and layout synchronization. useTheme.ts exports the context, hook and type. A small guarded head script selects light before rendering. Invalid or unreadable storage defaults to dark. Project thumbnails are optional. No host configuration required. Use npm run typecheck and npm test alongside lint and build. See [test report](TEST_REPORT.md).
+
+## Historical Batch 00
+
 npm package-lock.json, private ESM package 0.0.0. Installed versions from npm ls --depth=0 follow.
 
 | Layer | Implementation |

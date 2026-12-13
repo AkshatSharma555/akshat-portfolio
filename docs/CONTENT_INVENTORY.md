@@ -22,3 +22,12 @@ Check repository visibility, LinkedIn access and Streamlit in a normal signed-ou
 Other assets in bytes include hero-portrait.png 300958, alternate hero-portrait01.png 299722, logo.svg 107614, favicon.svg 185079, engiverse.png 361116 and wordautomate.png 735541. HTML uses logo.svg rather than favicon.svg. No reference found to the alternate portrait. No resume.pdf or local Satoshi font.
 
 about.ts holds segmented copy, icons and stats. services.ts holds six label/title/description records. Workflow nodes, seven rotating roles, availability, hero copy, technologies and metadata remain embedded separately. Confirm current positioning, availability, location display, services, skills, public resume and contact channel. Owner-supplied GitHub, LinkedIn and LeetCode profiles have no dedicated links here. Treat the supplied coding snapshot as dated owner input requiring reconfirmation before publication. No profile document or new claims imported.
+
+## Batch 01 public action review
+
+Repeated anonymous HTTP 404 responses. Visibility or login restrictions remain possible. Public buttons hidden pending owner confirmation.
+
+- MCA Analyzer repository https://github.com/AkshatSharma555/mca-analyzer
+- MERN Authentication System post https://www.linkedin.com/posts/akshat-sharma-6664422b3_mern-nodejs-reactjs-activity-7367873102136934400
+
+WhatsApp Chat Analyzer returned 200 after three redirects with cookies enabled. Retained. Resume and eight missing previews remain owner assets. Planned image names are recorded above. No replacement URLs supplied.

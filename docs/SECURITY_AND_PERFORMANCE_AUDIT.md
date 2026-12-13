@@ -1,5 +1,15 @@
 # Security, performance and search
 
+## Batch 01 • 13 December 2026
+
+Fresh npm audit with dev dependencies reproduced 21 affected packages. Production-only audit returned two (one high, one moderate), both removed with unused react-router-dom. Compatible npm audit fix --ignore-scripts updated the lock within declared ranges. No overrides or force. ESLint 10.17.0 now resolves cross-spawn 7.1.2 outside the reported 7.0.0–7.1.0 range. Vite 8.4.2, PostCSS 8.5.35 and typescript-eslint 8.75.0 also clear the reported ranges. Both audits returned zero after adding dev tests. This is registry evidence at audit time.
+
+Focused pattern scan of tracked source, public files, HTML and config found no matching credentials. Ignore rules now cover local env, credentials, coverage, temporary and browser artifacts with exceptions for example env files. No history-wide guarantee. The [Node release table](https://nodejs.org/en/about/previous-releases) lists 25 as EOL. Prefer an up-to-date 24 LTS patch for future local and CI validation. The installed 25.2.1 satisfies the locked package engine ranges and was left unchanged.
+
+Production JS 485.34 kB (161.83 gzip), CSS 39.71 (7.40), HTML 1.85 (0.69). Explicit cleanup now covers dot tweens, cursor blink, bento particles, spotlight and nav timelines. Broader motion, contrast and profiling remain open.
+
+## Historical Batch 00
+
 ## Confirmed dependency findings
 
 npm audit exited 1 with 21 affected package entries. The lockfile marks 19 as development dependencies. These are advisory counts by package, not demonstrated attack paths.
@@ -24,4 +34,4 @@ DotGrid schedules continuous canvas frames and global mouse/click handlers with 
 
 ## Search and deployment
 
-index.html sets lang, viewport, title “Akshat Sharma | Software Engineer”, description, author, keywords, dark theme-color, Open Graph and Twitter fields. Both preview images are empty. No canonical, robots.txt, sitemap or structured profile data. One hero h1, About styled div, Services and Projects h2, cards h3. Client-only initial body. Confirm canonical origin before adding preview artwork, crawl files and structured data. Metadata host codewithakshat.me failed local DNS. Verify Vercel root, SPA rewrite, real missing-file responses, branded 404 and headers before release. No production state inferred.
+index.html sets lang, viewport, title “Akshat Sharma | Software Engineer”, description, author, keywords, dark theme-color, Open Graph and Twitter fields. Both preview images are empty. No canonical, robots.txt, sitemap or structured profile data. One hero h1, About styled div, Services and Projects h2, cards h3. Client-only initial body. Confirm canonical origin before adding preview artwork, crawl files and structured data. Retired metadata host codewithakshat.me failed local DNS. Verify Vercel root, SPA rewrite, real missing-file responses, branded 404 and headers before release. No production state inferred.

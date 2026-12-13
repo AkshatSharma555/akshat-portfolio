@@ -9,7 +9,7 @@ export interface ProjectType {
   title: string;
   badge?: string; 
   description: string;
-  thumbnail: string; 
+  thumbnail?: string;
   techStack: string[];
   links: {
     github?: string;
@@ -49,7 +49,6 @@ export const projectsData: ProjectType[] = [
     title: "Smart Vault OS",
     badge: "Hardware + IoT",
     description: "An AI-powered IoT security system featuring remote unlocking, biometric authentication, and real-time Telegram threat alerts integrated via ESP32.",
-    thumbnail: "/images/projects/smart-vault.png",
     techStack: ["ESP32", "Firebase", "Node.js", "React.js", "Telegram API"],
     links: {
       github: "https://github.com/AkshatSharma555/smart-vault-system",
@@ -61,7 +60,6 @@ export const projectsData: ProjectType[] = [
     title: "WhatsApp Chat Analyzer",
     badge: "Data Science & NLP",
     description: "A privacy-focused analytics dashboard that uses Python, NLP, and data visualization to extract insights, sentiment trends, and activity patterns from exported WhatsApp chats.",
-    thumbnail: "/images/projects/whatsapp-analyzer.png",
     techStack: ["Python", "Streamlit", "NLP", "Data Visualization"],
     links: {
       github: "https://github.com/AkshatSharma555/whatsapp-chat-analyzer",
@@ -73,7 +71,6 @@ export const projectsData: ProjectType[] = [
     title: "AI Resume Builder",
     badge: "AI Utility",
     description: "A full-stack MERN application that helps users generate ATS-friendly resumes using AI-assisted content generation, with instant PDF export and a clean, intuitive UI.",
-    thumbnail: "/images/projects/ai-resume.png",
     techStack: ["MERN Stack", "AI Integration", "PDF Parsing"],
     links: {
       github: "https://github.com/AkshatSharma555/ai-resume-builder",
@@ -85,7 +82,6 @@ export const projectsData: ProjectType[] = [
     title: "My Estate Portal",
     badge: "Full Stack Portal",
     description: "A modern real estate portfolio management platform featuring a dynamic frontend, project showcases, and a secure admin panel for content management.",
-    thumbnail: "/images/projects/my-estate.png",
     techStack: ["MERN Stack", "Cloudinary", "Animated UI"],
     links: {
       github: "https://github.com/AkshatSharma555/my-estate-portal",
@@ -97,10 +93,8 @@ export const projectsData: ProjectType[] = [
     title: "MCA Analyzer",
     badge: "SIH Project (Round 1)",
     description: "An AI-powered web application developed for the Ministry of Corporate Affairs (MoCA) to analyze large volumes of public feedback on draft legislations using NLP.",
-    thumbnail: "/images/projects/mca-analyzer.png",
     techStack: ["AI", "NLP", "Data Analysis", "Dashboard Analytics"],
     links: {
-      github: "https://github.com/AkshatSharma555/mca-analyzer",
       video: "https://youtu.be/-Q39cIpNnV8"
     }
   },
@@ -109,7 +103,6 @@ export const projectsData: ProjectType[] = [
     title: "AI News Summarizer",
     badge: "1st Place Ideathon",
     description: "An AI-powered application that fetches top news articles, summarizes them using NLP models, performs sentiment analysis, and supports multilingual output.",
-    thumbnail: "/images/projects/ai-news.png",
     techStack: ["FastAPI", "React.js", "Python", "Machine Learning"],
     links: {
       github: "https://github.com/AkshatSharma555/AI-news-summarizer"
@@ -120,11 +113,9 @@ export const projectsData: ProjectType[] = [
     title: "MERN Authentication System",
     badge: "Production Backend",
     description: "A production-ready authentication system built using the MERN stack with JWT security, bcrypt hashing, and email verification. Currently integrated into EngiVerse.",
-    thumbnail: "/images/projects/mern-auth.png",
     techStack: ["React", "Node.js", "MongoDB", "JWT", "bcrypt"],
     links: {
-      github: "https://github.com/AkshatSharma555/mern-authentication-system",
-      live: "https://www.linkedin.com/posts/akshat-sharma-6664422b3_mern-nodejs-reactjs-activity-7367873102136934400"
+      github: "https://github.com/AkshatSharma555/mern-authentication-system"
     }
   },
   {
@@ -132,7 +123,6 @@ export const projectsData: ProjectType[] = [
     title: "JavaScript Mini-Projects",
     badge: "Frontend Core",
     description: "A collection of 17+ interactive frontend projects (Quiz Game, Expense Tracker, Drag & Drop, etc.) built using Vanilla JavaScript, HTML, and CSS.",
-    thumbnail: "/images/projects/js-mini.png",
     techStack: ["JavaScript", "HTML5", "CSS3", "DOM Manipulation"],
     links: {
       github: "https://github.com/AkshatSharma555/BasicProjects"

@@ -1,6 +1,6 @@
 import { cn } from "../../utils/cn";
 
-interface SectionProps extends React.HTMLAttributes<HTMLElement> {}
+type SectionProps = React.HTMLAttributes<HTMLElement>;
 
 export const Section = ({ className, children, ...props }: SectionProps) => {
   return (

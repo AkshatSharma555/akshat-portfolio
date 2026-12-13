@@ -4,7 +4,8 @@ import { servicesHeader, servicesData } from "../../constants/services";
 
 export const Services = () => {
   return (
-    <section className="relative w-full pt-10 pb-24 md:pt-16 md:pb-32 px-6 md:px-16 lg:px-24 flex justify-center z-10 overflow-hidden">
+    <section id="services" tabIndex={-1}
+      className="relative w-full pt-10 pb-24 md:pt-16 md:pb-32 px-6 md:px-16 lg:px-24 flex justify-center z-10 overflow-hidden">
       <div className="w-full max-w-[1400px] flex flex-col gap-10 md:gap-14">
         
         {/* ==========================================

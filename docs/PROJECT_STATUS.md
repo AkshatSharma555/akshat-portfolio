@@ -1,5 +1,11 @@
 # Project status
 
+## Batch 01 • 13 December 2026
+
+Stabilization implemented on fix/phase-01-stabilization. Baseline commit 70a0144 preserves both pre-existing project edits plus Batch 00 documentation. Local work only. TypeScript, production build, lint, 13 tests and both audits pass. See [Batch 01 evidence](reports/BATCH_01_STABILIZATION_REPORT.md) and [roadmap](UPGRADE_ROADMAP.md) for remaining owner assets and deferred work. Awaiting Batch 02 approval. No deployment.
+
+## Historical Batch 00
+
 Batch 00 audit completed 13 December 2026. Awaiting explicit approval for Batch 01. No implementation started. Release blocked by TS6133. ESLint and npm audit also fail. No test runner configured.
 
 Baseline main tracks origin/main at local f355df0, feat: add interactive projects showcase and refactor services layout. No fetch performed. Existing unstaged edits totaled 168 insertions and 74 deletions. Preserve both working blobs.

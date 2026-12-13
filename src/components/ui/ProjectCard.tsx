@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { FiGithub, FiExternalLink, FiYoutube, FiLayers } from "react-icons/fi";
 import type { ProjectType } from "../../constants/projects";
@@ -22,21 +22,21 @@ export const ProjectCard = ({ project, index }: { project: ProjectType; index: n
           </div>
         )}
 
-        {!imgError ? (
+        {project.thumbnail && !imgError ? (
           <img
             src={project.thumbnail}
-            alt={project.title}
+            loading="lazy"
+            alt={project.title + " preview"}
             onError={() => setImgError(true)}
             className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
           />
         ) : (
-          /* Clean Fallback UI jab tak screenshot add nahi hota */
           <div className="w-full h-full flex flex-col items-center justify-center gap-2.5 bg-gradient-to-br from-blue-500/10 via-transparent to-zinc-500/10 p-6 text-center">
             <div className="w-11 h-11 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-500">
               <FiLayers className="w-5 h-5" />
             </div>
             <span className="text-xs font-mono tracking-wider uppercase text-muted-foreground/70">
-              {project.id}
+              Preview unavailable
             </span>
           </div>
         )}
@@ -75,8 +75,9 @@ export const ProjectCard = ({ project, index }: { project: ProjectType; index: n
           {project.links.github && (
             <a
               href={project.links.github}
+              aria-label={"Code for " + project.title}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="flex items-center gap-1.5 text-xs font-semibold text-foreground hover:text-blue-500 transition-colors"
             >
               <FiGithub className="w-4 h-4" /> Code
@@ -85,8 +86,9 @@ export const ProjectCard = ({ project, index }: { project: ProjectType; index: n
           {project.links.live && (
             <a
               href={project.links.live}
+              aria-label={"Live Demo for " + project.title}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="flex items-center gap-1.5 text-xs font-semibold text-foreground hover:text-blue-500 transition-colors"
             >
               <FiExternalLink className="w-4 h-4" /> Live Demo
@@ -95,8 +97,9 @@ export const ProjectCard = ({ project, index }: { project: ProjectType; index: n
           {project.links.video && (
             <a
               href={project.links.video}
+              aria-label={"Demo Video for " + project.title}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="flex items-center gap-1.5 text-xs font-semibold text-foreground hover:text-red-500 transition-colors"
             >
               <FiYoutube className="w-4 h-4" /> Demo Video

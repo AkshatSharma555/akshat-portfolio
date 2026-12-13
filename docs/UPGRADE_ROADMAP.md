@@ -1,5 +1,14 @@
 # Issue register and delivery order
 
+## Batch 01 disposition
+
+- Resolved in scope — A01 build, A02 advisory baseline, A03 published navigation, A04 work CTAs, A06 tablet/menu, A07 lint, A15 initial automated foundation.
+- Mitigated pending owner assets — A05 resume hidden, A08 two unavailable links archived, A09 eight missing previews handled without requests.
+- Partial — A10 menu and external links improved, A11 storage handled, A12 navigation motion and cleanup, A13 retired domain removed, A14 lazy images and unused router removed, A17 ignore rules updated. Remaining work includes About heading, marquee, contrast, motion policy, domain selection, hosting verification, media optimization and LTS adoption.
+- A16 remains deferred. Batch 02 needs explicit approval. See [Batch 01 report](reports/BATCH_01_STABILIZATION_REPORT.md).
+
+## Historical Batch 00 register
+
 P0 is reserved for release blockers or severe security exposure. P1 covers major user or engineering failures, P2 quality and maintainability, P3 polish. Paths below use src/components for component names and src for config, constants and hooks. Numbers in the final column indicate suggested batches, not authorization.
 
 | ID | Priority / category | File and evidence | Recommended acceptance check or fix | Batch |

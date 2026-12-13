@@ -1,5 +1,37 @@
 # Batch 00 checks • 13 December 2026
 
+## Batch 01 • 13 December 2026
+
+| Command | Before | Final exit and result |
+|---|---|---|
+|npm.cmd run typecheck (tsc -b --force)|2 via local compiler|0|
+|npm.cmd run build|2, TS6133 reproduced|0, 2177 modules in 2.33 s|
+|npm.cmd run lint|1, 11 errors and 3 warnings reproduced|0, zero diagnostics|
+|npm.cmd test|No suite|0, 13 passed, 0 failed, 9.05 s|
+|npm.cmd audit --include=dev --json --fetch-retries=1|1, 21|0, zero findings|
+|npm.cmd audit --omit=dev --json --fetch-retries=1|1, two|0, zero findings|
+|git diff --check|One new trailing space during implementation|0 after cleanup|
+
+Vitest runs src/portfolio.test.tsx in jsdom. Covers application rendering, portrait and order, theme toggle and remount, invalid and denied storage, link targets, both project CTAs, menu keyboard and selection, absence of resume/contact actions, accessible optional external links, absent and broken images and retired metadata. First attempt failed in setup on Node's incomplete storage object. Bound the jsdom Storage implementation and reran successfully. Stubbed matchMedia, IntersectionObserver and canvas context in unit tests only.
+
+### Real browser regression
+
+Chrome 159.0.8154.58 headless via isolated debugging pipe. npm.cmd run dev -- --host 127.0.0.1 --strictPort for development smoke (1440, 390 and 768). npm.cmd run preview -- --host 127.0.0.1 --strictPort for production on port 4173. Both stopped intentionally with Ctrl+C (exit 1). Production measurements in CSS pixels were identical across dark and light, DPR 1.
+
+| Viewport | Document scroll width | Nav scroll / client |
+|---|---:|---|
+|1440×900|1425|1150 / 1150|
+|1280×900|1265|1150 / 1150|
+|768×1024|753|687 / 687|
+|390×844|390|356 / 356|
+|360×844|360|326 / 326|
+
+- Light persisted through reload. Tab and Enter activated About. Services, both work actions and mobile Projects reached matching fragments at 104px from the top with accurate current location. Across all three narrow widths, Tab reached About, Escape restored the toggle and selection closed the panel. Mobile list backgrounds computed opaque in both themes. Reduced-motion emulation gave auto scroll behavior for document and carousel.
+- Next and Previous moved 0 → 1257 → 0 at 1440 and 0 → 356 → 0 at 390. All ten titles in order. Image requests in these samples included the portrait and two real project images only. No PDF anchor. No captured runtime exceptions, console warnings/errors, failed requests or HTTP errors during final local smoke.
+- Compared screenshots with Batch 00. Original portrait and orbit styling remain. Tablet navigation no longer clips. Tablet portrait placement and light secondary contrast remain design work. Images stored separately in the chat workspace. No physical device, other engine, screen reader, full accessibility scan, memory benchmark or Lighthouse claims.
+
+## Historical Batch 00
+
 Windows 10.0.19045, Git 2.52.0.windows.1, Node v25.2.1, npm 11.20.0. Existing node_modules used. Scripts inspected first. No package installation or audit fix. Main f355df0 (2026-08-06) with unstaged Projects and ProjectCard changes.
 
 | PowerShell command | Exit | Observation |

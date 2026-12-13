@@ -11,7 +11,8 @@ export const Hero = () => {
   const containerRef = useRef<HTMLDivElement>(null);
 
   return (
-    <section className="relative w-full min-h-screen flex items-center justify-center pt-20 pb-10 px-6 md:px-16 lg:px-24 z-10 overflow-hidden">
+    <section id="home" tabIndex={-1}
+      className="relative w-full min-h-screen flex items-center justify-center pt-20 pb-10 px-6 md:px-16 lg:px-24 z-10 overflow-hidden">
       
       {/* MAIN GRID LAYOUT */}
       <div className="w-full max-w-[1400px] flex flex-col md:flex-row items-center justify-between gap-10 lg:gap-0 mt-8 md:mt-0">

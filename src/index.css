@@ -32,3 +32,19 @@
     transition: background-color 0.3s ease, color 0.3s ease; 
   }
 }
+html {
+  scroll-padding-top: 104px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+:is(button, a):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+nav li a:focus-visible {
+  outline-offset: -3px;
+}

@@ -1,6 +1,6 @@
 import { cn } from "../../utils/cn";
 
-interface ContainerProps extends React.HTMLAttributes<HTMLDivElement> {}
+type ContainerProps = React.HTMLAttributes<HTMLDivElement>;
 
 export const Container = ({ className, children, ...props }: ContainerProps) => {
   return (

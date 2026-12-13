@@ -1,5 +1,15 @@
 # Decisions • Batch 00
 
+## Batch 01 decisions • 13 December 2026
+
+- Owner retired codewithakshat.me. Keep the app domain-independent. Removed obsolete URL and blank image tags. Defer production URL, canonical, social images and sitemap until a domain is verified. No DNS or deployment work.
+- Keep native fragments. Remove unused router now and reconsider routing for case studies. Hide unavailable actions, retain archived links and planned destinations, use optional thumbnail data and keep the original ordered collection.
+- Use a nonmodal mobile disclosure and stable 104px anchor offset. Retain existing visual effects with targeted cleanup. Full motion policy follows in Batch 02.
+- Use Vitest 4.1.12 with Vite 8, jsdom 29.1.1 and Testing Library React 16.3.3, DOM 10.4.2 and user-event 14.6.15. Vitest 5 and jsdom 31 engine ranges exclude the installed Node 25. Tests explicitly bind jsdom storage because this Node version can supply an incomplete global shim. No new E2E dependency.
+- Keep local runtime unchanged. Recommend Node 24 LTS. Use the lockfile for repeatable installs and verify future dependency changes with both audits.
+
+## Historical Batch 00
+
 ## Established
 
 - Audit the local working tree including existing edits. Documentation only. Keep React, Vite, npm, TypeScript rules and existing dependencies intact.

@@ -25,7 +25,7 @@ const SVGFilters = () => (
 /* ==========================================
    Z-10: RINGS
 ========================================== */
-const GlowingRing = ({ size, duration, thickness = 2, reverse = false, color = "59, 130, 246" }: any) => (
+const GlowingRing = ({ size, duration, thickness = 2, reverse = false, color = "59, 130, 246" }: { size: string; duration: number; thickness?: number; reverse?: boolean; color?: string }) => (
   <div className="absolute flex items-center justify-center" style={{ width: size, height: size }}>
     <div className="absolute inset-0 rounded-full border border-blue-500/10 dark:border-white/5" />
     <motion.div
@@ -95,7 +95,7 @@ const GlassCodeCard = () => (
 /* ==========================================
    SPHERES COMPONENT
 ========================================== */
-const FloatingSphere = ({ size, delay, positionCSS, className }: any) => (
+const FloatingSphere = ({ size, delay, positionCSS, className }: { size: string; delay: number; positionCSS: React.CSSProperties; className: string }) => (
   <motion.div
     animate={{ y: [-15, 15, -15] }}
     transition={{ duration: 7, delay, repeat: Infinity, ease: "easeInOut" }}

@@ -1,7 +1,9 @@
+// Enable planned destinations only when their sections are published.
 export const navLinks = [
-  { name: "About", href: "#about" },
-  { name: "Skills", href: "#skills" },
-  { name: "Projects", href: "#projects" },
-  { name: "Experience", href: "#experience" },
-  { name: "Contact", href: "#contact" },
-];
+  { label: "About", href: "#about" },
+  { label: "Skills", href: "#skills", planned: true },
+  { label: "Services", href: "#services" },
+  { label: "Projects", href: "#projects" },
+  { label: "Experience", href: "#experience", planned: true },
+  { label: "Contact", href: "#contact", planned: true },
+].filter(link => !link.planned);

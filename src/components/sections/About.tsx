@@ -31,7 +31,7 @@ export const About = () => {
   const springY = useSpring(mouseY, { stiffness: 80, damping: 30 });
 
   return (
-    <section 
+    <section id="about" tabIndex={-1}
       onMouseMove={handleMouseMove}
       className="relative w-full py-24 md:py-32 px-6 md:px-16 lg:px-24 flex justify-center z-10 overflow-hidden"
     >
@@ -127,12 +127,12 @@ export const About = () => {
               transition={{ delay: 0.4 }}
               className="mt-4"
             >
-              <button className="group flex items-center gap-4 px-6 py-3 rounded-full bg-black/5 dark:bg-white/[0.03] border border-black/10 dark:border-white/10 hover:bg-black/10 dark:hover:bg-white/[0.08] transition-all duration-300 backdrop-blur-md">
+              <a href="#projects" className="group w-fit flex items-center gap-4 px-6 py-3 rounded-full bg-black/5 dark:bg-white/[0.03] border border-black/10 dark:border-white/10 hover:bg-black/10 dark:hover:bg-white/[0.08] transition-all duration-300 backdrop-blur-md">
                 <span className="text-sm font-semibold text-foreground">Explore My Work</span>
                 <div className="w-8 h-8 rounded-full bg-white dark:bg-white/10 flex items-center justify-center border border-black/10 dark:border-white/10 shadow-sm group-hover:bg-blue-500 group-hover:border-blue-500 transition-all duration-300">
                   <ArrowRight className="w-4 h-4 text-black dark:text-white group-hover:text-white" />
                 </div>
-              </button>
+              </a>
             </motion.div>
           </div>
 

@@ -34,13 +34,13 @@ export const Projects = () => {
     const step = window.innerWidth >= 1024 ? el.clientWidth + 24 : 340;
     el.scrollBy({
       left: direction === "left" ? -step : step,
-      behavior: "smooth",
+      behavior: "auto",
     });
   };
 
   return (
     <section
-      id="projects"
+      id="projects" tabIndex={-1}
       className="relative w-full py-20 md:py-28 px-6 md:px-16 lg:px-24 flex justify-center z-10 overflow-hidden"
     >
       <div className="w-full max-w-[1400px] flex flex-col gap-10 md:gap-12">
@@ -84,7 +84,7 @@ export const Projects = () => {
         <div
           ref={scrollRef}
           onScroll={updateScrollState}
-          className="flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth py-2 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+          className="flex gap-6 overflow-x-auto snap-x snap-mandatory motion-safe:scroll-smooth py-2 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
         >
           {projectsData.map((project, index) => (
             <ProjectCard key={project.id} project={project} index={index} />

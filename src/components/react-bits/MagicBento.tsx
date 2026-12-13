@@ -92,6 +92,7 @@ const ParticleCard: React.FC<{
     timeoutsRef.current.forEach(clearTimeout);
     timeoutsRef.current = [];
     particlesRef.current.forEach(particle => {
+      gsap.killTweensOf(particle);
       gsap.to(particle, {
         scale: 0,
         opacity: 0,
@@ -136,7 +137,7 @@ const ParticleCard: React.FC<{
       }, index * 100);
       timeoutsRef.current.push(timeoutId);
     });
-  }, [initializeParticles, glowColor]);
+  }, [initializeParticles]);
 
   useEffect(() => {
     if (disableAnimations || !cardRef.current) return;
@@ -267,6 +268,7 @@ const GlobalSpotlight: React.FC<{
     document.addEventListener('mouseleave', handleMouseLeave);
 
     return () => {
+      gsap.killTweensOf(spotlight);
       document.removeEventListener('mousemove', handleMouseMove);
       document.removeEventListener('mouseleave', handleMouseLeave);
       spotlightRef.current?.parentNode?.removeChild(spotlightRef.current);

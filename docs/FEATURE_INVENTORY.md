@@ -1,5 +1,11 @@
 # Feature inventory
 
+## Batch 01 • current changes
+
+Home, About, Services and Projects are reachable with fixed-header offsets. Both work CTAs lead to Projects. Future navigation entries remain unpublished. Contact and Resume are hidden. Mobile links close on selection, Escape, focus exit or desktop breakpoint change. Focus returns on Escape. Nav and carousel respect reduced-motion scrolling. All ten cards remain in order with two lazy previews, eight no-request fallbacks and 17 labeled external links. Theme selection tolerates denied storage.
+
+## Historical Batch 00
+
 | Surface | Present | Gaps |
 |---|---|---|
 |Shell|Fixed logo, desktop PillNav, theme toggle, Resume, animated mobile panel|Static About selection, unresolved links, missing PDF and menu semantics|
