@@ -1,0 +1,24 @@
+# Content and assets
+
+src/constants/projects.ts exports projectsHeader and ProjectType[] with required id, title, description, thumbnail, techStack and links object. Badge and github/live/video fields are optional. All ten records have distinct IDs, badges, descriptions and technology lists. No blank descriptions. Current summaries lack consistent individual contribution, architecture, tests and verified outcomes. Keep originals until approved.
+
+Public GET observations follow redirects. A 200 only establishes an HTTP response. A dash means omitted. Image names are relative to public/images/projects/.
+
+| Order and project | PNG | Code | Live | Video |
+|---|---|---|---|---|
+|1 EngiVerse – Unified Ecosystem|engiverse present|200|200|200|
+|2 WordAutomate|wordautomate present|200|200|—|
+|3 Smart Vault OS|smart-vault missing|200|—|200|
+|4 WhatsApp Chat Analyzer|whatsapp-analyzer missing|200|303 loop in curl|—|
+|5 AI Resume Builder|ai-resume missing|200|200|—|
+|6 My Estate Portal|my-estate missing|200|200|—|
+|7 MCA Analyzer|mca-analyzer missing|404|—|200|
+|8 AI News Summarizer|ai-news missing|200|—|—|
+|9 MERN Authentication System|mern-auth missing|200|LinkedIn post 404|—|
+|10 JavaScript Mini-Projects|js-mini missing|200|—|—|
+
+Check repository visibility, LinkedIn access and Streamlit in a normal signed-out session before replacing anything. A post is mislabeled Live Demo. Normalize React vs React.js and broad stack labels only after review. Verify SIH attribution, competition award, internship count, hackathon placement, integration and production claims with the owner.
+
+Other assets in bytes include hero-portrait.png 300958, alternate hero-portrait01.png 299722, logo.svg 107614, favicon.svg 185079, engiverse.png 361116 and wordautomate.png 735541. HTML uses logo.svg rather than favicon.svg. No reference found to the alternate portrait. No resume.pdf or local Satoshi font.
+
+about.ts holds segmented copy, icons and stats. services.ts holds six label/title/description records. Workflow nodes, seven rotating roles, availability, hero copy, technologies and metadata remain embedded separately. Confirm current positioning, availability, location display, services, skills, public resume and contact channel. Owner-supplied GitHub, LinkedIn and LeetCode profiles have no dedicated links here. Treat the supplied coding snapshot as dated owner input requiring reconfirmation before publication. No profile document or new claims imported.

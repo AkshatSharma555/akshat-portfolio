@@ -1,0 +1,17 @@
+# Current architecture
+
+npm package-lock.json, private ESM package 0.0.0. Installed versions from npm ls --depth=0 follow.
+
+| Layer | Implementation |
+|---|---|
+|Client|React and React DOM 19.2.6. Vite 8.0.14 with @vitejs/plugin-react 6.0.2. No Next.js, SSR or router mounted. react-router-dom 7.15.1 is installed but unreferenced.|
+|Compiler|TypeScript 6.0.3. Root references app (src, DOM, react-jsx) and node (vite.config.ts). Both ES2023, ESNext, bundler, noEmit, skipLibCheck, verbatimModuleSyntax, noUnusedLocals/Parameters, erasableSyntaxOnly and noFallthroughCasesInSwitch. No explicit strict field. Build info under node_modules/.tmp.|
+|Styles|Tailwind 3.4.19 class mode scans index and src. PostCSS 8.5.15 and Autoprefixer 10.5.0. Six CSS variables, navy shadows and shimmer. clsx 2.1.1 and tailwind-merge 3.6.0 support utils/cn.|
+|Interaction|framer-motion 12.40.0, GSAP 3.15.0 including InertiaPlugin, CSS and native scroll snapping. No Lenis or other smooth scroll library found. Document uses ordinary fragments.|
+|Icons and checks|lucide-react 1.17.0, react-icons 5.6.0. ESLint 10.4.0 flat TS/TSX rules with typescript-eslint 8.60.0, hooks and refresh. dist ignored.|
+
+index.html → src/main.tsx → StrictMode → ThemeProvider → App. The provider in hooks/useTheme.tsx casts localStorage.theme or defaults dark, then updates the html class and storage in an effect. HTML starts dark. A light-mode flash or storage exception is possible. No system preference or storage validation.
+
+App mounts a fixed dark-only DotGrid, layout/Navbar and main containing sections/Hero, ui/TechStackMarquee, sections/About, Services and Projects. See the feature inventory for children. Public files use root-relative paths. config/nav.ts supplies fragments. constants supplies about, services and projects. Only Projects defines a section ID. Layout wrappers Container and Section, utils/animations and SpotlightCard appear unused by this page. Review before removal.
+
+No required client environment variables, backend, auth, analytics SDK, form, API calls or database found. External integrations are outbound links. src/vercel.json contains a catch-all index rewrite. No root Vercel config found. Verify project root, build command, output and domain in hosting settings before relying on this rewrite. No hosting changes made.

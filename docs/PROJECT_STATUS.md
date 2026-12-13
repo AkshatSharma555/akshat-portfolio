@@ -1,0 +1,12 @@
+# Project status
+
+Batch 00 audit completed 13 December 2026. Awaiting explicit approval for Batch 01. No implementation started. Release blocked by TS6133. ESLint and npm audit also fail. No test runner configured.
+
+Baseline main tracks origin/main at local f355df0, feat: add interactive projects showcase and refactor services layout. No fetch performed. Existing unstaged edits totaled 168 insertions and 74 deletions. Preserve both working blobs.
+
+- src/components/sections/Projects.tsx — 8f3007f9fb561996bace5e7408550c8581495bb6
+- src/components/ui/ProjectCard.tsx — 8e3014cee00c41e41e8911bf04ec52ec7fc1bebe
+
+Only AGENTS.md and ten docs were added by the audit. No commits, branch changes, installs or deployments. Local server stopped. [Test evidence](TEST_REPORT.md) covers both themes and five widths. [Issue register](UPGRADE_ROADMAP.md) sets priorities.
+
+For Batch 01, recheck Git, agree the implementation branch and preserve local work. Resolve A01 and A07, triage A02, restore existing destinations and actions, address tablet navigation and menu accessibility, verify asset and domain gaps. Obtain decisions for unavailable content and dependency changes. Rerun checks and compare screenshots. Defer visual redesign and CMS.
