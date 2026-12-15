@@ -1,45 +1,22 @@
-import { metrics } from "./profile";
-import { Code2, Trophy, Zap} from 'lucide-react';
+export const academic = {
+  degree: "Bachelor of Engineering",
+  branch: "Information Technology",
+  institution: "SIES Graduate School of Technology",
+  location: "Navi Mumbai, India",
+  duration: "2023–2027",
+  cgpa: "9.575/10",
+} as const;
 
-/* ==========================================
-   ABOUT SECTION DATA (TOP LEFT)
-========================================== */
-export const aboutHeroData = {
-  badge: "01 — THE ENGINEER",
-  title: {
-    start: "I build\n",
-    highlight1: "scalable systems\n",
-    middle: "that solve\n",
-    highlight2: "real problems."
-  },
-  subtitle: {
-    start: "Turning ideas into high-performance digital\nproducts with ",
-    highlight1: "clean code",
-    middle: " and ",
-    highlight2: "smart architecture."
-  },
-  statsLabel: "FOCUSED ON IMPACT",
-  stats: [
-    {
-      id: "projects",
-      icon: Code2,
-      value: metrics.projects.value,
-      label: "Projects Built",
-      iconColor: "text-blue-500"
-    },
-    {
-      id: "hackathons",
-      icon: Trophy,
-      value: "Top 10",
-      label: "Hackathon Finalist",
-      iconColor: "text-gray-400"
-    },
-    {
-      id: "internships",
-      icon: Zap,
-      value: "4",
-      label: "Internships",
-      iconColor: "text-blue-500"
-    }
-  ]
-};
+export const about = {
+  badge: "01 — BEHIND THE CODE",
+  title: "An engineer by curiosity.",
+  emphasis: "A builder by choice.",
+  description: "A little about my journey, the way I think, and what drives me to build.",
+  journey: [
+    `I’m an ${academic.branch} engineering student. I started with Java and programming fundamentals, then moved into full-stack development, automation, AI-powered applications, and cloud technologies.`,
+    "I’m particularly interested in what happens beyond the interface, from backend architecture and databases to deployment and long-term maintainability.",
+  ],
+  focus: ["Scalable System Design", "Cloud & DevOps", "AI-powered Systems", "Backend Architecture"],
+  stages: ["Think", "Build", "Ship", "Improve"],
+  philosophy: "Understand the problem. Build thoughtfully. Deliver reliably. Improve continuously.",
+} as const;

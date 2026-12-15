@@ -1,5 +1,11 @@
 # Decisions
 
+## Batch 04 • 15 December 2026
+
+- Adopt [one primary owner per fact](CONTENT_ARCHITECTURE.md). Keep useful navigation, a curated marquee and project-specific technology tags. Reserve internship and hackathon details for their own batches.
+- Keep Skills badges visible even during fast scrolling. Use the existing heading reveal and leave the card contents static. Preserve MagicBento for Services and a smaller AS orbital diagram for About.
+- Limit the Projects edit to renumbering 03 to 04. No project records, assets or dependencies changed.
+
 ## Batch 03 • 15 December 2026
 
 - Keep the name, job headline and metric precision legible without animation. Use one typed landing profile and share the work CTA and project count with About. Preserve historical coding data separately.

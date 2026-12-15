@@ -1,5 +1,13 @@
 # Content and assets
 
+## Batch 04 • 15 December 2026
+
+The [ownership matrix](CONTENT_ARCHITECTURE.md) supersedes earlier placement notes. Hero retains the 700+ and 10+ milestones, profile actions and the sole resume and work CTAs. About owns the BE in Information Technology at SIES Graduate School of Technology, Navi Mumbai, India (2023–2027), 9.575/10 CGPA, personal journey, four current interests and the AS cycle.
+
+Skills contains Programming Languages (4), Frontend Engineering (6), Backend Engineering (6), Databases (4), AI & Intelligent Systems (4), Cloud & DevOps (6), Developer Toolkit (6), Computer Science Fundamentals (5). The curated 13-item marquee uses only catalog entries. Docker and Canva remain historical marquee entries. AWS appears as AWS Fundamentals in Skills. No extra proficiency claims.
+
+Reserved from the previous About snapshot for future owner review — 4 internships for Experience and Top 10 Hackathon Finalist for Achievements. Earlier System Visualization described architecture flowcharts. Multimedia described AI-assisted media generation and editing. Neither appears as a standalone service now. Keep the original ten projects and approved PDF unchanged.
+
 ## Batch 03 • 15 December 2026
 
 Use src/constants/profile.ts for Akshat Sharma’s public landing identity, Software Engineer & AI Builder headline, Mumbai location, collaboration badge, introduction, GitHub, LinkedIn, LeetCode, email, work action and metrics. The Hero displays **700+ DSA Problems**, **9.575/10 CGPA** and **10+ Projects**. About shares the project value and work destination. The DSA number is a milestone. Keep historical counts, breakdowns and rank separate until the owner supplies a dated Batch 07 update.

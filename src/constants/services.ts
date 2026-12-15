@@ -1,38 +1,44 @@
 export const servicesHeader = {
-  badge: "02 — WHAT I DO",
-  title: "End-to-End Product Engineering.",
-  description: "I cover every layer of your product—from scalable backend architectures and intelligent AI workflows to premium visual experiences."
+  badge: "03 — WHAT I DO",
+  title: "From ideas to real-world solutions.",
+  description: "Engineering capabilities focused on building useful, reliable and maintainable digital products.",
+};
+
+type Service = {
+  id: string;
+  title: string;
+  description: string;
 };
 
 export const servicesData = [
   {
-    label: "Full-Stack",
-    title: "Web Development",
-    description: "Responsive, high-performance web applications from ideation to production."
+    id: "product",
+    title: "Full-Stack Product Development",
+    description: "Turn product requirements into complete, usable web applications with thoughtful interfaces and reliable backend functionality.",
   },
   {
-    label: "Backend",
-    title: "Server & APIs",
-    description: "Secure, scalable server architectures and robust RESTful APIs."
+    id: "api",
+    title: "Backend & API Engineering",
+    description: "Build secure application logic, authentication workflows and structured APIs that support maintainable software systems.",
   },
   {
-    label: "AI Integration",
-    title: "Intelligent Workflows",
-    description: "Integrating LLMs and automating workflows to boost business efficiency."
+    id: "ai",
+    title: "AI-Powered Applications",
+    description: "Integrate intelligent features into practical products to improve user workflows and automate complex tasks.",
   },
   {
-    label: "Automation",
-    title: "Process Scripting",
-    description: "Streamlining repetitive workflows and large-scale data processing."
+    id: "automation",
+    title: "Workflow Automation",
+    description: "Reduce repetitive manual work through software-driven document processing, data handling and process automation.",
   },
   {
-    label: "Architecture",
-    title: "System Visualization",
-    description: "Translating complex architectures into clear system flowcharts."
+    id: "deployment",
+    title: "Cloud & Deployment",
+    description: "Take applications from local development to accessible hosted environments using appropriate deployment and development workflows.",
   },
   {
-    label: "Multimedia",
-    title: "AI-Driven Content",
-    description: "Generating and editing high-quality media for product branding."
-  }
-];
+    id: "architecture",
+    title: "System Design & Architecture",
+    description: "Break complex requirements into clear, modular and maintainable systems with thoughtfully organized application components.",
+  },
+] as const satisfies readonly Service[];

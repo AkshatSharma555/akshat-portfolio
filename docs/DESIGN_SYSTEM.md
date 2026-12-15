@@ -1,5 +1,9 @@
 # Portfolio design system
 
+## Batch 04 • 15 December 2026
+
+The landing keeps two compact metrics and a centered four-link desktop nav in a glass pill capped at 66rem. About uses an editorial narrative and academic panel paired with the AS cycle and focus list at 960px and above. Below 700px the focus precedes the cycle in one column. Skills uses one outlined surface with hairline divisions, wrapping badges and one, two and four columns at the base, 640px and 1200px. Service cards have separate surfaces, accent icon tiles and aligned titles in one, two or three columns. The shared heading provides consistent identity while each section uses its own composition.
+
 ## Batch 03 • 15 December 2026
 
 The floating glass header caps at 72rem. The shared shell holds a 52/48 content and portrait grid from 768px. Desktop navigation starts at 1024px. Below 768px the portrait appears first, the copy centers and the title flows inline. Below 375px the actions stack. No fixed hero height. Keep the semantic name in one h1, a persistent accent-ink profession, readable 55ch introduction (45ch on phones), 44px profile links, 46–48px CTAs and a three-item definition list. The landing name uses 3.35–6.35rem on the split layout and 2–4rem below 768px. The portrait keeps its intrinsic ratio, with a bottom fade and decorative orbit behind it.

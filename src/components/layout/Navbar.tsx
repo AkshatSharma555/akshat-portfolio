@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useStaticMotion } from "../../hooks/useMotion";
 import { profile } from "../../constants/profile";
-import { ResumeLink } from "../ui/HeroButtons";
 import { IconButton } from "../ui/Button";
 import { Sun, Moon, Menu, X, Pause, Play } from "lucide-react";
 import { motion } from "framer-motion";
@@ -72,7 +71,6 @@ export const Navbar = ({ onToggleMotion }: { onToggleMotion?: () => void }) => {
           <IconButton onClick={toggleTheme} aria-label="Toggle Theme">
             {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
           </IconButton>
-          <div className="hidden lg:block"><ResumeLink compact resume={profile.resume} /></div>
           <IconButton
             ref={toggle}
             className="lg:hidden"
@@ -104,10 +102,6 @@ export const Navbar = ({ onToggleMotion }: { onToggleMotion?: () => void }) => {
                   </a>
                 </li>
               ))}
-              {profile.resume && <li className="pt-2 border-t border-border"><ResumeLink resume={profile.resume} onClick={() => {
-                setOpen(false);
-                toggle.current?.focus();
-              }} /></li>}
             </motion.ul>
           )}
         </div>

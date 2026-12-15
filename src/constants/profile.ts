@@ -11,9 +11,8 @@ type Profile = {
   work: { label: string; href: string };
 };
 
-export const metrics = {
+export const heroMetrics = {
   dsa: { value: "700+", label: "DSA Problems" },
-  cgpa: { value: "9.575/10", label: "CGPA" },
   projects: { value: "10+", label: "Projects" },
 };
 

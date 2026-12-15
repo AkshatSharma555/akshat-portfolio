@@ -3,7 +3,7 @@ import { motion, useInView } from "framer-motion";
 import { Mail, MapPin } from "lucide-react";
 import { FaLinkedinIn } from "react-icons/fa";
 import { SiGithub, SiLeetcode } from "react-icons/si";
-import { metrics, profile } from "../../constants/profile";
+import { heroMetrics, profile } from "../../constants/profile";
 import { Section } from "../layout/Section";
 import ShinyText from "../react-bits/ShinyText";
 import { HeroButtons } from "../ui/HeroButtons";
@@ -57,7 +57,7 @@ export const Hero = () => {
         <HeroButtons />
         <ProfileLinks />
         <dl className="hero-metrics">
-          {Object.values(metrics).map(({ label, value }) => (
+          {Object.values(heroMetrics).map(({ label, value }) => (
             <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
           ))}
         </dl>

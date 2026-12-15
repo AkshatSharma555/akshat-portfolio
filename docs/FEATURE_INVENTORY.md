@@ -1,5 +1,11 @@
 # Feature inventory
 
+## Batch 04 • 15 December 2026
+
+The published sequence includes Home, technology strip, 01 About, 02 Skills, 03 Services and 04 Projects. The header exposes four section destinations plus the home wordmark. Resume and Explore My Work appear in Hero only. About groups the narrative, education, current focus and process. Skills displays all eight groups at once. Six MagicBento services describe outcomes. The shared theme, motion controls and project collection remain in place.
+
+## Historical checkpoints
+
 ## Batch 01 • current changes
 
 Home, About, Services and Projects are reachable with fixed-header offsets. Both work CTAs lead to Projects. Future navigation entries remain unpublished. Contact and Resume are hidden. Mobile links close on selection, Escape, focus exit or desktop breakpoint change. Focus returns on Escape. Nav and carousel respect reduced-motion scrolling. All ten cards remain in order with two lazy previews, eight no-request fallbacks and 17 labeled external links. Theme selection tolerates denied storage.

@@ -1,5 +1,9 @@
 # Current architecture
 
+## Batch 04 • 15 December 2026
+
+App mounts Skills between About and Services. src/config/nav.ts exposes the matching fragment. Shared Section and SectionHeading preserve offset, focus and hierarchy. src/constants/profile.ts owns heroMetrics and the approved download configuration. about.ts owns the academic record, journey, focus and process. skills.ts exports stable category IDs, names and items. The marquee selects catalog items via a typed icon lookup. Services maps the stable service IDs to icons and passes presentation-ready cards to MagicBento. See [content architecture](CONTENT_ARCHITECTURE.md).
+
 ## Batch 03 • 15 December 2026
 
 The typed profile and metrics in src/constants/profile.ts feed Navbar, Hero, HeroButtons, HeroPortrait and the existing About work link and project statistic. src/config/nav.ts filters planned destinations. Hero imports landing.css for the landing composition, floating header and marquee. TechStackMarquee retains the existing icon list and gives only one copy to assistive technology.

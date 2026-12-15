@@ -1,5 +1,9 @@
 # Issue register and delivery order
 
+## Batch 04 • 15 December 2026
+
+About, Technical Arsenal, Services and navigation changes delivered locally. Before Batch 05, request real screenshots for the eight missing previews, confirmed repository/demo/video URLs, and approved problem, role, architecture, implementation, testing, deployment and outcome notes per project. Preserve the ten-item sequence and missing-image fallbacks until approved. Reserve internships for Experience and the hackathon result for Achievements. No later batch work started.
+
 ## Batch 03 • 15 December 2026
 
 Landing composition, accessible profile actions, local resume, current shared metrics and responsive navigation are implemented. Keep detailed coding statistics deferred until Batch 07. Confirm the About narrative, existing stats, skills grouping, technology list and service descriptions with the owner before Batch 04. Preserve projects for Batch 05. Revisit native zoom and physical device coverage in QA. No subsequent batch has started.

@@ -4,7 +4,8 @@ import { gsap } from 'gsap';
 export interface BentoCardProps {
   title?: string;
   description?: string;
-  label?: string;
+  id: string;
+  icon?: React.ReactNode;
 }
 
 export interface BentoProps {
@@ -281,7 +282,7 @@ const GlobalSpotlight: React.FC<{
 };
 
 const BentoCardGrid: React.FC<{ children: React.ReactNode; gridRef?: React.RefObject<HTMLDivElement | null>; }> = ({ children, gridRef }) => (
-  <div className="bento-section w-full select-none relative" ref={gridRef}>
+  <div className="bento-section w-full relative" ref={gridRef}>
     {children}
   </div>
 );
@@ -367,10 +368,9 @@ const MagicBento: React.FC<BentoProps> = ({
       )}
       
       <BentoCardGrid gridRef={gridRef}>
-        {/* 🔥 Standard Equal 3-Column Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 w-full max-w-full">
-          {cards.map((card, index) => {
-            const baseClassName = `card surface-card flex flex-col justify-between relative p-5 xl:p-7 overflow-hidden ${
+          {cards.map(card => {
+            const baseClassName = `card surface-card flex flex-col relative p-5 xl:p-6 overflow-hidden ${
               enableBorderGlow ? 'card--border-glow' : ''
             }`;
             
@@ -381,45 +381,27 @@ const MagicBento: React.FC<BentoProps> = ({
               '--glow-radius': '250px'
             } as React.CSSProperties;
 
-            if (enableStars) {
-              return (
-                <ParticleCard
-                  key={index}
-                  className={baseClassName}
-                  style={cardStyle}
-                  disableAnimations={shouldDisableAnimations}
-                  particleCount={particleCount}
-                  glowColor={glowColor}
-                >
-                  <div className="flex justify-between gap-3 relative mb-6">
-                    <span className="label">{card.label}</span>
-                  </div>
-                  <div className="flex flex-col relative">
-                    <h3 className="type-card mb-2">
-                      {card.title}
-                    </h3>
-                    <p className="support">
-                      {card.description}
-                    </p>
-                  </div>
-                </ParticleCard>
-              );
-            }
-            
-            return (
-              <div key={index} className={baseClassName} style={cardStyle}>
-                <div className="flex justify-between gap-3 relative mb-6">
-                  <span className="label">{card.label}</span>
+            const content = (
+              <>
+                <div className="flex items-center gap-4 mb-4 md:min-h-[calc(var(--type-card)*2.5)]">
+                  {card.icon && (
+                    <span className="highlight bg-accent-subtle grid place-items-center rounded-xl w-11 h-11 shrink-0">
+                      {card.icon}
+                    </span>
+                  )}
+                  {card.title && <h3 className="type-card">{card.title}</h3>}
                 </div>
-                <div className="flex flex-col relative">
-                  <h3 className="type-card mb-2">
-                    {card.title}
-                  </h3>
-                  <p className="support">
-                    {card.description}
-                  </p>
-                </div>
-              </div>
+                {card.description && <p className="support">{card.description}</p>}
+              </>
+            );
+
+            return enableStars ? (
+              <ParticleCard key={card.id} className={baseClassName} style={cardStyle}
+                disableAnimations={shouldDisableAnimations} particleCount={particleCount} glowColor={glowColor}>
+                {content}
+              </ParticleCard>
+            ) : (
+              <div key={card.id} className={baseClassName} style={cardStyle}>{content}</div>
             );
           })}
         </div>

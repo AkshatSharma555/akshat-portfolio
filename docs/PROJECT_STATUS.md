@@ -1,5 +1,9 @@
 # Project status
 
+## Batch 04 • 15 December 2026
+
+Batch 04 implemented locally on feat/phase-04-about-skills-services from fa3d3a1. The landing actions have one home, About includes academics, Skills is published and six outcome-oriented services retain MagicBento. All 28 tests and both audits passed. See [Batch 04 evidence](reports/BATCH_04_ABOUT_SKILLS_SERVICES_REPORT.md) and the [content matrix](CONTENT_ARCHITECTURE.md). Await owner review before Batch 05. No production changes.
+
 ## Batch 03 • 15 December 2026
 
 Implemented locally on feat/phase-03-premium-landing from approved b1182ce. The owner explicitly approved the supplied resume for Git and public download. All 23 tests, typecheck, lint, build and both audits passed. See the [Batch 03 report](reports/BATCH_03_PREMIUM_LANDING_REPORT.md) for the responsive and download evidence, zoom limitation and handoff. No deployment. Await owner review and explicit approval before Batch 04.

@@ -1,11 +1,11 @@
 /* Keep the header aligned with the shared page shell. */
 .landing-header { top: clamp(.75rem, 2vw, 1.5rem); }
 .landing-nav {
-  width: min(72rem, 100% - 2 * var(--gutter));
+  width: min(66rem, 100% - 2 * var(--gutter));
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  padding: .55rem .7rem .55rem 1.65rem;
+  padding: .55rem 1rem .55rem 1.65rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
   backdrop-filter: blur(20px) saturate(1.25);
@@ -22,14 +22,6 @@
 }
 .wordmark span, .brand-stop { color: var(--accent); }
 .nav-tools { display: flex; align-items: center; justify-self: end; }
-.landing-nav .nav-resume {
-  margin-left: .6rem;
-  border-radius: var(--radius-pill);
-  background: var(--foreground);
-  color: var(--background);
-  font-size: .875rem;
-}
-.nav-resume:hover { background: var(--action); color: var(--on-action); }
 .nav-current, #mobile-links [aria-current] {
   background: var(--accent-subtle);
   color: var(--accent-ink);
@@ -104,14 +96,13 @@
   display: flex;
   margin-top: 1.1rem;
   padding-top: 1.2rem;
-  max-width: 30rem;
+  max-width: 24rem;
   border-top: 1px solid var(--border);
 }
-.hero-metrics div { display: flex; flex-direction: column-reverse; gap: .25rem; }
+.hero-metrics div { flex: 1; display: flex; flex-direction: column-reverse; gap: .25rem; }
 .hero-metrics div + div {
   border-left: 1px solid var(--border);
-  padding-left: clamp(1rem, 2.35vw, 2.5rem);
-  margin-left: clamp(1rem, 2.35vw, 2.5rem);
+  padding-left: clamp(2rem, 4vw, 4rem);
 }
 .hero-metrics dt { color: var(--muted-foreground); font-size: var(--type-meta); font-weight: 500; }
 .hero-metrics dd { font-weight: 700; line-height: 1.08; letter-spacing: -.04em; font-size: clamp(1.32rem, 2vw, 1.8rem); }
@@ -236,14 +227,13 @@
   .hero-actions { margin-top: 1.1rem; }
   .landing .hero-actions .btn { min-height: 46px; padding-inline: .7rem; font-size: .8125rem; gap: .38rem; }
   .hero-links { margin-top: .6rem; }
-  .hero-metrics { justify-content: space-evenly; margin: .7rem auto 0; padding-top: 1rem; }
+  .hero-metrics { max-width: 20rem; margin: .7rem auto 0; padding-top: 1rem; }
   .hero-metrics dt { font-size: .75rem; }
-  .hero-metrics div + div { margin-left: 0; padding-left: 5vw; }
+  .hero-metrics div + div { padding-left: 0; }
   .technology-band { padding-block: 1rem; }
 }
 @media (max-width: 374px) {
   .hero-actions .btn { flex: 1 1 100%; }
   .hero-links > span { margin: 0; padding-left: .4rem; font-size: .75rem; gap: .2rem; }
   .hero-metrics dd { font-size: 1.15rem; }
-  .hero-metrics div + div { padding-left: 3vw; }
 }

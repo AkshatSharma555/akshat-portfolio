@@ -1,5 +1,9 @@
 # Verification history
 
+## Batch 04 • 15 December 2026
+
+The clean fa3d3a1 baseline passed 23 tests. The final run passed 28. The obsolete About work CTA case was retired, other affected assertions were updated, and six new tests cover About exclusions, focus and cycle order, numbering and IDs, keyboard Skills navigation, the full taxonomy and service outcomes. Typecheck, lint, build, full and production-only audits and whitespace checks exited 0. See [Batch 04 evidence](reports/BATCH_04_ABOUT_SKILLS_SERVICES_REPORT.md) for measurements and limitations.
+
 ## Batch 03 • 15 December 2026
 
 From b1182ce on feat/phase-03-premium-landing, npm.cmd run typecheck, npm.cmd run lint, npm.cmd test (23/23), npm.cmd run build, npm.cmd audit, npm.cmd audit --omit=dev and git diff --check each exited 0. Both audits reported zero vulnerabilities. Five additional tests cover identity and milestones, safe public profiles and email, the three resume links, viewer behavior and accessible marquee copies. Existing coverage includes both work links, absent resume, reduced motion, keyboard menu behavior and theme persistence.

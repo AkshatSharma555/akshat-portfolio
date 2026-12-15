@@ -5,6 +5,7 @@ import DotGrid from "./components/react-bits/DotGrid";
 import { Hero } from "./components/sections/Hero";
 import { TechStackMarquee } from "./components/ui/TechStackMarquee";
 import { About } from "./components/sections/About";
+import { Skills } from "./components/sections/Skills";
 import { Services } from "./components/sections/Services";
 import { Projects } from "./components/sections/Projects";
 import { useTheme } from "./hooks/useTheme";
@@ -40,6 +41,7 @@ const App = () => {
           <Hero />
           <TechStackMarquee />
           <About />
+          <Skills />
           <Services />
           <Projects />
         </main>

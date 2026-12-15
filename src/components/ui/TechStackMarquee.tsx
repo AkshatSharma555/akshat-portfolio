@@ -1,34 +1,26 @@
 import { useRef } from "react";
 import { useInView } from "framer-motion";
 import { useStaticMotion } from "../../hooks/useMotion";
-import { 
-  SiReact, SiNodedotjs, SiExpress, SiMongodb, SiTypescript, 
-  SiDocker, SiMysql, SiGit, SiGithub, 
-  SiPostman, SiFigma, SiCanva, SiPython, SiTailwindcss 
-} from "react-icons/si";
-import { FaJava, FaAws } from "react-icons/fa";
+import { SiReact, SiNodedotjs, SiExpress, SiMongodb, SiTypescript, SiMysql,
+  SiGit, SiGithub, SiPostman, SiFigma, SiPython, SiTailwindcss } from "react-icons/si";
+import { FaJava } from "react-icons/fa";
+import type { IconType } from "react-icons";
+import { skills, type SkillName } from "../../constants/skills";
 
-/* ==========================================
-   TECHNOLOGY DATA LIST
-========================================== */
-const technologies = [
-  { name: "React", icon: SiReact },
-  { name: "Node.js", icon: SiNodedotjs },
-  { name: "Express.js", icon: SiExpress },
-  { name: "MongoDB", icon: SiMongodb },
-  { name: "Java", icon: FaJava },
-  { name: "TypeScript", icon: SiTypescript },
-  { name: "AWS", icon: FaAws },
-  { name: "Docker", icon: SiDocker },
-  { name: "MySQL", icon: SiMysql },
-  { name: "Git", icon: SiGit },
-  { name: "GitHub", icon: SiGithub },
-  { name: "Postman", icon: SiPostman },
-  { name: "Figma", icon: SiFigma },
-  { name: "Canva", icon: SiCanva },
-  { name: "Python", icon: SiPython },
-  { name: "Tailwind CSS", icon: SiTailwindcss },
-];
+// Only catalog entries with a selected icon appear in the landing preview.
+const preview: Partial<Record<SkillName, IconType>> = {
+  "React.js": SiReact, "Node.js": SiNodedotjs, "Express.js": SiExpress,
+  MongoDB: SiMongodb, Java: FaJava, TypeScript: SiTypescript, MySQL: SiMysql,
+  Git: SiGit, GitHub: SiGithub, Postman: SiPostman, Figma: SiFigma,
+  Python: SiPython, "Tailwind CSS": SiTailwindcss,
+};
+
+const technologies = skills.flatMap(({ items }) =>
+  items.flatMap(name => {
+    const icon = preview[name];
+    return icon ? [{ name, icon }] : [];
+  })
+);
 
 export const TechStackMarquee = () => {
   const ref = useRef<HTMLDivElement>(null);

@@ -1,20 +1,16 @@
 import { ArrowDownRight, Download, ExternalLink } from "lucide-react";
 import { profile, type Resume } from "../../constants/profile";
 
-export function ResumeLink({ resume, compact, onClick }: {
-  resume?: Resume;
-  compact?: boolean;
-  onClick?: () => void;
-}) {
+export function ResumeLink({ resume }: { resume?: Resume }) {
   if (!resume) return null;
   const local = resume.kind === "download";
   const label = local ? "Download Resume" : "View Resume";
   const Icon = local ? Download : ExternalLink;
   return (
-    <a href={resume.href} aria-label={label} onClick={onClick}
+    <a href={resume.href} aria-label={label}
       {...(local ? { download: true } : { target: "_blank", rel: "noopener noreferrer" })}
-      className={compact ? "btn nav-resume" : "btn btn-secondary"}>
-      {compact && local ? "Resume" : label}
+      className="btn btn-secondary">
+      {label}
       <Icon size={16} aria-hidden="true" />
     </a>
   );

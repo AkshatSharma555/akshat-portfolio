@@ -87,15 +87,16 @@ it("provides unique targets for all published navigation links", () => {
   app();
   const links = within(screen.getByRole("navigation")).getAllByRole("link");
   const fragments = links.filter(link => link.getAttribute("href")?.startsWith("#"));
-  expect(fragments.map(link => link.getAttribute("href"))).toEqual(["#home", "#about", "#services", "#projects"]);
+  expect(fragments.map(link => link.getAttribute("href"))).toEqual(["#home", "#about", "#skills", "#services", "#projects"]);
   for (const link of fragments) {
     expect(document.querySelectorAll(link.getAttribute("href") ?? "")).toHaveLength(1);
   }
 });
 
-it.each(["home", "about"])("%s CTA navigates to Projects", async section => {
+it("navigates from the sole work CTA in the Hero to Projects", async () => {
   app();
-  const region = document.getElementById(section)!;
+  expect(screen.getAllByRole("link", { name: "Explore My Work" })).toHaveLength(1);
+  const region = document.getElementById("home")!;
   await userEvent.click(within(region).getByRole("link", { name: "Explore My Work" }));
   await vi.waitFor(() => expect(location.hash).toBe("#projects"));
 });
@@ -191,14 +192,14 @@ it("keeps heading semantics with and without supporting content", () => {
   expect(screen.getByText("Work")).toBeTruthy();
 });
 
-it("makes the skip link the first keyboard destination and exposes three section headings", async () => {
+it("makes the skip link the first keyboard destination and exposes four section headings", async () => {
   app();
   const user = userEvent.setup();
   await user.tab();
   const skip = screen.getByRole("link", { name: "Skip to content" });
   expect(document.activeElement).toBe(skip);
   expect(skip.getAttribute("href")).toBe("#" + screen.getByRole("main").id);
-  expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(3);
+  expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(4);
 });
 
 it("renders static, immediately readable content for reduced motion", () => {
@@ -213,17 +214,17 @@ it("renders static, immediately readable content for reduced motion", () => {
   for (const title of screen.getAllByRole("heading")) {
     expect(title.closest('[style*="opacity: 0"]')).toBeNull();
   }
-  expect(within(screen.getByRole("group", { name: "Technology stack" })).getAllByText("React")).toHaveLength(1);
+  expect(within(screen.getByRole("group", { name: "Technology stack" })).getAllByText("React.js")).toHaveLength(1);
 });
 
 it("pauses animated content without losing the technology list or theme", async () => {
   app();
   const user = userEvent.setup();
   const stack = screen.getByRole("group", { name: "Technology stack" });
-  expect(within(stack).getAllByRole("listitem")).toHaveLength(16);
+  expect(within(stack).getAllByRole("listitem")).toHaveLength(13);
   await user.click(screen.getByRole("button", { name: "Pause animations" }));
   expect(stack.querySelector(".stack-track")).toBeNull();
-  expect(within(stack).getAllByRole("listitem")).toHaveLength(16);
+  expect(within(stack).getAllByRole("listitem")).toHaveLength(13);
   await user.click(themeButton());
   expect(rootTheme().contains("light")).toBe(true);
   await user.click(screen.getByRole("button", { name: "Resume animations" }));
@@ -238,7 +239,9 @@ it("presents the approved identity, positioning and milestones as readable text"
   expect(home.getByText("Software Engineer & AI Builder")).toBeTruthy();
   expect(home.getByText("Mumbai, India")).toBeTruthy();
   expect(home.getByText("I build intelligent, scalable, and user-centric digital products at the intersection of software engineering, artificial intelligence, and modern web technologies.")).toBeTruthy();
-  for (const [label, value] of [["DSA Problems", "700+"], ["CGPA", "9.575/10"], ["Projects", "10+"]]) {
+  expect(home.getAllByRole("term")).toHaveLength(2);
+  expect(home.queryByText(/CGPA|9\.575/)).toBeNull();
+  for (const [label, value] of [["DSA Problems", "700+"], ["Projects", "10+"]]) {
     expect(home.getByText(label, { selector: "dt" }).nextElementSibling?.textContent).toBe(value);
   }
 });
@@ -263,12 +266,14 @@ it("exposes labeled public profiles with safe new tabs and a direct email action
   expect(email.hasAttribute("target")).toBe(false);
 });
 
-it("offers the verified download in hero, desktop and mobile navigation", async () => {
+it("offers the verified download only in the Hero, including when the menu is open", async () => {
   app();
   const toggle = screen.getByRole("button", { name: "Navigation menu" });
   await userEvent.click(toggle);
   const downloads = screen.getAllByRole("link", { name: "Download Resume" });
-  expect(downloads).toHaveLength(3);
+  expect(downloads).toHaveLength(1);
+  expect(downloads[0].closest("section")?.id).toBe("home");
+  expect(within(screen.getByRole("navigation")).queryByRole("link", { name: /resume/i })).toBeNull();
   for (const link of downloads) {
     expect(link.getAttribute("href")).toBe("/documents/Akshat-Sharma-Resume.pdf");
     expect(link.hasAttribute("download")).toBe(true);
@@ -287,9 +292,99 @@ it("renders each technology once to assistive technology across motion changes",
   const stack = within(screen.getByRole("group", { name: "Technology stack" }));
   const labels = () => stack.getAllByRole("listitem").map(item => item.textContent);
   const moving = labels();
-  expect(new Set(moving).size).toBe(16);
+  expect(new Set(moving).size).toBe(13);
   await userEvent.click(screen.getByRole("button", { name: "Pause animations" }));
   expect(labels()).toEqual(moving);
   await userEvent.click(screen.getByRole("button", { name: "Resume animations" }));
   expect(labels()).toEqual(moving);
+});
+
+it("keeps the academic snapshot in About without promotional statistics or actions", () => {
+  app();
+  const section = document.getElementById("about")!;
+  const about = within(section);
+  expect(about.getByText("CGPA").nextElementSibling?.textContent).toBe("9.575/10");
+  expect(screen.getAllByText("9.575/10")).toHaveLength(1);
+  for (const fact of ["2023–2027", "Bachelor of Engineering · Information Technology",
+    "SIES Graduate School of Technology", "Navi Mumbai, India"]) {
+    expect(about.getByText(fact)).toBeTruthy();
+  }
+  expect(section.textContent).not.toMatch(/10\+|700\+|project|internship|hackathon|explore my work|9\.49/i);
+  expect(about.queryByRole("link")).toBeNull();
+});
+
+it("distinguishes learning interests from the four ordered engineering stages", () => {
+  app();
+  const focus = within(screen.getByRole("complementary", { name: "Current focus" }));
+  expect(focus.getAllByRole("listitem").map(item => item.textContent)).toEqual([
+    "Scalable System Design", "Cloud & DevOps", "AI-powered Systems", "Backend Architecture",
+  ]);
+  const cycle = within(screen.getByRole("list", { name: "Engineering cycle" }));
+  expect(cycle.getAllByRole("listitem").map(item => item.textContent)).toEqual(["Think", "Build", "Ship", "Improve"]);
+});
+
+it("publishes numbered sections in navigation order with unique IDs", () => {
+  app();
+  const sections = Array.from(document.querySelectorAll("main > section"));
+  expect(sections.map(section => section.id)).toEqual(["home", "about", "skills", "services", "projects"]);
+  expect(sections.slice(1).map(section => section.querySelector("header p")?.textContent?.replace(/\s/g, ""))).toEqual([
+    "01—BEHINDTHECODE", "02—TECHNICALARSENAL", "03—WHATIDO", "04—FEATUREDWORK",
+  ]);
+  const ids = Array.from(document.querySelectorAll("[id]"), node => node.id);
+  expect(new Set(ids).size).toBe(ids.length);
+});
+
+it("supports Skills by desktop link and mobile keyboard with menu dismissal", async () => {
+  app();
+  const user = userEvent.setup();
+  await user.click(screen.getByRole("link", { name: "Skills" }));
+  await vi.waitFor(() => expect(location.hash).toBe("#skills"));
+  history.replaceState(null, "", "/");
+  const toggle = screen.getByRole("button", { name: "Navigation menu" });
+  await user.click(toggle);
+  await user.tab();
+  await user.tab();
+  expect(document.activeElement).toBe(within(document.getElementById("mobile-links")!).getByRole("link", { name: "Skills" }));
+  await user.keyboard("{Enter}");
+  await vi.waitFor(() => expect(location.hash).toBe("#skills"));
+  expect(toggle.getAttribute("aria-expanded")).toBe("false");
+});
+
+it("exposes all approved skills by category and a curated subset in the marquee", () => {
+  app();
+  const catalog = within(document.getElementById("skills")!);
+  const expected = [
+    ["Programming Languages", ["Java", "JavaScript", "Python", "SQL"]],
+    ["Frontend Engineering", ["React.js", "TypeScript", "Tailwind CSS", "Redux", "HTML5", "CSS3"]],
+    ["Backend Engineering", ["Node.js", "Express.js", "FastAPI", "RESTful APIs", "JWT Authentication", "Socket.io"]],
+    ["Databases", ["MongoDB", "MySQL", "Firebase Realtime Database", "Mongoose"]],
+    ["AI & Intelligent Systems", ["Gemini API", "Natural Language Processing", "AI Workflow Automation", "Machine Learning fundamentals"]],
+    ["Cloud & DevOps", ["AWS Fundamentals", "Microsoft Azure", "Vercel", "Render", "Cloudflare", "GitHub Actions"]],
+    ["Developer Toolkit", ["Git", "GitHub", "VS Code", "Postman", "Figma", "IntelliJ IDEA"]],
+    ["Computer Science Fundamentals", ["Data Structures & Algorithms", "Object-Oriented Programming", "Database Management Systems", "Operating Systems", "Computer Networks"]],
+  ] as const;
+  expect(catalog.getAllByRole("article")).toHaveLength(expected.length);
+  for (const [name, items] of expected) {
+    const group = within(catalog.getByRole("article", { name }));
+    expect(group.getAllByRole("listitem").map(item => item.textContent)).toEqual(items);
+  }
+  const preview = within(screen.getByRole("group", { name: "Technology stack" }));
+  for (const item of preview.getAllByRole("listitem")) {
+    expect(catalog.getByText(item.textContent!)).toBeTruthy();
+  }
+});
+
+it("publishes six distinct service outcomes without the retired multimedia offer", () => {
+  app();
+  const services = within(document.getElementById("services")!);
+  expect(services.getAllByRole("heading", { level: 3 }).map(node => node.textContent)).toEqual([
+    "Full-Stack Product Development", "Backend & API Engineering", "AI-Powered Applications",
+    "Workflow Automation", "Cloud & Deployment", "System Design & Architecture",
+  ]);
+  for (const outcome of [/complete, usable web applications/, /authentication workflows/,
+    /automate complex tasks/, /document processing/, /accessible hosted environments/, /organized application components/]) {
+    expect(services.getByText(outcome)).toBeTruthy();
+  }
+  expect(services.queryByText(/multimedia|system visualization|AI-Driven Content/i)).toBeNull();
+  expect(services.queryByRole("link")).toBeNull();
 });

@@ -1,5 +1,5 @@
 export const projectsHeader = {
-  badge: "03 — FEATURED WORK",
+  badge: "04 — FEATURED WORK",
   title: "Products I've Built.",
   description: "A showcase of scalable full-stack applications, AI integrations, data analytics, and hardware-software ecosystems."
 };

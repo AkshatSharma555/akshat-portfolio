@@ -9,3 +9,4 @@ Work in the existing npm / React / Vite checkout. Read docs/PROJECT_STATUS.md, d
 - Verify affected interactions in both themes at desktop, tablet and mobile widths. Check focus, animations, overflow, images, network and console. Record commands, exits, regressions and unverified checks. Update relevant docs and project status. Never count skipped checks as passes.
 
 - Follow docs/DESIGN_SYSTEM.md, docs/MOTION_SYSTEM.md and docs/REACT_BITS_STRATEGY.md. Prefer shared sections, semantic surface and text colors, native links and the shared static-motion policy. Check both themes at 360, 390, 768, 1024, 1280 and 1440px.
+- Follow docs/CONTENT_ARCHITECTURE.md. Give each fact, narrative and CTA one primary home. Reuse typed data for purposeful previews and navigation. Check the rendered page and mobile menu for redundant claims or actions before publishing.

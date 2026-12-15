@@ -1,5 +1,9 @@
 # React Bits integration
 
+## Batch 04 • 15 December 2026
+
+Keep MagicBento for service outcomes with one shared presentation for its particle and static variants. Stable IDs connect icons to content. Use a simple semantic hover tint for Skills and keep all badges visible immediately. The AS figure uses a single visibility-gated CSS ring with fixed text and no pointer tracking. The existing upstream notice below remains applicable. No new component imports from upstream.
+
 ## Batch 03 • 15 December 2026
 
 Reviewed the [official gallery](https://reactbits.dev/) against the existing adaptations. Keep DotGrid, PillNav and restrained surname shine. The dedicated marquee already handles a static list, hover and visibility. Extra text rotations, magnetic targets and image trails would compete with reading or keyboard targeting. No new effects package or licensing changes.
