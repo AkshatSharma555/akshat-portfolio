@@ -1,5 +1,9 @@
 # React Bits integration
 
+## Batch 05A • 15 December 2026
+
+Projects retains the existing page DotGrid and heading reveal. A small CSS lift on the diagram and image scale on fine-pointer hover give depth without additional SpotlightCard, GlareHover, TiltedCard, AnimatedContent or GradualBlur imports. Repeating MagicBento particles here would compete with product imagery. Both transforms respect pause and reduced motion. No new upstream code or licenses.
+
 ## Batch 04 • 15 December 2026
 
 Keep MagicBento for service outcomes with one shared presentation for its particle and static variants. Stable IDs connect icons to content. Use a simple semantic hover tint for Skills and keep all badges visible immediately. The AS figure uses a single visibility-gated CSS ring with fixed text and no pointer tracking. The existing upstream notice below remains applicable. No new component imports from upstream.

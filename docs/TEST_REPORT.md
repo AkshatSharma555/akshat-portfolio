@@ -1,5 +1,9 @@
 # Verification history
 
+## Batch 05A • 15 December 2026
+
+At clean 7e10eec the 28 regression tests passed. Final typecheck, lint, 33 tests, build, full and production audits and diff checks exited 0. New cases exercise exact ordering, featured count, exclusion of MCA, Atlas status and planned technologies, image loading, safe actions, keyboard order and anti-repetition. See [05A measurements, intermediate issues and Chrome review](reports/BATCH_05A_PROJECT_SHOWCASE_REPORT.md).
+
 ## Batch 04 • 15 December 2026
 
 The clean fa3d3a1 baseline passed 23 tests. The final run passed 28. The obsolete About work CTA case was retired, other affected assertions were updated, and six new tests cover About exclusions, focus and cycle order, numbering and IDs, keyboard Skills navigation, the full taxonomy and service outcomes. Typecheck, lint, build, full and production-only audits and whitespace checks exited 0. See [Batch 04 evidence](reports/BATCH_04_ABOUT_SKILLS_SERVICES_REPORT.md) for measurements and limitations.

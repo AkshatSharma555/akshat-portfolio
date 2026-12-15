@@ -1,5 +1,9 @@
 # Content and assets
 
+## Batch 05A • 15 December 2026
+
+The current [project catalog](PROJECT_CATALOG.md) supersedes earlier project tables. Atlas replaces MCA Analyzer publicly. Preserve the former Smart India Hackathon context in [research notes](PROJECT_RESEARCH.md). The revised AI News award is owner-supplied. The collection has two supplied screenshots, eight pending files and sixteen working link destinations at HTTP level. No extra hero metrics or CTAs.
+
 ## Batch 04 • 15 December 2026
 
 The [ownership matrix](CONTENT_ARCHITECTURE.md) supersedes earlier placement notes. Hero retains the 700+ and 10+ milestones, profile actions and the sole resume and work CTAs. About owns the BE in Information Technology at SIES Graduate School of Technology, Navi Mumbai, India (2023–2027), 9.575/10 CGPA, personal journey, four current interests and the AS cycle.

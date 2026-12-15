@@ -13,10 +13,14 @@ Each public fact has one primary home. Keep the approved value in a typed conten
 | Where does he study? | CGPA appeared once in Hero | About owns degree, branch, institution, location, dates and exact CGPA | Future Education may add history or link to About without copying CGPA. |
 | What does he use? | 16-item landing loop and project tags, no full catalog | Skills owns the eight categories and 41 entries | The marquee selects 13 approved entries by icon. Project tags document project-specific usage. |
 | What problems can he solve? | Six service cards mixed delivery, visualization and multimedia | Services owns outcome descriptions | Skills names tools. Projects supplies specific evidence. |
-| What has he built? | Ten ordered records | Projects owns the same records and eventual case studies | Navigation and the Hero work link support discovery. |
+| What has he built? | Ten ordered records | Projects owns the current [ordered catalog](PROJECT_CATALOG.md) and eventual case studies | Navigation and the Hero work link support discovery. |
 | What did he contribute professionally? | Internship figure appeared in About | Future Experience | Hold details until the owner confirms roles, dates and contributions. |
 | What recognition did he earn? | Hackathon result appeared in About | Future Achievements | Hold the event and evidence for owner review. |
 | How can I reach him? | Hero profile and email actions | Hero shortcuts now, future Contact owns full collaboration flow | Reuse approved profile destinations. Never copy private document details. |
+
+## Project evidence and visibility
+
+Keep the three featured products and seven remaining projects in one ordered collection. Separate active development, intended architecture and implemented technologies. Only approved project-specific links and assets may appear. Historical entries belong in [research notes](PROJECT_RESEARCH.md), outside the client catalog.
 
 ## Publishing check
 

@@ -1,5 +1,9 @@
 # Current architecture
 
+## Batch 05A • 15 December 2026
+
+src/constants/projects.ts defines ProjectType, ProjectImage and the explicitly ordered public selector. Projects renders one ProjectCard per record. Card presentation follows featured designation. AtlasArchitecture supplies the conceptual fallback. Other missing media use icon artwork. projects.css owns the responsive grid and motion. No new routes or libraries. Follow [catalog and routing guidance](PROJECT_CATALOG.md).
+
 ## Batch 04 • 15 December 2026
 
 App mounts Skills between About and Services. src/config/nav.ts exposes the matching fragment. Shared Section and SectionHeading preserve offset, focus and hierarchy. src/constants/profile.ts owns heroMetrics and the approved download configuration. about.ts owns the academic record, journey, focus and process. skills.ts exports stable category IDs, names and items. The marquee selects catalog items via a typed icon lookup. Services maps the stable service IDs to icons and passes presentation-ready cards to MagicBento. See [content architecture](CONTENT_ARCHITECTURE.md).

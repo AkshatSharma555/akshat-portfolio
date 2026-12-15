@@ -1,5 +1,11 @@
 # Decisions
 
+## Batch 05A • 15 December 2026
+
+- Follow the approved project order. Keep MCA Analyzer as historical evidence outside the browser catalog. Atlas has a proposed architecture, a human decision step and no claimed deployment.
+- Use one ordered showcase and remove carousel-only controls. Prefer directly readable compact rows and a static illustration to missing-image requests and simulated operational telemetry.
+- Source-backed features and owner-confirmed awards have different evidence. Keep details and unresolved questions in [research notes](PROJECT_RESEARCH.md). Defer routing and case studies to 05B.
+
 ## Batch 04 • 15 December 2026
 
 - Adopt [one primary owner per fact](CONTENT_ARCHITECTURE.md). Keep useful navigation, a curated marquee and project-specific technology tags. Reserve internship and hackathon details for their own batches.

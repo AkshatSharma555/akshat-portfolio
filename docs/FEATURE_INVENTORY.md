@@ -1,5 +1,9 @@
 # Feature inventory
 
+## Batch 05A • 15 December 2026
+
+Projects now presents a conceptual flagship diagram, two featured screenshot cards and seven open rows. The previous carousel and its controls are retired. Card actions appear only for available HTTPS destinations. The MERN demonstration remains hidden. See [the delivery report](reports/BATCH_05A_PROJECT_SHOWCASE_REPORT.md).
+
 ## Batch 04 • 15 December 2026
 
 The published sequence includes Home, technology strip, 01 About, 02 Skills, 03 Services and 04 Projects. The header exposes four section destinations plus the home wordmark. Resume and Explore My Work appear in Hero only. About groups the narrative, education, current focus and process. Skills displays all eight groups at once. Six MagicBento services describe outcomes. The shared theme, motion controls and project collection remain in place.

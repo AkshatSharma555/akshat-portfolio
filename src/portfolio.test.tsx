@@ -48,8 +48,8 @@ it("renders the portfolio with its original portrait and ordered project collect
   const cards = document.querySelectorAll("#projects h3");
   expect(Array.from(cards, card => card.textContent)).toEqual(projectsData.map(p => p.title));
   expect(projectsData.map(p => p.id)).toEqual([
-    "engiverse", "wordautomate", "smart-vault", "whatsapp-analyzer", "ai-resume-builder",
-    "my-estate-portal", "mca-analyzer", "ai-news-summarizer", "mern-auth", "js-mini-projects",
+    "project-atlas", "engiverse", "wordautomate", "smart-vault", "my-estate-portal",
+    "ai-news-summarizer", "ai-resume-builder", "whatsapp-analyzer", "mern-auth", "js-mini-projects",
   ]);
 });
 
@@ -129,30 +129,105 @@ it("hides a missing resume and never advertises a missing contact section", asyn
   expect(screen.queryByRole("button", { name: /^(resume|contact)$/i })).toBeNull();
 });
 
-it("renders only available safe external links with project-specific names", () => {
-  const project = projectsData[6];
-  render(<ProjectCard project={project} index={0} />);
-  const link = screen.getByRole("link", { name: "Demo Video for MCA Analyzer" });
+it("shows one safe, project-specific video link when other destinations are missing", () => {
+  const video = projectsData[3].links!.video;
+  render(<ProjectCard project={{ ...projectsData[3], links: { video } }} />);
+  const link = screen.getByRole("link", { name: "Demo Video for Smart Vault OS" });
   expect(screen.getAllByRole("link")).toHaveLength(1);
-  expect(link.getAttribute("href")).toBe(project.links.video);
+  expect(link.getAttribute("href")).toBe(video);
   expect(link.getAttribute("rel")).toContain("noopener");
   expect(link.getAttribute("rel")).toContain("noreferrer");
 });
 
-it("renders missing previews without requesting an image or requiring links", () => {
-  render(<ProjectCard project={{ ...projectsData[2], links: {} }} index={0} />);
-  expect(screen.queryByRole("img")).toBeNull();
+it("renders missing artwork without requesting a file or requiring actions", () => {
+  const view = render(<ProjectCard project={{ ...projectsData[3], links: undefined }} />);
+  expect(view.container.querySelector("img")).toBeNull();
+  expect(view.container.querySelector(".work-art svg")).toBeTruthy();
   expect(screen.queryByRole("link")).toBeNull();
-  expect(screen.getByText("Preview unavailable")).toBeTruthy();
 });
 
-it("falls back when a published image fails to load", () => {
-  render(<ProjectCard project={projectsData[0]} index={0} />);
+it("falls back on image failure and keeps project actions usable", () => {
+  const view = render(<ProjectCard project={projectsData[1]} />);
   const image = screen.getByRole("img");
   expect(image.getAttribute("loading")).toBe("lazy");
   fireEvent.error(image);
   expect(screen.queryByRole("img")).toBeNull();
-  expect(screen.getByText("Preview unavailable")).toBeTruthy();
+  expect(view.container.querySelector(".work-art svg")).toBeTruthy();
+  expect(screen.getByRole("link", { name: "Live Demo for EngiVerse" })).toBeTruthy();
+});
+
+it("publishes one copy of each approved project and only three features", () => {
+  app();
+  const work = within(document.getElementById("projects")!);
+  const titles = work.getAllByRole("heading", { level: 3 }).map(item => item.textContent);
+  expect(titles).toEqual([
+    "Project Atlas", "EngiVerse", "WordAutomate", "Smart Vault OS", "My Estate Portal",
+    "AI News Summarizer", "AI Resume Builder", "WhatsApp Chat Analyzer",
+    "MERN Authentication System", "JavaScript Mini-Projects",
+  ]);
+  expect(work.getAllByRole("article")).toHaveLength(10);
+  expect(new Set(projectsData.map(project => project.slug)).size).toBe(10);
+  expect(projectsData.map(project => project.order)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+  expect(projectsData.filter(project => project.featured !== "standard").map(project => project.title))
+    .toEqual(titles.slice(0, 3));
+  expect(work.queryByText(/MCA Analyzer/i)).toBeNull();
+});
+
+it("presents Atlas as a developing product with a concept and no unverified actions", () => {
+  app();
+  const atlas = within(screen.getByRole("article", { name: "Project Atlas" }));
+  expect(atlas.getByText("Flagship Final Year Project")).toBeTruthy();
+  expect(atlas.getByText("Active Development")).toBeTruthy();
+  expect(atlas.getByText("Conceptual architecture")).toBeTruthy();
+  expect(atlas.getByText(/Engineers make the final call/)).toBeTruthy();
+  expect(atlas.queryByRole("link")).toBeNull();
+  expect(projectsData[0].implementedTechnologies).toEqual([]);
+  expect(projectsData[0].plannedTechnologies).toContain("Prometheus");
+  expect(atlas.queryByText("Prometheus")).toBeNull();
+  expect(atlas.queryByRole("list", { name: "Selected technologies" })).toBeNull();
+});
+
+it("requests only the two published screenshots and preserves their descriptions", () => {
+  app();
+  const images = Array.from(document.querySelectorAll<HTMLImageElement>("#projects img"));
+  expect(images.map(img => img.getAttribute("src"))).toEqual([
+    "/images/projects/engiverse.png", "/images/projects/wordautomate.png",
+  ]);
+  for (const image of images) {
+    expect(image.alt).toMatch(/EngiVerse|WordAutomate/);
+    expect(image.getAttribute("loading")).toBe("lazy");
+    expect(image.getAttribute("width")).toBe("1600");
+    expect(image.getAttribute("height")).toBe("900");
+  }
+});
+
+it("exposes only the reviewed project destinations and preserves keyboard order", async () => {
+  app();
+  const work = within(document.getElementById("projects")!);
+  const links = work.getAllByRole("link");
+  expect(links).toHaveLength(16);
+  for (const link of links) {
+    expect(link.getAttribute("href")).toMatch(/^https:\/\//);
+    expect(link.getAttribute("target")).toBe("_blank");
+    expect(link.getAttribute("rel")).toBe("noopener noreferrer");
+    expect(link.getAttribute("aria-label")).toContain(link.closest("article")!.querySelector("h3")!.textContent);
+  }
+  expect(links.some(link => link.getAttribute("href")?.includes("linkedin"))).toBe(false);
+  const user = userEvent.setup();
+  document.getElementById("projects")!.focus();
+  for (const link of links) {
+    await user.tab();
+    expect(document.activeElement).toBe(link);
+  }
+});
+
+it("omits invalid destinations and keeps project content independent of profile CTAs", () => {
+  render(<ProjectCard project={{ ...projectsData[2], links: { github: "#", live: "javascript:void(0)" } }} />);
+  expect(screen.queryByRole("link")).toBeNull();
+  app();
+  const work = document.getElementById("projects")!;
+  expect(work.textContent).not.toMatch(/Explore My Work|Download Resume|700\+|10\+ Projects|9\.575/);
+  expect(within(work).getByText("1st Place — INNOSPARK 2025 Ideathon")).toBeTruthy();
 });
 
 it("keeps the retired host and unverified production metadata out of HTML", () => {

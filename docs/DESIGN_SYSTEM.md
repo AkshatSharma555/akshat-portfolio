@@ -1,5 +1,9 @@
 # Portfolio design system
 
+## Batch 05A • 15 December 2026
+
+Projects uses the shared shell and heading with a full-width, accent-bordered Atlas card, a two-up screenshot pair from 760px and seven ruled rows. Standard records use four columns from 1000px, a thumbnail and aligned text below that and a compact phone layout under 760px. Captions distinguish conceptual artwork. Project actions wrap with 44px minimum heights and visible focus. Keep all descriptions available at every width.
+
 ## Batch 04 • 15 December 2026
 
 The landing keeps two compact metrics and a centered four-link desktop nav in a glass pill capped at 66rem. About uses an editorial narrative and academic panel paired with the AS cycle and focus list at 960px and above. Below 700px the focus precedes the cycle in one column. Skills uses one outlined surface with hairline divisions, wrapping badges and one, two and four columns at the base, 640px and 1200px. Service cards have separate surfaces, accent icon tiles and aligned titles in one, two or three columns. The shared heading provides consistent identity while each section uses its own composition.

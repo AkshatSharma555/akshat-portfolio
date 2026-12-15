@@ -1,5 +1,9 @@
 # Project status
 
+## Batch 05A • 15 December 2026
+
+Implemented locally on feat/phase-05a-project-showcase from 7e10eec. All 33 tests, build, lint, type checking and audits passed. Review the [05A report](reports/BATCH_05A_PROJECT_SHOWCASE_REPORT.md), [catalog](PROJECT_CATALOG.md), [evidence](PROJECT_RESEARCH.md) and [media manifest](PROJECT_IMAGE_MANIFEST.md). No deployment. Await explicit approval before 05B.
+
 ## Batch 04 • 15 December 2026
 
 Batch 04 implemented locally on feat/phase-04-about-skills-services from fa3d3a1. The landing actions have one home, About includes academics, Skills is published and six outcome-oriented services retain MagicBento. All 28 tests and both audits passed. See [Batch 04 evidence](reports/BATCH_04_ABOUT_SKILLS_SERVICES_REPORT.md) and the [content matrix](CONTENT_ARCHITECTURE.md). Await owner review before Batch 05. No production changes.

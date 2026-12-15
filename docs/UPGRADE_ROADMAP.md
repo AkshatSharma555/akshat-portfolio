@@ -1,5 +1,9 @@
 # Issue register and delivery order
 
+## Batch 05A • 15 December 2026
+
+05A delivers the approved public order, repository evidence, typed catalog and homepage showcase. After approval, 05B covers a separate gallery, filters, slug routes and evidence-backed case studies. Plan scoped SPA rewrites for direct refresh. 05C covers the eight remaining images, link rechecks and final polish. No later batch started.
+
 ## Batch 04 • 15 December 2026
 
 About, Technical Arsenal, Services and navigation changes delivered locally. Before Batch 05, request real screenshots for the eight missing previews, confirmed repository/demo/video URLs, and approved problem, role, architecture, implementation, testing, deployment and outcome notes per project. Preserve the ten-item sequence and missing-image fallbacks until approved. Reserve internships for Experience and the hackathon result for Achievements. No later batch work started.
