@@ -1,47 +1,68 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
+import { Mail, MapPin } from "lucide-react";
+import { FaLinkedinIn } from "react-icons/fa";
+import { SiGithub, SiLeetcode } from "react-icons/si";
+import { metrics, profile } from "../../constants/profile";
 import { Section } from "../layout/Section";
-import { Badge } from "../ui/Badge";
 import ShinyText from "../react-bits/ShinyText";
-import VariableProximity from "../react-bits/VariableProximity";
 import { HeroButtons } from "../ui/HeroButtons";
 import { AvailabilityBadge } from "../ui/AvailabilityBadge";
 import { HeroVisual } from "../ui/hero-visuals/HeroVisual";
 import { MotionPaused, useMedia, useReveal, useStaticMotion } from "../../hooks/useMotion";
+import "./landing.css";
 
-const introduction = "Building scalable digital products for modern businesses.";
+const icons = { GitHub: SiGithub, LinkedIn: FaLinkedinIn, LeetCode: SiLeetcode, Email: Mail };
+
+function ProfileLinks() {
+  return (
+    <div className="hero-links">
+      {profile.socials.map(({ label, href }) => {
+        const Icon = icons[label];
+        return (
+          <a key={label} href={href} aria-label={label} title={label}
+            {...(href.startsWith("https:") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+            <Icon size={19} aria-hidden="true" />
+          </a>
+        );
+      })}
+      {profile.location && <span><MapPin size={15} aria-hidden="true" />{profile.location}</span>}
+    </div>
+  );
+}
 
 export const Hero = () => {
-  const containerRef = useRef<HTMLDivElement>(null);
   const ref = useRef<HTMLElement>(null);
   const visible = useInView(ref, { initial: true });
   const fine = useMedia("(hover: hover) and (pointer: fine)");
   const still = useStaticMotion();
   const reveal = useReveal();
-  const active = visible && !still;
+  const active = visible && !still && fine;
+  const [first, ...rest] = profile.name.toUpperCase().split(" ");
+  const surname = rest.join(" ");
 
   return (
-    <Section id="home" ref={ref} className="min-h-svh md:min-h-[min(100svh,85vw)] flex items-center pt-28 pb-10 overflow-clip"
-      contentClassName="grid md:grid-cols-2 items-center gap-8 lg:gap-0">
-      <motion.div ref={containerRef} {...reveal()} className="relative min-w-0 flex flex-col gap-4 md:gap-5 z-30">
-        <Badge active={active} />
-        <h1 className="type-hero uppercase" aria-label="Akshat Sharma">
-          {["AKSHAT", "SHARMA"].map((name, index) => (
-            <span className="block" key={name}>
-              {active ? <ShinyText text={name} speed={4} delay={index} /> : name}
-            </span>
-          ))}
+    <Section id="home" ref={ref} className="landing" contentClassName="landing-grid">
+      <motion.div className="hero-copy" {...reveal()}>
+        <AvailabilityBadge text={profile.availability} />
+        <h1 className="type-hero" aria-label={profile.name}>
+          {first}{" "}
+          <span className="surname">
+            {active ? <ShinyText text={surname} speed={3} delay={6} /> : surname}
+            <span className="brand-stop" aria-hidden="true">.</span>
+          </span>
         </h1>
-        <div className="type-subhead max-w-[32rem]">
-          {active && fine ? (
-            <VariableProximity label={introduction} fromFontVariationSettings="'wght' 400"
-              toFontVariationSettings="'wght' 900" containerRef={containerRef} radius={80} falloff="gaussian" />
-          ) : introduction}
-        </div>
+        <p className="type-subhead profession">{profile.headline}</p>
+        <p className="description intro">{profile.introduction}</p>
         <HeroButtons />
-        <AvailabilityBadge />
+        <ProfileLinks />
+        <dl className="hero-metrics">
+          {Object.values(metrics).map(({ label, value }) => (
+            <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+          ))}
+        </dl>
       </motion.div>
-      <motion.div {...reveal(2)} className="relative min-w-0 h-[50svh] md:h-[min(72svh,56vw)] lg:h-[min(80svh,52vw)] flex items-center justify-center z-20">
+      <motion.div className="portrait-stage" {...reveal(2)}>
         <MotionPaused.Provider value={!active}>
           <HeroVisual />
         </MotionPaused.Provider>

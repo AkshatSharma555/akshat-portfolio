@@ -1,5 +1,9 @@
 # Issue register and delivery order
 
+## Batch 03 • 15 December 2026
+
+Landing composition, accessible profile actions, local resume, current shared metrics and responsive navigation are implemented. Keep detailed coding statistics deferred until Batch 07. Confirm the About narrative, existing stats, skills grouping, technology list and service descriptions with the owner before Batch 04. Preserve projects for Batch 05. Revisit native zoom and physical device coverage in QA. No subsequent batch has started.
+
 ## Batch 02 disposition
 
 - A10 foundation implemented. Semantic headings, skip link, focus, menu and controls, single accessible technology list. Continue assistive technology and zoom checks.

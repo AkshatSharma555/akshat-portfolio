@@ -1,5 +1,11 @@
 # Decisions
 
+## Batch 03 • 15 December 2026
+
+- Keep the name, job headline and metric precision legible without animation. Use one typed landing profile and share the work CTA and project count with About. Preserve historical coding data separately.
+- Prefer native fragment links and a first-party download. The owner approved this exact document for public use and Git. Check the SHA-256 at Vite startup. Ask for fresh document approval before updating the digest. Keep private versions out of public/.
+- Reuse local React Bits, native scrolling, theme preferences and the shared pause policy. Keep planned destinations filtered. No dependency changes.
+
 ## Batch 02 decisions • 13 December 2026
 
 - Keep electric blue #3b82f6 for decoration. Use separate foreground, focus and filled-action colors. Use a local system stack, since no Satoshi asset is supplied. Keep both palettes in CSS and map semantic colors in Tailwind 3.

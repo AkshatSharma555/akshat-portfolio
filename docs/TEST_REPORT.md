@@ -1,5 +1,11 @@
 # Verification history
 
+## Batch 03 • 15 December 2026
+
+From b1182ce on feat/phase-03-premium-landing, npm.cmd run typecheck, npm.cmd run lint, npm.cmd test (23/23), npm.cmd run build, npm.cmd audit, npm.cmd audit --omit=dev and git diff --check each exited 0. Both audits reported zero vulnerabilities. Five additional tests cover identity and milestones, safe public profiles and email, the three resume links, viewer behavior and accessible marquee copies. Existing coverage includes both work links, absent resume, reduced motion, keyboard menu behavior and theme persistence.
+
+Chrome 159 checked seven widths in both themes on development and preview. The preview download matched the approved original by SHA-256. See [commands, browser evidence, limitations and bundle comparison](reports/BATCH_03_PREMIUM_LANDING_REPORT.md).
+
 ## Batch 02 • 13 December 2026
 
 Verified clean fix/phase-01-stabilization at 61e5aff before branching. Baseline npm.cmd run typecheck, npm.cmd run lint, npm.cmd test (13), npm.cmd run build, npm.cmd audit, npm.cmd audit --omit=dev and git diff --check each exited 0.

@@ -1,5 +1,9 @@
 # Project status
 
+## Batch 03 • 15 December 2026
+
+Implemented locally on feat/phase-03-premium-landing from approved b1182ce. The owner explicitly approved the supplied resume for Git and public download. All 23 tests, typecheck, lint, build and both audits passed. See the [Batch 03 report](reports/BATCH_03_PREMIUM_LANDING_REPORT.md) for the responsive and download evidence, zoom limitation and handoff. No deployment. Await owner review and explicit approval before Batch 04.
+
 ## Batch 02 • 13 December 2026
 
 Shared system implemented on feat/phase-02-design-system from 61e5aff. Typecheck, lint, 18 tests, production build and both audits pass. See [Batch 02 report](reports/BATCH_02_DESIGN_SYSTEM_REPORT.md) for QA, limitations and handoff. The earlier public assets, profile data, package files and theme storage logic are unchanged. No production operations. Await explicit approval before Batch 03.

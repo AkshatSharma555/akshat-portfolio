@@ -1,5 +1,13 @@
 # Content and assets
 
+## Batch 03 • 15 December 2026
+
+Use src/constants/profile.ts for Akshat Sharma’s public landing identity, Software Engineer & AI Builder headline, Mumbai location, collaboration badge, introduction, GitHub, LinkedIn, LeetCode, email, work action and metrics. The Hero displays **700+ DSA Problems**, **9.575/10 CGPA** and **10+ Projects**. About shares the project value and work destination. The DSA number is a milestone. Keep historical counts, breakdowns and rank separate until the owner supplies a dated Batch 07 update.
+
+The owner explicitly approved the exact supplied PDF for Git and public download. The unchanged file is public/documents/Akshat-Sharma-Resume.pdf (114,785 bytes, 2 pages). Only this file has approval. Do not transcribe private details into the UI or documentation. No external viewer is linked. Retain the existing hero-portrait.png, original 16 technologies, ten project records and order. The original missing project previews remain a later task.
+
+## Historical inventory
+
 src/constants/projects.ts exports projectsHeader and ProjectType[] with required id, title, description, thumbnail, techStack and links object. Badge and github/live/video fields are optional. All ten records have distinct IDs, badges, descriptions and technology lists. No blank descriptions. Current summaries lack consistent individual contribution, architecture, tests and verified outcomes. Keep originals until approved.
 
 Public GET observations follow redirects. A 200 only establishes an HTTP response. A dash means omitted. Image names are relative to public/images/projects/.

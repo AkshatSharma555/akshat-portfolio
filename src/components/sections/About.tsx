@@ -5,6 +5,7 @@ import { useStaticMotion, useReveal, useMedia } from "../../hooks/useMotion";
 import { useRef } from "react";
 import { motion, useMotionValue, useSpring, useInView } from "framer-motion";
 import { ArrowRight, ChevronRight } from "lucide-react";
+import { profile } from "../../constants/profile";
 import { aboutHeroData } from "../../constants/about";
 
 /* ==========================================
@@ -88,7 +89,7 @@ export const About = () => {
             </motion.div>
 
             <motion.div {...reveal(2)}>
-              <a href="#projects" className="btn btn-secondary">Explore My Work <ArrowRight aria-hidden="true" size={18} /></a>
+              <a href={profile.work.href} className="btn btn-secondary">{profile.work.label} <ArrowRight aria-hidden="true" size={18} /></a>
             </motion.div>
           </div>
 

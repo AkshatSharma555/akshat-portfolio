@@ -1,6 +1,6 @@
 'use client';
 import React, { useEffect, useRef } from 'react';
-import { useStaticMotion } from '../../hooks/useMotion';
+import { useMedia, useStaticMotion } from '../../hooks/useMotion';
 import { gsap } from 'gsap';
 
 export type PillNavItem = {
@@ -23,9 +23,11 @@ const PillNav: React.FC<PillNavProps> = ({
   const circleRefs = useRef<Array<HTMLSpanElement | null>>([]);
   const tlRefs = useRef<Array<gsap.core.Timeline | null>>([]);
   const activeTweenRefs = useRef<Array<gsap.core.Tween | null>>([]);
-  const navItemsRef = useRef<HTMLDivElement | null>(null);
+  const fine = useMedia("(hover: hover) and (pointer: fine)");
+  const animated = fine && !still;
 
   useEffect(() => {
+    if (!animated) return;
     let disposed = false;
     const timelines = tlRefs.current;
     const tweens = activeTweenRefs.current;
@@ -85,31 +87,17 @@ const PillNav: React.FC<PillNavProps> = ({
       document.fonts.ready.then(layout).catch(() => {});
     }
 
-    const navItems = navItemsRef.current;
-    if (navItems && !still) {
-      gsap.set(navItems, { width: 0, overflow: 'hidden' });
-      gsap.to(navItems, {
-        width: 'auto',
-        duration: 0.6,
-        ease: 'power3.easeOut'
-      });
-    }
-
     return () => {
       disposed = true;
       window.removeEventListener('resize', onResize);
       timelines.forEach(timeline => timeline?.kill());
       tweens.forEach(tween => tween?.kill());
-      if (navItems) {
-        gsap.killTweensOf(navItems);
-        gsap.set(navItems, { clearProps: 'width,overflow' });
-      }
     };
-  }, [items, still]);
+  }, [items, animated]);
 
   const handleEnter = (i: number) => {
     const tl = tlRefs.current[i];
-    if (!tl || still) return;
+    if (!tl || !animated) return;
     activeTweenRefs.current[i]?.kill();
     activeTweenRefs.current[i] = tl.tweenTo(tl.duration(), {
       duration: 0.3,
@@ -120,7 +108,7 @@ const PillNav: React.FC<PillNavProps> = ({
 
   const handleLeave = (i: number) => {
     const tl = tlRefs.current[i];
-    if (!tl || still) return;
+    if (!tl || !animated) return;
     activeTweenRefs.current[i]?.kill();
     activeTweenRefs.current[i] = tl.tweenTo(0, {
       duration: 0.2,
@@ -131,8 +119,8 @@ const PillNav: React.FC<PillNavProps> = ({
 
   return (
     <div className={`relative z-10 flex items-center ${className}`}>
-      <div ref={navItemsRef} className="relative items-center flex h-[44px]">
-        <ul className="list-none flex items-stretch m-0 p-0 h-full gap-2">
+      <div className="relative items-center flex h-[44px]">
+        <ul className="list-none flex items-stretch m-0 p-0 h-full gap-1">
           {items.map((item, i) => {
             const isActive = activeHref === item.href;
 
@@ -141,32 +129,32 @@ const PillNav: React.FC<PillNavProps> = ({
                 <a
                   aria-current={isActive ? 'location' : undefined}
                   href={item.href}
-                  className={`relative overflow-hidden inline-flex items-center justify-center h-full no-underline rounded-full box-border font-medium text-[15px] transition-colors duration-300 whitespace-nowrap cursor-pointer px-5 ${
-                    isActive ? 'text-foreground font-semibold' : 'text-muted-foreground hover:text-foreground'
+                  className={`relative overflow-hidden inline-flex items-center justify-center h-full no-underline rounded-full box-border font-medium text-[15px] transition-colors duration-300 whitespace-nowrap cursor-pointer px-4 ${
+                    isActive ? 'nav-current' : 'text-muted-foreground hover:text-foreground'
                   }`}
                   onMouseEnter={() => handleEnter(i)}
                   onMouseLeave={() => handleLeave(i)}
                 >
                   {/* GSAP Animated Background Fill */}
-                  <span
+                  {animated && <span
                     className="hover-circle absolute left-1/2 bottom-0 rounded-full z-[1] block pointer-events-none bg-foreground"
                     style={{ willChange: 'transform' }}
                     aria-hidden="true"
                     ref={el => { circleRefs.current[i] = el; }}
-                  />
+                  />}
                   
                   {/* GSAP Animated Text Stacking */}
-                  <span className="label-stack relative inline-block leading-[1] z-[2]">
+                  <span key={String(animated)} className="label-stack relative inline-block leading-[1] z-[2]">
                     <span className="pill-label relative z-[2] inline-block leading-[1]" style={{ willChange: 'transform' }}>
                       {item.label}
                     </span>
-                    <span
+                    {animated && <span
                       className="pill-label-hover absolute left-0 top-0 z-[3] inline-block text-background"
                       style={{ willChange: 'transform, opacity' }}
                       aria-hidden="true"
                     >
                       {item.label}
-                    </span>
+                    </span>}
                   </span>
                 </a>
               </li>

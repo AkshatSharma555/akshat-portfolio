@@ -1,5 +1,11 @@
 # Portfolio design system
 
+## Batch 03 • 15 December 2026
+
+The floating glass header caps at 72rem. The shared shell holds a 52/48 content and portrait grid from 768px. Desktop navigation starts at 1024px. Below 768px the portrait appears first, the copy centers and the title flows inline. Below 375px the actions stack. No fixed hero height. Keep the semantic name in one h1, a persistent accent-ink profession, readable 55ch introduction (45ch on phones), 44px profile links, 46–48px CTAs and a three-item definition list. The landing name uses 3.35–6.35rem on the split layout and 2–4rem below 768px. The portrait keeps its intrinsic ratio, with a bottom fade and decorative orbit behind it.
+
+## Shared foundations
+
 Use src/index.css as the value source. Tailwind 3.4 exposes semantic colors through tailwind.config.js. Keep .dark as the dark override and the existing ThemeProvider as preference owner. The application starts dark by default, while :root contains the light values. Use full color utilities with hex tokens. Avoid slash-opacity modifiers on variable-backed hex utilities. Glass uses a separate alpha surface.
 
 | Token | Light | Dark |

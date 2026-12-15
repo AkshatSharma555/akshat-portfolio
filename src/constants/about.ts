@@ -1,3 +1,4 @@
+import { metrics } from "./profile";
 import { Code2, Trophy, Zap} from 'lucide-react';
 
 /* ==========================================
@@ -22,7 +23,7 @@ export const aboutHeroData = {
     {
       id: "projects",
       icon: Code2,
-      value: "10+",
+      value: metrics.projects.value,
       label: "Projects Built",
       iconColor: "text-blue-500"
     },

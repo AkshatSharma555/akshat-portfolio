@@ -4,6 +4,7 @@ import { cleanup, fireEvent, render, screen, within } from "@testing-library/rea
 import userEvent from "@testing-library/user-event";
 import App from "./App";
 import { ThemeProvider } from "./hooks/ThemeProvider";
+import { ResumeLink } from "./components/ui/HeroButtons";
 import { Navbar } from "./components/layout/Navbar";
 import { ProjectCard } from "./components/ui/ProjectCard";
 import { projectsData } from "./constants/projects";
@@ -85,15 +86,17 @@ it("allows in-memory changes when storage reads and writes throw", async () => {
 it("provides unique targets for all published navigation links", () => {
   app();
   const links = within(screen.getByRole("navigation")).getAllByRole("link");
-  expect(links.map(link => link.getAttribute("href"))).toEqual(["#home", "#about", "#services", "#projects"]);
-  for (const link of links) {
+  const fragments = links.filter(link => link.getAttribute("href")?.startsWith("#"));
+  expect(fragments.map(link => link.getAttribute("href"))).toEqual(["#home", "#about", "#services", "#projects"]);
+  for (const link of fragments) {
     expect(document.querySelectorAll(link.getAttribute("href") ?? "")).toHaveLength(1);
   }
 });
 
-it.each(["View Projects", "Explore My Work"])("%s navigates to Projects", async name => {
+it.each(["home", "about"])("%s CTA navigates to Projects", async section => {
   app();
-  await userEvent.click(screen.getByRole("link", { name }));
+  const region = document.getElementById(section)!;
+  await userEvent.click(within(region).getByRole("link", { name: "Explore My Work" }));
   await vi.waitFor(() => expect(location.hash).toBe("#projects"));
 });
 
@@ -115,10 +118,13 @@ it("dismisses the menu on Escape, restores focus and closes on selection", async
   expect(toggle.getAttribute("aria-expanded")).toBe("false");
 });
 
-it("does not advertise the missing PDF or contact destination", async () => {
+it("hides a missing resume and never advertises a missing contact section", async () => {
   app();
   await userEvent.click(screen.getByRole("button", { name: "Navigation menu" }));
-  expect(screen.queryByRole("link", { name: /^(resume|contact)$/i })).toBeNull();
+  expect(screen.queryByRole("link", { name: /^contact$/i })).toBeNull();
+  expect(document.querySelector('a[href="/resume.pdf"], a[href="#contact"]')).toBeNull();
+  const missing = render(<ResumeLink />);
+  expect(missing.container.childElementCount).toBe(0);
   expect(screen.queryByRole("button", { name: /^(resume|contact)$/i })).toBeNull();
 });
 
@@ -202,7 +208,7 @@ it("renders static, immediately readable content for reduced motion", () => {
   }));
   app();
   expect(document.querySelector("canvas, .stack-track, .global-spotlight")).toBeNull();
-  expect(screen.getByText("SOFTWARE ENGINEER")).toBeTruthy();
+  expect(screen.getByText("Software Engineer & AI Builder")).toBeTruthy();
   expect(screen.queryByRole("button", { name: "Pause animations" })).toBeNull();
   for (const title of screen.getAllByRole("heading")) {
     expect(title.closest('[style*="opacity: 0"]')).toBeNull();
@@ -222,4 +228,68 @@ it("pauses animated content without losing the technology list or theme", async 
   expect(rootTheme().contains("light")).toBe(true);
   await user.click(screen.getByRole("button", { name: "Resume animations" }));
   expect(stack.querySelector(".stack-track")).toBeTruthy();
+});
+
+it("presents the approved identity, positioning and milestones as readable text", () => {
+  app();
+  const home = within(document.getElementById("home")!);
+  expect(home.getByRole("heading", { name: "Akshat Sharma" })).toBeTruthy();
+  expect(home.getByText("Open to meaningful collaborations")).toBeTruthy();
+  expect(home.getByText("Software Engineer & AI Builder")).toBeTruthy();
+  expect(home.getByText("Mumbai, India")).toBeTruthy();
+  expect(home.getByText("I build intelligent, scalable, and user-centric digital products at the intersection of software engineering, artificial intelligence, and modern web technologies.")).toBeTruthy();
+  for (const [label, value] of [["DSA Problems", "700+"], ["CGPA", "9.575/10"], ["Projects", "10+"]]) {
+    expect(home.getByText(label, { selector: "dt" }).nextElementSibling?.textContent).toBe(value);
+  }
+});
+
+it("exposes labeled public profiles with safe new tabs and a direct email action", () => {
+  app();
+  const home = within(document.getElementById("home")!);
+  const profiles = {
+    GitHub: "https://github.com/AkshatSharma555",
+    LinkedIn: "https://www.linkedin.com/in/akshat-sharma-6664422b3",
+    LeetCode: "https://leetcode.com/u/Akshat_Sharma_518/",
+  };
+  for (const [name, href] of Object.entries(profiles)) {
+    const link = home.getByRole("link", { name });
+    expect(link.getAttribute("href")).toBe(href);
+    expect(link.getAttribute("target")).toBe("_blank");
+    expect(link.getAttribute("rel")).toContain("noopener");
+    expect(link.getAttribute("rel")).toContain("noreferrer");
+  }
+  const email = home.getByRole("link", { name: "Email" });
+  expect(email.getAttribute("href")).toBe("mailto:s.akshat340@gmail.com");
+  expect(email.hasAttribute("target")).toBe(false);
+});
+
+it("offers the verified download in hero, desktop and mobile navigation", async () => {
+  app();
+  const toggle = screen.getByRole("button", { name: "Navigation menu" });
+  await userEvent.click(toggle);
+  const downloads = screen.getAllByRole("link", { name: "Download Resume" });
+  expect(downloads).toHaveLength(3);
+  for (const link of downloads) {
+    expect(link.getAttribute("href")).toBe("/documents/Akshat-Sharma-Resume.pdf");
+    expect(link.hasAttribute("download")).toBe(true);
+  }
+});
+
+it("distinguishes a viewer fallback from a direct document download", () => {
+  render(<ResumeLink resume={{ kind: "viewer", href: "https://example.org/view" }} />);
+  const link = screen.getByRole("link", { name: "View Resume" });
+  expect(link.hasAttribute("download")).toBe(false);
+  expect(link.getAttribute("rel")).toBe("noopener noreferrer");
+});
+
+it("renders each technology once to assistive technology across motion changes", async () => {
+  app();
+  const stack = within(screen.getByRole("group", { name: "Technology stack" }));
+  const labels = () => stack.getAllByRole("listitem").map(item => item.textContent);
+  const moving = labels();
+  expect(new Set(moving).size).toBe(16);
+  await userEvent.click(screen.getByRole("button", { name: "Pause animations" }));
+  expect(labels()).toEqual(moving);
+  await userEvent.click(screen.getByRole("button", { name: "Resume animations" }));
+  expect(labels()).toEqual(moving);
 });

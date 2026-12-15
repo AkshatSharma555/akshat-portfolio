@@ -1,5 +1,11 @@
 # React Bits integration
 
+## Batch 03 • 15 December 2026
+
+Reviewed the [official gallery](https://reactbits.dev/) against the existing adaptations. Keep DotGrid, PillNav and restrained surname shine. The dedicated marquee already handles a static list, hover and visibility. Extra text rotations, magnetic targets and image trails would compete with reading or keyboard targeting. No new effects package or licensing changes.
+
+## Integration reference
+
 Keep the existing local adaptations in src/components/react-bits. No new component library or effect was imported. Use the [official source](https://github.com/DavidHDev/react-bits) and review the [upstream license](https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md) and file revision before future imports. Retain copyright and permission notices with distributions. Do not distribute these components as a standalone kit. Recheck licensing for any future client product.
 
 | Component | Current integration |
@@ -8,8 +14,8 @@ Keep the existing local adaptations in src/components/react-bits. No new compone
 |MagicBento|Services only. Visible fine-pointer grid above 768px. Eight particles per active card. Scoped GSAP tweens and pointer-transparent spotlight. Disable and clean up when inactive.|
 |PillNav|Native desktop anchors and aria-current. GSAP owns the hover fill. Skip intro and hover when static. Keep focus independent of hover.|
 |ShinyText|Hero foreground and readable accent-ink. Static name when inactive.|
-|TextType|Visual roles only. Expose a stable role list to assistive technology and remove cursor timers when inactive.|
-|VariableProximity|Active hero and fine pointers only. Coalesce pointer input with animation frames. Weight variation depends on installed font support.|
+|TextType|Retained locally. The landing uses a persistent professional headline.|
+|VariableProximity|Retained locally and unmounted from the landing. Check font support before reuse.|
 
 For later review, retain restrained name shine for Hero, consider a pausable logo loop for Skills, one SpotlightCard treatment for Projects, a simple reveal for Experience, restrained badge shine for Achievements and focus feedback for Contact. Avoid overlapping engines. No future section is implemented by these suggestions.
 

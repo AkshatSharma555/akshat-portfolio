@@ -1,10 +1,32 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowDownRight, Download, ExternalLink } from "lucide-react";
+import { profile, type Resume } from "../../constants/profile";
 
-export const HeroButtons = () => (
-  <div className="mt-4">
-    <a href="#projects" className="btn btn-primary group px-7">
-      View Projects
-      <ArrowUpRight aria-hidden="true" size={18} className="motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5" />
+export function ResumeLink({ resume, compact, onClick }: {
+  resume?: Resume;
+  compact?: boolean;
+  onClick?: () => void;
+}) {
+  if (!resume) return null;
+  const local = resume.kind === "download";
+  const label = local ? "Download Resume" : "View Resume";
+  const Icon = local ? Download : ExternalLink;
+  return (
+    <a href={resume.href} aria-label={label} onClick={onClick}
+      {...(local ? { download: true } : { target: "_blank", rel: "noopener noreferrer" })}
+      className={compact ? "btn nav-resume" : "btn btn-secondary"}>
+      {compact && local ? "Resume" : label}
+      <Icon size={16} aria-hidden="true" />
     </a>
-  </div>
-);
+  );
+}
+
+export function HeroButtons() {
+  return (
+    <div className="hero-actions">
+      <a className="btn btn-primary" href={profile.work.href}>
+        {profile.work.label} <ArrowDownRight aria-hidden="true" size={18} />
+      </a>
+      <ResumeLink resume={profile.resume} />
+    </div>
+  );
+}

@@ -35,14 +35,14 @@ export const TechStackMarquee = () => {
   const visible = useInView(ref);
   const still = useStaticMotion();
   return (
-    <div ref={ref} className="shell overflow-hidden py-4" role="group" aria-label="Technology stack">
-      <div className={still ? "" : "stack-track"} data-idle={!visible}>
+    <div ref={ref} className="shell technology-band" role="group" aria-label="Technology stack">
+      <div className={still ? "stack-static" : "stack-track"} data-idle={!visible}>
         {(still ? [0] : [0, 1]).map(copy => (
           <ul key={copy} aria-hidden={copy === 1}
-            className={still ? "flex flex-wrap justify-center gap-3" : "flex gap-4 pr-4"}>
+            className={still ? "flex flex-wrap justify-center gap-3" : "flex gap-9 pr-9"}>
             {technologies.map(tech => (
-              <li key={tech.name} className="tech-badge text-sm px-4 py-2 whitespace-nowrap">
-                <tech.icon aria-hidden="true" size={18} />{tech.name}
+              <li key={tech.name} className="stack-item">
+                <tech.icon aria-hidden="true" size={21} />{tech.name}
               </li>
             ))}
           </ul>

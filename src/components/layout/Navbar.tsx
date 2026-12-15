@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useStaticMotion } from "../../hooks/useMotion";
+import { profile } from "../../constants/profile";
+import { ResumeLink } from "../ui/HeroButtons";
 import { IconButton } from "../ui/Button";
 import { Sun, Moon, Menu, X, Pause, Play } from "lucide-react";
 import { motion } from "framer-motion";
@@ -42,7 +44,7 @@ export const Navbar = ({ onToggleMotion }: { onToggleMotion?: () => void }) => {
 
   return (
     <header
-      className="fixed top-6 inset-x-0 layer-nav flex justify-center px-4 md:px-8 pointer-events-none"
+      className="landing-header fixed inset-x-0 layer-nav flex justify-center pointer-events-none"
       onBlur={event => {
         if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
       }}
@@ -53,14 +55,14 @@ export const Navbar = ({ onToggleMotion }: { onToggleMotion?: () => void }) => {
         }
       }}
     >
-      <nav aria-label="Main" className="pointer-events-auto flex items-center justify-between px-4 sm:px-7 py-2.5 w-full max-w-6xl rounded-full nav-glass backdrop-blur-lg border border-border">
-        <a href="#home" onClick={() => setOpen(false)} className="font-extrabold tracking-tighter text-xl text-foreground">
-          AKSHAT.
+      <nav aria-label="Main" className="landing-nav nav-glass pointer-events-auto">
+        <a href="#home" onClick={() => setOpen(false)} className="wordmark">
+          {profile.name.split(" ")[0].toUpperCase()}<span>.</span>
         </a>
         <div className="hidden lg:flex items-center">
           <PillNav items={navLinks} activeHref={active} />
         </div>
-        <div className="flex items-center gap-1">
+        <div className="nav-tools">
           {onToggleMotion && (
             <IconButton aria-label={still ? "Resume animations" : "Pause animations"}
               title={still ? "Resume animations" : "Pause animations"} onClick={onToggleMotion}>
@@ -70,6 +72,7 @@ export const Navbar = ({ onToggleMotion }: { onToggleMotion?: () => void }) => {
           <IconButton onClick={toggleTheme} aria-label="Toggle Theme">
             {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
           </IconButton>
+          <div className="hidden lg:block"><ResumeLink compact resume={profile.resume} /></div>
           <IconButton
             ref={toggle}
             className="lg:hidden"
@@ -81,7 +84,7 @@ export const Navbar = ({ onToggleMotion }: { onToggleMotion?: () => void }) => {
             {open ? <X size={20} /> : <Menu size={20} />}
           </IconButton>
         </div>
-        <div id="mobile-links" hidden={!open} className="absolute top-20 left-4 right-4 lg:hidden">
+        <div id="mobile-links" hidden={!open} className="absolute top-20 inset-x-3 lg:hidden max-h-[calc(100svh-7rem)] overflow-auto">
           {open && (
             <motion.ul
               initial={still ? false : { opacity: 0, y: -12 }}
@@ -101,6 +104,10 @@ export const Navbar = ({ onToggleMotion }: { onToggleMotion?: () => void }) => {
                   </a>
                 </li>
               ))}
+              {profile.resume && <li className="pt-2 border-t border-border"><ResumeLink resume={profile.resume} onClick={() => {
+                setOpen(false);
+                toggle.current?.focus();
+              }} /></li>}
             </motion.ul>
           )}
         </div>

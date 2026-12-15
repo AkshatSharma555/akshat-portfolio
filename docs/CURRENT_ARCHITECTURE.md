@@ -1,5 +1,11 @@
 # Current architecture
 
+## Batch 03 • 15 December 2026
+
+The typed profile and metrics in src/constants/profile.ts feed Navbar, Hero, HeroButtons, HeroPortrait and the existing About work link and project statistic. src/config/nav.ts filters planned destinations. Hero imports landing.css for the landing composition, floating header and marquee. TechStackMarquee retains the existing icon list and gives only one copy to assistive technology.
+
+Vite checks the owner-approved PDF at configuration load and defines import.meta.env.PUBLIC_RESUME as a relative path or null. The profile resolves public assets against BASE_URL. ResumeLink accepts a download, a separately verified viewer or no destination. The last case renders nothing. A changed file at the approved path stops configuration until explicitly reviewed. Restart Vite after asset changes. Every file under public/ can ship, so keep unapproved material outside that directory.
+
 ## Batch 02 • design integration
 
 App supplies the pause context, skip link and main landmark. useMotion.ts owns live media subscription, static-mode and shared reveal conventions. No package changes. Section wraps Container, while SectionHeading and utils/headingLabel adapt existing data. Native CTA links share button classes. Button and IconButton handle actions. Ambient controls decorative Framer loops. Follow [tokens and layout](DESIGN_SYSTEM.md), [motion](MOTION_SYSTEM.md) and [React Bits guidance](REACT_BITS_STRATEGY.md). Continue with the same ThemeProvider and content models.
