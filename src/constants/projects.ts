@@ -2,7 +2,6 @@ export type ImageType = "screenshot" | "artwork" | "concept" | "architecture";
 
 export interface ProjectImage {
   file: string;
-  available: boolean;
   type: ImageType;
   alt: string;
 }
@@ -42,9 +41,15 @@ export interface ProjectType {
 
 export const projectsHeader = {
   badge: "04 — FEATURED WORK",
-  title: "Engineering ideas into real products.",
-  description: "A curated collection of software platforms, intelligent systems and real-world engineering solutions.",
+  title: "Engineering in action.",
+  description: "Selected products and engineering solutions.",
 };
+
+const images: string[] = import.meta.env.PROJECT_IMAGES;
+
+export function hasProjectImage(file: string) {
+  return images.includes(file);
+}
 
 const catalog: ProjectType[] = [
   {
@@ -59,7 +64,6 @@ const catalog: ProjectType[] = [
     implementedTechnologies: [],
     cover: {
       file: "project-atlas.webp",
-      available: false,
       type: "architecture",
       alt: "Proposed Atlas pipeline from service telemetry to a recommendation reviewed by an engineer",
     },
@@ -87,7 +91,6 @@ const catalog: ProjectType[] = [
     implementedTechnologies: ["React.js", "Node.js", "MongoDB", "Socket.io", "Firebase", "Express.js", "Cohere"],
     cover: {
       file: "engiverse.png",
-      available: true,
       type: "screenshot",
       alt: "EngiVerse landing page with its student dashboard entry point",
     },
@@ -97,6 +100,7 @@ const catalog: ProjectType[] = [
       video: "https://youtu.be/29wNNnYij68",
     },
     details: {
+      solution: "An interview controller uses Cohere for mock interviews. Task offers connect peers, who can move from messaging to a synchronized drawing board without leaving the workspace.",
       problem: "Career preparation and peer collaboration span several tools.",
       features: ["Interview history and reports", "Job listings", "Task offers", "Shared drawing and messaging"],
       architecture: ["React client", "Express API and MongoDB models", "Socket.io messaging", "Firebase board synchronization"],
@@ -114,7 +118,6 @@ const catalog: ProjectType[] = [
     implementedTechnologies: ["React.js", "MSAL", "Docxtemplater", "Node.js", "MongoDB", "Express.js"],
     cover: {
       file: "wordautomate.png",
-      available: true,
       type: "screenshot",
       alt: "WordAutomate home page introducing the lab documentation generator",
     },
@@ -123,6 +126,7 @@ const catalog: ProjectType[] = [
       live: "https://word-automate.vercel.app",
     },
     details: {
+      features: ["Microsoft sign-in with an MSAL popup", "Per-student placeholder replacement with Docxtemplater", "Batch PDF generation and a shared file workspace"],
       problem: "Editing a separate copy of the same academic template for each student is repetitive.",
       solution: "Render one document per selected student and share the generated files through a workspace.",
       architecture: ["Microsoft sign-in", "Client batch loop", "DOCX rendering", "PDF conversion and file storage"],
@@ -140,7 +144,6 @@ const catalog: ProjectType[] = [
     implementedTechnologies: ["Firebase", "Node.js", "React.js", "Express.js"],
     cover: {
       file: "smart-vault-os.webp",
-      available: false,
       type: "concept",
       alt: "Smart Vault OS project illustration",
     },
@@ -149,6 +152,9 @@ const catalog: ProjectType[] = [
       video: "https://youtu.be/j0hKNxp_IzY?si=qsdx6nrNR4wB1tRW",
     },
     details: {
+      problem: "A vault owner away from the device needs to check its condition and review past access attempts.",
+      solution: "The dashboard separates health checks and remote requests from the event history. Owners can export the log as CSV for later review.",
+      architecture: ["React dashboard for commands and health checks", "Node.js and Express controllers for vault events", "Firebase event records and Telegram notifications"],
       features: ["Device health", "Event log export", "Remote commands", "Telegram alerts"],
     },
   },
@@ -164,7 +170,6 @@ const catalog: ProjectType[] = [
     implementedTechnologies: ["React.js", "Express.js", "MongoDB", "Cloudinary", "Node.js"],
     cover: {
       file: "my-estate-portal.webp",
-      available: false,
       type: "concept",
       alt: "My Estate Portal project illustration",
     },
@@ -173,6 +178,9 @@ const catalog: ProjectType[] = [
       live: "https://my-estate-portal.vercel.app",
     },
     details: {
+      problem: "A property listing needs to stay current while the people managing it keep track of prospective buyers’ questions.",
+      solution: "Visitors use a public catalog and inquiry form. Administrators sign in to publish or remove listings and review messages.",
+      architecture: ["React listing and administration views", "Express routes for listings and inquiries", "MongoDB records and Cloudinary image storage"],
       features: ["Property listings", "Image uploads", "Inquiry management"],
     },
   },
@@ -188,7 +196,6 @@ const catalog: ProjectType[] = [
     implementedTechnologies: ["Python", "FastAPI", "React.js", "Transformers", "VADER"],
     cover: {
       file: "ai-news-summarizer.webp",
-      available: false,
       type: "concept",
       alt: "AI News Summarizer project illustration",
     },
@@ -197,6 +204,9 @@ const catalog: ProjectType[] = [
     },
     distinction: "1st Place — INNOSPARK 2025 Ideathon",
     details: {
+      problem: "Following a stream of long articles takes time, especially when readers encounter unfamiliar languages.",
+      solution: "The API summarizes retrieved stories and scores sentiment with VADER. Translation is optional, and the browser stores bookmarks so readers can return to a story.",
+      features: ["Article summaries", "Sentiment scores", "On-demand translation and local bookmarks"],
       architecture: ["FastAPI news retrieval", "Summarization and sentiment analysis", "Optional translation", "Browser bookmarks"],
     },
   },
@@ -212,7 +222,6 @@ const catalog: ProjectType[] = [
     implementedTechnologies: ["React.js", "Node.js", "MongoDB", "Express.js"],
     cover: {
       file: "ai-resume-builder.webp",
-      available: false,
       type: "concept",
       alt: "AI Resume Builder project illustration",
     },
@@ -221,6 +230,9 @@ const catalog: ProjectType[] = [
       live: "https://ai-resume-builder-murex-one.vercel.app",
     },
     details: {
+      problem: "Changing the format of a resume can interrupt the work of revising individual entries.",
+      solution: "The editor keeps content separate from the chosen template. Writers can request revisions for a summary or job description and check the result in the preview before printing.",
+      architecture: ["React section editor and live preview", "Express handlers for AI assistance and saved resumes", "Browser print dialog for PDF export"],
       features: ["Template selection", "Summary and experience editing", "Preview and print", "Visibility settings"],
     },
   },
@@ -236,7 +248,6 @@ const catalog: ProjectType[] = [
     implementedTechnologies: ["Python", "Streamlit", "NLP", "Matplotlib"],
     cover: {
       file: "whatsapp-chat-analyzer.webp",
-      available: false,
       type: "concept",
       alt: "WhatsApp Chat Analyzer project illustration",
     },
@@ -245,6 +256,9 @@ const catalog: ProjectType[] = [
       live: "https://whatsapp-chat-analyzer-nvh5sfm45pwjntt3vpgvkk.streamlit.app",
     },
     details: {
+      problem: "A chronological chat export makes it difficult to compare patterns across days or months.",
+      solution: "Python preprocessing turns messages into data for activity and language analysis. Streamlit displays timelines alongside frequency charts and heatmaps.",
+      architecture: ["Chat export preprocessing", "Aggregation by time and message content", "Streamlit dashboard and Matplotlib charts"],
       features: ["Timeline aggregation", "Activity heatmaps", "Emoji frequency", "Sentiment analysis"],
     },
   },
@@ -260,7 +274,6 @@ const catalog: ProjectType[] = [
     implementedTechnologies: ["React.js", "Express.js", "JWT", "bcryptjs", "Node.js", "MongoDB"],
     cover: {
       file: "mern-authentication-system.webp",
-      available: false,
       type: "concept",
       alt: "MERN Authentication System project illustration",
     },
@@ -268,6 +281,9 @@ const catalog: ProjectType[] = [
       github: "https://github.com/AkshatSharma555/mern-authentication-system",
     },
     details: {
+      problem: "Account access needs to cover forgotten passwords and unverified email addresses as well as normal sign-in.",
+      solution: "The server uses bcryptjs for password hashing. After sign-in, middleware verifies the signed token before an account request reaches the protected controller.",
+      architecture: ["React account forms", "Express routes and JWT middleware", "Account controllers and MongoDB records"],
       features: ["Email verification", "Password reset", "Token checks"],
     },
   },
@@ -283,7 +299,6 @@ const catalog: ProjectType[] = [
     implementedTechnologies: ["JavaScript", "HTML5", "CSS3"],
     cover: {
       file: "javascript-mini-projects.webp",
-      available: false,
       type: "concept",
       alt: "JavaScript Mini-Projects project illustration",
     },
@@ -291,12 +306,15 @@ const catalog: ProjectType[] = [
       github: "https://github.com/AkshatSharma555/BasicProjects",
     },
     details: {
+      problem: "Different browser interactions need different ways to keep what the user sees in sync with what they just did.",
+      solution: "The quiz updates its score in response to answers. The expense tracker saves entries in local storage, while the recipe finder turns search results into visible items.",
+      architecture: ["HTML and CSS interfaces", "JavaScript event handlers and DOM updates", "Local storage in the expense tracker"],
       features: ["Quiz scoring", "Drag and drop", "Expense tracking", "Recipe search"],
     },
   },
 ];
 
-// The explicit editorial order is shared by the homepage and future project pages.
+// The explicit editorial order is shared by the carousel, gallery and case studies.
 export const projectsData = catalog
   .filter(project => project.visibility === "public")
   .sort((a, b) => a.order - b.order);

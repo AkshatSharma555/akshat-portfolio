@@ -1,4 +1,8 @@
-# Project research • 15 December 2026
+# Project research
+
+## Batch 05 final • 16 December 2026
+
+The nine source reviews below remain the evidence for the case studies. Added problem framing, workflow and architecture explanations based on those notes. No new performance, individual contribution, deployment or quality claims. No private code was accessed. Read-only HTTPS GETs followed redirects for the nine source links, five live destinations and two videos. All 16 returned 200. The excluded MERN LinkedIn demonstration returned 404 again. These checks establish HTTP reachability only. The earlier recommendation to recheck Streamlit in 05C is satisfied at this level. The historical Smart India Hackathon note stays internal.
 
 ## Method and limits
 

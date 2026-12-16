@@ -1,5 +1,9 @@
 # Portfolio design system
 
+## Batch 05 final • 16 December 2026
+
+Use one ProjectCard with h3 on home and h2 in the gallery. Keep 16:9 media, readable untruncated copy, compact tags and bottom-aligned actions. The electric-blue outline, diagram, status and distinction identify Atlas within the same footprint. Match gallery columns to visible carousel cards at 1 below 640px, 2 from 640px, 3 from 1024px and 4 from 1280px. Use a single grid row with auto-flow columns on home and a wrapping grid only on /projects. Provide keyboard access, labeled actions, visible focus and a measured progress bar. The 05A banner, pair and list are retired.
+
 ## Batch 05A • 15 December 2026
 
 Projects uses the shared shell and heading with a full-width, accent-bordered Atlas card, a two-up screenshot pair from 760px and seven ruled rows. Standard records use four columns from 1000px, a thumbnail and aligned text below that and a compact phone layout under 760px. Captions distinguish conceptual artwork. Project actions wrap with 44px minimum heights and visible focus. Keep all descriptions available at every width.

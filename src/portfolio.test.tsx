@@ -7,7 +7,7 @@ import { ThemeProvider } from "./hooks/ThemeProvider";
 import { ResumeLink } from "./components/ui/HeroButtons";
 import { Navbar } from "./components/layout/Navbar";
 import { ProjectCard } from "./components/ui/ProjectCard";
-import { projectsData } from "./constants/projects";
+import { hasProjectImage, projectsData } from "./constants/projects";
 import html from "../index.html?raw";
 
 import { Button, IconButton } from "./components/ui/Button";
@@ -27,6 +27,7 @@ beforeEach(() => {
   // Use the actual jsdom storage instead of Node 25's global Web Storage shim.
   vi.stubGlobal("localStorage", jsdom.window.localStorage);
   localStorage.clear();
+  vi.stubGlobal("scrollTo", vi.fn());
 });
 
 afterEach(() => {
@@ -133,17 +134,18 @@ it("shows one safe, project-specific video link when other destinations are miss
   const video = projectsData[3].links!.video;
   render(<ProjectCard project={{ ...projectsData[3], links: { video } }} />);
   const link = screen.getByRole("link", { name: "Demo Video for Smart Vault OS" });
-  expect(screen.getAllByRole("link")).toHaveLength(1);
+  expect(screen.getAllByRole("link").filter(a => a.hasAttribute("target"))).toEqual([link]);
   expect(link.getAttribute("href")).toBe(video);
   expect(link.getAttribute("rel")).toContain("noopener");
   expect(link.getAttribute("rel")).toContain("noreferrer");
 });
 
 it("renders missing artwork without requesting a file or requiring actions", () => {
-  const view = render(<ProjectCard project={{ ...projectsData[3], links: undefined }} />);
+  const view = render(<ProjectCard project={{ ...projectsData[3],
+    cover: { ...projectsData[3].cover, file: "absent.webp" }, links: undefined }} />);
   expect(view.container.querySelector("img")).toBeNull();
   expect(view.container.querySelector(".work-art svg")).toBeTruthy();
-  expect(screen.queryByRole("link")).toBeNull();
+  expect(screen.getAllByRole("link")).toEqual([screen.getByRole("link", { name: /^View Project/ })]);
 });
 
 it("falls back on image failure and keeps project actions usable", () => {
@@ -178,23 +180,26 @@ it("presents Atlas as a developing product with a concept and no unverified acti
   const atlas = within(screen.getByRole("article", { name: "Project Atlas" }));
   expect(atlas.getByText("Flagship Final Year Project")).toBeTruthy();
   expect(atlas.getByText("Active Development")).toBeTruthy();
-  expect(atlas.getByText("Conceptual architecture")).toBeTruthy();
+  if (!hasProjectImage(projectsData[0].cover.file)) expect(atlas.getByText("Conceptual architecture")).toBeTruthy();
   expect(atlas.getByText(/Engineers make the final call/)).toBeTruthy();
-  expect(atlas.queryByRole("link")).toBeNull();
+  expect(atlas.getAllByRole("link")).toEqual([atlas.getByRole("link", { name: "View Project: Project Atlas" })]);
   expect(projectsData[0].implementedTechnologies).toEqual([]);
   expect(projectsData[0].plannedTechnologies).toContain("Prometheus");
   expect(atlas.queryByText("Prometheus")).toBeNull();
   expect(atlas.queryByRole("list", { name: "Selected technologies" })).toBeNull();
 });
 
-it("requests only the two published screenshots and preserves their descriptions", () => {
+it("requests only published covers including both original screenshots and preserves their descriptions", () => {
   app();
   const images = Array.from(document.querySelectorAll<HTMLImageElement>("#projects img"));
-  expect(images.map(img => img.getAttribute("src"))).toEqual([
+  const sources = images.map(img => img.getAttribute("src"));
+  expect(sources).toEqual(projectsData.filter(p => hasProjectImage(p.cover.file)).map(p => "/images/projects/" + p.cover.file));
+  expect(sources).toEqual(expect.arrayContaining([
     "/images/projects/engiverse.png", "/images/projects/wordautomate.png",
-  ]);
+  ]));
   for (const image of images) {
-    expect(image.alt).toMatch(/EngiVerse|WordAutomate/);
+    expect(image.alt).toBeTruthy();
+    if (image.src.endsWith(".png")) expect(image.alt).toMatch(/EngiVerse|WordAutomate/);
     expect(image.getAttribute("loading")).toBe("lazy");
     expect(image.getAttribute("width")).toBe("1600");
     expect(image.getAttribute("height")).toBe("900");
@@ -204,7 +209,7 @@ it("requests only the two published screenshots and preserves their descriptions
 it("exposes only the reviewed project destinations and preserves keyboard order", async () => {
   app();
   const work = within(document.getElementById("projects")!);
-  const links = work.getAllByRole("link");
+  const links = work.getAllByRole("link").filter(a => a.hasAttribute("target"));
   expect(links).toHaveLength(16);
   for (const link of links) {
     expect(link.getAttribute("href")).toMatch(/^https:\/\//);
@@ -214,8 +219,11 @@ it("exposes only the reviewed project destinations and preserves keyboard order"
   }
   expect(links.some(link => link.getAttribute("href")?.includes("linkedin"))).toBe(false);
   const user = userEvent.setup();
-  document.getElementById("projects")!.focus();
-  for (const link of links) {
+  const row = document.getElementById("project-track")!;
+  row.focus();
+  const actions = within(row).getAllByRole("link");
+  expect(actions).toHaveLength(26);
+  for (const link of actions) {
     await user.tab();
     expect(document.activeElement).toBe(link);
   }
@@ -223,7 +231,7 @@ it("exposes only the reviewed project destinations and preserves keyboard order"
 
 it("omits invalid destinations and keeps project content independent of profile CTAs", () => {
   render(<ProjectCard project={{ ...projectsData[2], links: { github: "#", live: "javascript:void(0)" } }} />);
-  expect(screen.queryByRole("link")).toBeNull();
+  expect(screen.getAllByRole("link")).toEqual([screen.getByRole("link", { name: /^View Project/ })]);
   app();
   const work = document.getElementById("projects")!;
   expect(work.textContent).not.toMatch(/Explore My Work|Download Resume|700\+|10\+ Projects|9\.575/);
@@ -462,4 +470,107 @@ it("publishes six distinct service outcomes without the retired multimedia offer
   }
   expect(services.queryByText(/multimedia|system visualization|AI-Driven Content/i)).toBeNull();
   expect(services.queryByRole("link")).toBeNull();
+});
+
+it("synchronizes the single carousel with arrows, keyboard, scroll boundaries and motion preferences", async () => {
+  app();
+  const row = screen.getByRole("region", { name: "Project collection" });
+  const previous = screen.getByRole("button", { name: "Previous projects" }) as HTMLButtonElement;
+  const next = screen.getByRole("button", { name: "Next projects" }) as HTMLButtonElement;
+  const progress = screen.getByRole("progressbar", { name: "Project scroll position" });
+  const links = within(row).getAllByRole("link", { name: /^View Project/ });
+  expect(links.map(a => a.getAttribute("href"))).toEqual(projectsData.map(p => "/projects/" + p.slug));
+  const move = vi.fn(({ left }: { left: number }) => { row.scrollLeft = left; });
+  Object.defineProperties(row, {
+    clientWidth: { value: 1180 },
+    scrollWidth: { value: 2980 },
+    scrollTo: { value: move },
+  });
+  vi.spyOn(row.children[1], "getBoundingClientRect").mockReturnValue({ left: 300 } as DOMRect);
+  fireEvent(window, new Event("resize"));
+  expect(previous.disabled).toBe(true);
+  expect(next.disabled).toBe(false);
+  fireEvent.click(next);
+  expect(move).toHaveBeenCalledWith({ left: 300, behavior: "smooth" });
+  row.scrollLeft = 900;
+  fireEvent.scroll(row);
+  expect(progress.getAttribute("aria-valuenow")).toBe("50");
+  expect(previous.disabled).toBe(false);
+  fireEvent.click(screen.getByRole("button", { name: "Pause animations" }));
+  fireEvent.click(previous);
+  expect(move).toHaveBeenLastCalledWith({ left: 600, behavior: "instant" });
+  expect(progress.getAttribute("aria-valuenow")).toBe("33");
+  row.focus();
+  await userEvent.keyboard("{ArrowRight}");
+  expect(move).toHaveBeenLastCalledWith({ left: 900, behavior: "instant" });
+  expect(progress.getAttribute("aria-valuenow")).toBe("50");
+  row.scrollLeft = 1799.8;
+  fireEvent.scroll(row);
+  expect(progress.getAttribute("aria-valuenow")).toBe("100");
+  expect(next.disabled).toBe(true);
+  fireEvent.click(next);
+  expect(move).toHaveBeenCalledTimes(3);
+});
+
+it("filters the gallery by title, technology and category and recovers from an empty result", async () => {
+  history.replaceState(null, "", "/projects");
+  app();
+  const user = userEvent.setup();
+  const input = await screen.findByRole("searchbox");
+  const cards = () => screen.queryAllByRole("article").map(card => within(card).getByRole("heading").textContent);
+  expect(cards()).toEqual(projectsData.map(p => p.title));
+  await user.type(input, "vAuLt");
+  expect(cards()).toEqual(["Smart Vault OS"]);
+  await user.clear(input);
+  await user.type(input, "firebase");
+  expect(cards()).toEqual(["EngiVerse", "Smart Vault OS"]);
+  await user.selectOptions(screen.getByRole("combobox"), "IoT & Security");
+  expect(cards()).toEqual(["Smart Vault OS"]);
+  await user.type(input, "zzz");
+  expect(cards()).toEqual([]);
+  expect(screen.getByRole("status").textContent).toMatch(/No matching projects/);
+  await user.click(screen.getByRole("button", { name: "Clear filters" }));
+  expect(location.search).toBe("");
+  expect(cards()).toHaveLength(10);
+});
+
+it.each(projectsData)("resolves $slug directly with adjacent projects in editorial order", async project => {
+  history.replaceState(null, "", "/projects/" + project.slug);
+  app();
+  expect(await screen.findByRole("heading", { level: 1, name: project.title })).toBeTruthy();
+  expect(document.title).toContain(project.title);
+  expect(screen.getByText(project.details!.problem!)).toBeTruthy();
+  expect(screen.getByText(project.details!.solution!)).toBeTruthy();
+  const directions = within(screen.getByRole("navigation", { name: "Project navigation" }));
+  const neighbors = projectsData.filter(p => Math.abs(p.order - project.order) === 1);
+  expect(directions.getAllByRole("link").map(a => a.getAttribute("href")))
+    .toEqual(neighbors.map(p => "/projects/" + p.slug));
+  expect(screen.queryByText("Testing")).toBeNull();
+});
+
+it("keeps theme and pause across gallery, detail and home fragment navigation", async () => {
+  const user = userEvent.setup();
+  app();
+  await user.click(themeButton());
+  await user.click(screen.getByRole("button", { name: "Pause animations" }));
+  await user.click(screen.getByRole("link", { name: "View All Projects" }));
+  await user.click(await screen.findByRole("link", { name: "View Project: Project Atlas" }));
+  expect(screen.getByText("Proposed architecture")).toBeTruthy();
+  await user.click(screen.getByRole("link", { name: /Next project.*EngiVerse/ }));
+  expect(location.pathname).toBe("/projects/engiverse");
+  expect(rootTheme().contains("dark")).toBe(false);
+  expect(screen.getByRole("button", { name: "Resume animations" })).toBeTruthy();
+  await user.click(screen.getByRole("link", { name: "Projects" }));
+  expect(location.pathname + location.hash).toBe("/#projects");
+  expect(document.activeElement).toBe(document.getElementById("projects"));
+  expect(localStorage.getItem("theme")).toBe("light");
+});
+
+it("offers a working gallery escape for unknown project addresses", async () => {
+  history.replaceState(null, "", "/projects/unpublished");
+  app();
+  expect(await screen.findByRole("heading", { name: "Page not found" })).toBeTruthy();
+  expect(document.title).toContain("Page not found");
+  await userEvent.click(screen.getByRole("link", { name: "Browse projects" }));
+  expect(screen.getByRole("searchbox")).toBeTruthy();
 });

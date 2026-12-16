@@ -1,5 +1,9 @@
 # Issue register and delivery order
 
+## Batch 05 final • 16 December 2026
+
+The final project batch supersedes the separate 05B and 05C plans. It delivers the compact carousel, shared cards, gallery, detail routes, link rechecks and media discovery. Add owner-approved media using the [manifest](PROJECT_IMAGE_MANIFEST.md) when available. Verify deep links on an authorized Vercel preview before release. Batch 06 remains gated on owner approval and verified experience, education and leadership information.
+
 ## Batch 05A • 15 December 2026
 
 05A delivers the approved public order, repository evidence, typed catalog and homepage showcase. After approval, 05B covers a separate gallery, filters, slug routes and evidence-backed case studies. Plan scoped SPA rewrites for direct refresh. 05C covers the eight remaining images, link rechecks and final polish. No later batch started.

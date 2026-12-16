@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { PagePosition, usePage } from "./hooks/usePage";
+import { lazy, Suspense, useState } from "react";
 import { MotionPaused, useMedia } from "./hooks/useMotion";
 import { Navbar } from "./components/layout/Navbar";
 import DotGrid from "./components/react-bits/DotGrid";
@@ -11,7 +12,10 @@ import { Projects } from "./components/sections/Projects";
 import { useTheme } from "./hooks/useTheme";
 
 
+const ProjectPages = lazy(() => import("./components/projects/ProjectPages"));
+
 const App = () => {
+  const { page, navigate } = usePage();
   const { theme } = useTheme();
 
   const [paused, setPaused] = useState(false);
@@ -19,7 +23,7 @@ const App = () => {
   const fine = useMedia("(hover: hover) and (pointer: fine)");
   return (
     <MotionPaused.Provider value={paused}>
-      <div data-paused={paused} className="relative min-h-screen w-full bg-background text-foreground">
+      <div onClick={navigate} data-paused={paused} className="relative min-h-screen w-full bg-background text-foreground">
         <a className="skip btn btn-primary" href="#main">Skip to content</a>
         {theme === "dark" && !reduced && !paused && fine && (
           <div aria-hidden="true" className="fixed inset-0 layer-art overflow-hidden pointer-events-none">
@@ -35,15 +39,22 @@ const App = () => {
           </div>
         )}
 
-        <Navbar onToggleMotion={reduced ? undefined : () => setPaused(value => !value)} />
+        <Navbar home={page.path === "/"} onToggleMotion={reduced ? undefined : () => setPaused(value => !value)} />
 
         <main id="main" tabIndex={-1} className="relative layer-page w-full flex flex-col items-center">
-          <Hero />
-          <TechStackMarquee />
-          <About />
-          <Skills />
-          <Services />
-          <Projects />
+          <Suspense fallback={<p role="status" className="pt-36">Loading projects…</p>}>
+            {page.path === "/" ? (
+              <>
+                <Hero />
+                <TechStackMarquee />
+                <About />
+                <Skills />
+                <Services />
+                <Projects />
+              </>
+            ) : <ProjectPages path={page.path} key={page.path} />}
+            <PagePosition page={page} />
+          </Suspense>
         </main>
       </div>
     </MotionPaused.Provider>

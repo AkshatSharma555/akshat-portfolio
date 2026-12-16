@@ -8,13 +8,17 @@ import PillNav from "../react-bits/PillNav";
 import { navLinks } from "../../config/nav";
 import { useTheme } from "../../hooks/useTheme";
 
-function useActiveSection() {
+const returnLinks = navLinks.map(link => ({ ...link, href: '/' + link.href }));
+
+function useActiveSection(home: boolean) {
   const [active, setActive] = useState("");
   useEffect(() => {
+    if (!home) return;
     const targets = navLinks.map(({ href }) => document.getElementById(href.slice(1)));
     const update = () => {
       const index = targets.findLastIndex(node => node && node.getBoundingClientRect().top <= 120);
-      setActive(navLinks[index]?.href ?? "");
+      const atEnd = window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      setActive(atEnd ? "#projects" : navLinks[index]?.href ?? "");
     };
     update();
     window.addEventListener("scroll", update, { passive: true });
@@ -23,16 +27,17 @@ function useActiveSection() {
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
     };
-  }, []);
-  return active;
+  }, [home]);
+  return home ? active : "/#projects";
 }
 
-export const Navbar = ({ onToggleMotion }: { onToggleMotion?: () => void }) => {
+export const Navbar = ({ home = true, onToggleMotion }: { home?: boolean; onToggleMotion?: () => void }) => {
   const still = useStaticMotion();
   const { theme, toggleTheme } = useTheme();
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
-  const active = useActiveSection();
+  const active = useActiveSection(home);
+  const links = home ? navLinks : returnLinks;
 
   useEffect(() => {
     const desktop = window.matchMedia("(min-width: 1024px)");
@@ -55,11 +60,11 @@ export const Navbar = ({ onToggleMotion }: { onToggleMotion?: () => void }) => {
       }}
     >
       <nav aria-label="Main" className="landing-nav nav-glass pointer-events-auto">
-        <a href="#home" onClick={() => setOpen(false)} className="wordmark">
+        <a href={home ? "#home" : "/#home"} onClick={() => setOpen(false)} className="wordmark">
           {profile.name.split(" ")[0].toUpperCase()}<span>.</span>
         </a>
         <div className="hidden lg:flex items-center">
-          <PillNav items={navLinks} activeHref={active} />
+          <PillNav items={links} activeHref={active} />
         </div>
         <div className="nav-tools">
           {onToggleMotion && (
@@ -90,7 +95,7 @@ export const Navbar = ({ onToggleMotion }: { onToggleMotion?: () => void }) => {
               transition={{ duration: 0.2 }}
               className="floating-panel text-foreground p-4"
             >
-              {navLinks.map(link => (
+              {links.map(link => (
                 <li key={link.href}>
                   <a
                     href={link.href}

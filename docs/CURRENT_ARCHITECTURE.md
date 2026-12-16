@@ -1,5 +1,11 @@
 # Current architecture
 
+## Batch 05 final • 16 December 2026
+
+The public catalog feeds a single horizontal Projects row, a lazy /projects grid and one ProjectDetail template at /projects/:slug. App retains the theme provider, motion state, navigation and DotGrid across route changes. usePage handles same-origin path changes and popstate. PagePosition runs after Suspense resolves to restore scroll, track position and focus. Within a page, anchors, downloads and modified clicks use browser behavior. Gallery filters use q and category in the current URL. The page module sets and restores document titles.
+
+Vite handles local SPA fallback. vercel.json rewrites /projects/:path* to /index.html for direct entry, following [Vercel’s Vite guide](https://vercel.com/docs/frameworks/frontend/vite) and [rewrite syntax](https://vercel.com/docs/rewrites). No hosting change was applied. Unknown slugs get a branded client-side missing page. This is not an HTTP 404. See [catalog](PROJECT_CATALOG.md) and [media](PROJECT_IMAGE_MANIFEST.md).
+
 ## Batch 05A • 15 December 2026
 
 src/constants/projects.ts defines ProjectType, ProjectImage and the explicitly ordered public selector. Projects renders one ProjectCard per record. Card presentation follows featured designation. AtlasArchitecture supplies the conceptual fallback. Other missing media use icon artwork. projects.css owns the responsive grid and motion. No new routes or libraries. Follow [catalog and routing guidance](PROJECT_CATALOG.md).

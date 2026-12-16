@@ -1,5 +1,9 @@
 # Verification history
 
+## Batch 05 final • 16 December 2026
+
+From 820dc2b, all 33 tests passed. The final 47 tests, TypeScript, ESLint, production build, both audits and whitespace checks exited 0 after addressing the newly reported transitive semver advisory. See [the final report](reports/BATCH_05_FINAL_PROJECT_EXPERIENCE_REPORT.md) for commands, intermediate issues, Chrome measurements and coverage.
+
 ## Batch 05A • 15 December 2026
 
 At clean 7e10eec the 28 regression tests passed. Final typecheck, lint, 33 tests, build, full and production audits and diff checks exited 0. New cases exercise exact ordering, featured count, exclusion of MCA, Atlas status and planned technologies, image loading, safe actions, keyboard order and anti-repetition. See [05A measurements, intermediate issues and Chrome review](reports/BATCH_05A_PROJECT_SHOWCASE_REPORT.md).

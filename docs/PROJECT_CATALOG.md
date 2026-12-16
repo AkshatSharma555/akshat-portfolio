@@ -1,4 +1,4 @@
-# Project catalog • Batch 05A
+# Project catalog • Batch 05 final
 
 src/constants/projects.ts is the canonical application model. This table records the approved editorial order at this checkpoint. Keep display order independent of repository dates and popularity.
 
@@ -19,12 +19,10 @@ src/constants/projects.ts is the canonical application model. This table records
 
 - ProjectType contains ID, slug, order, visibility, title, optional subtitle, category, placement, status, distinction and description. The public selector filters visibility and sorts by owner-defined order. Never store confidential content in client modules, including drafts. A display filter is not a security boundary.
 - Atlas is the flagship final-year software platform in active development. Its full title is AI-Powered Cloud Infrastructure Decision Intelligence Platform. Human review is central. Domains are the displayed tags. No integrated stack is verified. Its plannedTechnologies and target architecture describe intended work only. Do not display as delivered capabilities or suggest live monitoring.
-- For other projects select up to four implementedTechnologies for the homepage. Keep any technology roadmap separate. Details can hold an overview, problem, solution, features, architecture, challenges, testing, deployment, limitations, achievements and contributions. Only populate supported facts. The optional gallery and cover share the image model.
+- For other projects display the first three implementedTechnologies on cards. Keep any technology roadmap separate. Details can hold an overview, problem, solution, features, architecture, challenges, testing, deployment, limitations, achievements and contributions. Only populate supported facts. The optional gallery and cover share the image model.
 - Only supply approved HTTPS github, live and video values. Missing or invalid actions disappear. No fake case-study links. See [research evidence](PROJECT_RESEARCH.md) and [image instructions](PROJECT_IMAGE_MANIFEST.md).
 - Each project renders once. The homepage has no project count, profile metrics, work CTA or resume action inside Projects. Project-specific technology references explain the individual product.
 
-## Preparation for Batch 05B
+## Published routes
 
-Prefer client routing in the existing React/Vite application with /projects and /projects/:slug, lazy-loading the gallery and details. Keep /#projects on the homepage. Resolve only public slugs, provide a clear missing-page state and support back/forward navigation, section return, title and focus management. Confirm any dependency before installation. For direct visits and refreshes configure Vercel rewrites scoped to gallery and detail paths to serve the SPA entry while leaving static files and APIs alone. Check cleanUrls before choosing /index.html or /. See [Vercel’s Vite guide](https://vercel.com/docs/frameworks/frontend/vite). Verify in an approved preview before deployment. No routes or hosting settings were added here.
-
-Request per-project responsibility, tradeoffs, reproducible testing, deployment notes, evidence of outcomes and publication rights. Separate large future detail payloads from homepage assets. Keep the same stable IDs and source records.
+Use /#projects for the home carousel and /projects for the searchable gallery. Append each exact slug above to /projects/ for detail pages. The placement field records editorial priority. It never changes card dimensions. Gallery search checks titles, implemented technologies and focus domains. Atlas planned tools are kept separate. Case studies render available evidence and omit unconfirmed sections. Request project-specific responsibilities, tests, tradeoffs, deployment notes and publication rights before extending these records.

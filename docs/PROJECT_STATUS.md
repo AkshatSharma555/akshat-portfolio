@@ -1,5 +1,9 @@
 # Project status
 
+## Batch 05 final • 16 December 2026
+
+Local Batch 05 engineering checkpoint on feat/phase-05-complete-project-experience from 820dc2b. The carousel replaces the rejected 05A layout. Gallery and ten detail routes are implemented. See [delivery and evidence](reports/BATCH_05_FINAL_PROJECT_EXPERIENCE_REPORT.md). Await owner review. Eight WebP files and an optional replacement MERN demonstration are outstanding. No push, merge, deployment or Batch 06 work.
+
 ## Batch 05A • 15 December 2026
 
 Implemented locally on feat/phase-05a-project-showcase from 7e10eec. All 33 tests, build, lint, type checking and audits passed. Review the [05A report](reports/BATCH_05A_PROJECT_SHOWCASE_REPORT.md), [catalog](PROJECT_CATALOG.md), [evidence](PROJECT_RESEARCH.md) and [media manifest](PROJECT_IMAGE_MANIFEST.md). No deployment. Await explicit approval before 05B.

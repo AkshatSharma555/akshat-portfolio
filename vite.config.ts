@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
@@ -12,7 +12,16 @@ if (present && createHash('sha256').update(readFileSync(file)).digest('hex') !==
   throw new Error('Review the replacement public resume and update its approved hash before serving it.')
 }
 
+// Discover approved image filenames at server startup and production build.
+const imageDir = new URL('./public/images/projects/', import.meta.url)
+const images = existsSync(imageDir)
+  ? readdirSync(imageDir).filter(name => /\.(png|webp)$/i.test(name))
+  : []
+
 export default defineConfig({
   plugins: [react()],
-  define: { 'import.meta.env.PUBLIC_RESUME': JSON.stringify(present ? resume : null) },
+  define: {
+    'import.meta.env.PUBLIC_RESUME': JSON.stringify(present ? resume : null),
+    'import.meta.env.PROJECT_IMAGES': JSON.stringify(images),
+  },
 })

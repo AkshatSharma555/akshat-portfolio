@@ -1,5 +1,9 @@
 # Feature inventory
 
+## Batch 05 final • 16 December 2026
+
+The homepage has one ten-card carousel with arrows, swipe, trackpad, keyboard control and position feedback. View All Projects opens a responsive searchable gallery with category selection, reset and empty state. Each approved slug has a case study with adjacent-project links. Missing media, invalid links and unknown pages have explicit handling. The 05A editorial treatment below is historical.
+
 ## Batch 05A • 15 December 2026
 
 Projects now presents a conceptual flagship diagram, two featured screenshot cards and seven open rows. The previous carousel and its controls are retired. Card actions appear only for available HTTPS destinations. The MERN demonstration remains hidden. See [the delivery report](reports/BATCH_05A_PROJECT_SHOWCASE_REPORT.md).

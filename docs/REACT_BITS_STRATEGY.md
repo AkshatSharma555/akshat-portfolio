@@ -1,5 +1,9 @@
 # React Bits integration
 
+## Batch 05 final • 16 December 2026
+
+Keep the page DotGrid and shared SectionHeading reveal. Use CSS for subtle fine-pointer image zoom and movement of the Atlas diagram. Native scroll snap owns carousel movement. Arrow actions request instant scrolling during pause or reduced motion. There is no autoplay, clone track, extra animation loop, new component import or license change. Skip tilt, glare and additional spotlights to keep small text and screenshots stable.
+
 ## Batch 05A • 15 December 2026
 
 Projects retains the existing page DotGrid and heading reveal. A small CSS lift on the diagram and image scale on fine-pointer hover give depth without additional SpotlightCard, GlareHover, TiltedCard, AnimatedContent or GradualBlur imports. Repeating MagicBento particles here would compete with product imagery. Both transforms respect pause and reduced motion. No new upstream code or licenses.

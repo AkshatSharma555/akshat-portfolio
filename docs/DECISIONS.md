@@ -1,5 +1,12 @@
 # Decisions
 
+## Batch 05 final • 16 December 2026
+
+- Keep the verified 05A data and replace only the rejected project layout. Home supports scanning, /projects supports search, and details carry the engineering evidence.
+- Native CSS scroll snap plus measured positions handle responsive layouts. The History API and one lazy module cover the small route set without a new dependency.
+- Discover covers at startup/build. Preserve conceptual labels and do not infer a shipped Atlas stack from its roadmap.
+- Patch the development-only semver resolution to 6.3.2 after the full baseline audit flagged 6.3.1. No manifest change or forced upgrade.
+
 ## Batch 05A • 15 December 2026
 
 - Follow the approved project order. Keep MCA Analyzer as historical evidence outside the browser catalog. Atlas has a proposed architecture, a human decision step and no claimed deployment.
