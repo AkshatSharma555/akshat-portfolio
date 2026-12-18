@@ -1,8 +1,8 @@
 # Project status
 
-## Batch 06 • 18 December 2026
+## Batch 06 complete • Development paused
 
-Batch 06 implemented locally on feat/phase-06-professional-experience from approved 06ef012. Three professional internships, four owner-approved original PDF credentials and Experience navigation are ready for review. See [the implementation report](reports/BATCH_06_PROFESSIONAL_EXPERIENCE_REPORT.md). Education and additional internships remain outside this release. No push, merge, deployment or Batch 07 work.
+The owner approved Batches 00 through 06, including the original certificate correction at 9b27de2. Main includes the approved application and documentation. All 54 regression tests, type checking, lint, the production build and whitespace checks passed. Future batches are paused pending owner decisions. Batch 07 has not started.
 
 ## Batch 05 final • 16 December 2026
 
