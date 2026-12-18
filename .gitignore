@@ -44,9 +44,11 @@ blob-report/
 *.tmp
 .tmp/
 
-# Keep private originals out of version control. Vite also checks document hashes.
+# Only the approved documents are public. Vite also verifies their hashes.
 /public/documents/*
 !/public/documents/Akshat-Sharma-Resume.pdf
 /public/credentials/*
-!/public/credentials/*-redacted.jpg
-!/public/credentials/*-redacted.pdf
+!/public/credentials/muquestionpapers-award.pdf
+!/public/credentials/muquestionpapers.pdf
+!/public/credentials/sies.pdf
+!/public/credentials/nelumbus.pdf

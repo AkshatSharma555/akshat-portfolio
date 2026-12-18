@@ -2,7 +2,7 @@
 
 ## Batch 06 • 18 December 2026
 
-The owner narrowed Batch 06 to professional internships, associated credentials and leadership context. Education remains deferred. Review the three entries and privacy-redacted documents before authorizing the next batch. Prepare a dated coding snapshot for Batch 07 only when requested.
+The owner narrowed Batch 06 to professional internships, associated credentials and leadership context. Education remains deferred. Review the three entries and approved original documents before authorizing the next batch. Prepare a dated coding snapshot for Batch 07 only when requested.
 
 ## Batch 05 final • 16 December 2026
 

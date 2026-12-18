@@ -13,7 +13,7 @@ interface ViewerProps {
 export default function CredentialViewer({ organization, credential, onDismiss }: ViewerProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const [expanded, setExpanded] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState(navigator.pdfViewerEnabled === false);
   const title = organization + " — " + credential.kind;
   const Zoom = expanded ? ZoomOut : ZoomIn;
 
@@ -29,22 +29,26 @@ export default function CredentialViewer({ organization, credential, onDismiss }
   }, []);
 
   return (
-    <dialog ref={ref} aria-labelledby="credential-name" aria-describedby="credential-note"
+    <dialog ref={ref} aria-labelledby="credential-name"
       className="credential-dialog" onCancel={event => { event.preventDefault(); onDismiss(); }}>
       <header>
         <h2 className="type-card" id="credential-name">{title}</h2>
         <IconButton aria-label="Close credential" onClick={onDismiss}><X aria-hidden="true" size={20} /></IconButton>
       </header>
       {failed ? (
-        <p role="alert" className="credential-error">Preview unavailable. Try the redacted PDF below.</p>
+        <p role="alert" className="credential-error">Preview unavailable. Open or download the original PDF below.</p>
       ) : (
         <div className="credential-sheet" data-expanded={expanded} tabIndex={0}
           role="region" aria-label="Credential preview">
-          <img src={credential.preview} alt={title + " (privacy-redacted copy)"} onError={() => setFailed(true)} />
+          <object type="application/pdf" title={title} data={credential.pdf + "#toolbar=0&view=Fit"}
+            style={{ aspectRatio: credential.aspectRatio }} onErrorCapture={() => setFailed(true)}>
+            <p className="credential-error">Open the PDF below to view this credential.</p>
+          </object>
         </div>
       )}
       <footer>
-        <p className="meta" id="credential-note">Privacy-redacted copy</p>
+        <a className="inline-action" aria-label="Open PDF in new tab" href={credential.pdf} target="_blank"
+          rel="noopener noreferrer">Open PDF</a>
         {!failed && <IconButton variant="secondary" aria-label={expanded ? "Fit to window" : "Zoom in"}
           onClick={() => setExpanded(value => !value)}><Zoom size={19} aria-hidden="true" /></IconButton>}
         <a href={credential.pdf} download className="btn btn-primary"><Download size={17} aria-hidden="true" />Download PDF</a>

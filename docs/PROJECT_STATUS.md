@@ -2,7 +2,7 @@
 
 ## Batch 06 • 18 December 2026
 
-Batch 06 implemented locally on feat/phase-06-professional-experience from approved 06ef012. Three professional internships, four redacted credentials and Experience navigation are ready for review. See [the implementation report](reports/BATCH_06_PROFESSIONAL_EXPERIENCE_REPORT.md). Education and additional internships remain outside this release. No push, merge, deployment or Batch 07 work.
+Batch 06 implemented locally on feat/phase-06-professional-experience from approved 06ef012. Three professional internships, four owner-approved original PDF credentials and Experience navigation are ready for review. See [the implementation report](reports/BATCH_06_PROFESSIONAL_EXPERIENCE_REPORT.md). Education and additional internships remain outside this release. No push, merge, deployment or Batch 07 work.
 
 ## Batch 05 final • 16 December 2026
 

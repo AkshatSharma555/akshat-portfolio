@@ -1,5 +1,9 @@
 # Verification history
 
+## Batch 06 credential correction • 18 December 2026
+
+Following the credential correction, typecheck, lint, all 54 regression tests, production build, both npm audits and Git whitespace checks exited 0. An initial failed-preview test caught a non-bubbling PDF error and the revised capture handler passed the rerun. Chrome verified all four native previews, zoom, fit, Escape, focus return and PDF downloads. Downloaded files, staged files and production files matched the retained originals. Browsers without inline PDF support can open the original separately or download it. No deployment.
+
 ## Batch 06 • 18 December 2026
 
 The 47-test baseline passed on 06ef012. Final typecheck, lint, 54 tests, production build, both audits and whitespace checks exited 0. Chrome covered eight widths in both themes, including real native dialog behavior, emulated touch and all four downloads. See [the Batch 06 evidence](reports/BATCH_06_PROFESSIONAL_EXPERIENCE_REPORT.md) for timings, privacy review, intermediate failures and remaining limits.

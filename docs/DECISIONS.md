@@ -4,7 +4,7 @@
 
 - Use the owner-confirmed SIES dates of July 2025 through January 2026. Distinguish the formal MUQuestionPapers role from Project Lead responsibilities.
 - Use responsive vertical tabs at all sizes to keep every organization discoverable. Only the active panel mounts content.
-- Preserve original credentials privately and expose only reviewed, hash-pinned derivatives. Use an image for predictable in-page zoom and a redacted PDF for download. No embedded PDF dependency or document requests on initial render.
+- Batch 06 correction supersedes the redaction requirement for the four explicitly approved original PDFs only. Keep every document intact and its hash pinned. Keep third-party names out of written experience descriptions.
 
 ## Batch 05 final • 16 December 2026
 

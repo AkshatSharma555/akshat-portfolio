@@ -594,7 +594,7 @@ it("opens the newest of exactly three approved internships and separates leaders
   expect(panel.getByText(/Led three divisions/)).toBeTruthy();
   expect(panel.getByText("Emerging Leadership Excellence Intern Award")).toBeTruthy();
   expect(panel.getByRole("link").getAttribute("href")).toBe("https://www.linkedin.com/company/muquestionpapers/");
-  expect(document.querySelector('img[src*="/credentials/"]')).toBeNull();
+  expect(document.querySelector('object[data*="/credentials/"]')).toBeNull();
   expect(experience.queryByText(/700\+|9\.575|Download Resume|Explore My Work|Microsoft|Edunet|AICTE/i)).toBeNull();
 });
 
@@ -647,7 +647,7 @@ function mockNativeDialog() {
   });
 }
 
-it("pairs each credential with its redacted preview and PDF and restores focus after dismissal", async () => {
+it("pairs each credential with its original PDF for preview, opening and download and restores focus after dismissal", async () => {
   mockNativeDialog();
   app();
   const user = userEvent.setup();
@@ -663,10 +663,16 @@ it("pairs each credential with its redacted preview and PDF and restores focus a
     const viewer = within(dialog);
     const close = viewer.getByRole("button", { name: "Close credential" });
     expect(document.activeElement).toBe(close);
-    expect(viewer.getByRole("img").getAttribute("src")).toBe("/credentials/" + file + "-redacted.jpg");
+    const path = "/credentials/" + file + ".pdf";
+    const preview = dialog.querySelector("object")!;
+    expect(preview.type).toBe("application/pdf");
+    expect(new URL(preview.data).pathname).toBe(path);
+    const open = viewer.getByRole("link", { name: "Open PDF in new tab" });
+    expect(open.getAttribute("href")).toBe(path);
+    expect(open.getAttribute("rel")).toBe("noopener noreferrer");
     const pdf = viewer.getByRole("link", { name: "Download PDF" });
     expect(pdf.hasAttribute("download")).toBe(true);
-    expect(pdf.getAttribute("href")).toBe("/credentials/" + file + "-redacted.pdf");
+    expect(pdf.getAttribute("href")).toBe(path);
     await user.click(viewer.getByRole("button", { name: "Zoom in" }));
     expect(viewer.getByRole("region").getAttribute("data-expanded")).toBe("true");
     await user.click(viewer.getByRole("button", { name: "Fit to window" }));
@@ -682,10 +688,10 @@ it("retains the safe PDF fallback if a credential preview fails", async () => {
   app();
   await userEvent.click(screen.getByRole("button", { name: "View Certificate" }));
   const viewer = within(await screen.findByRole("dialog"));
-  fireEvent.error(viewer.getByRole("img"));
+  fireEvent.error(document.querySelector("dialog object")!);
   expect(viewer.getByRole("alert").textContent).toContain("Preview unavailable");
   expect(viewer.queryByRole("button", { name: "Zoom in" })).toBeNull();
-  expect(viewer.getByRole("link").getAttribute("href")).toBe("/credentials/muquestionpapers-redacted.pdf");
+  expect(viewer.getByRole("link", { name: "Download PDF" }).getAttribute("href")).toBe("/credentials/muquestionpapers.pdf");
 });
 
 it.each(["/projects", "/projects/engiverse"])("returns from %s to Experience with theme and pause preserved", async path => {

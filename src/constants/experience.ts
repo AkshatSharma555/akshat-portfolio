@@ -1,7 +1,7 @@
 export interface Credential {
   kind: "Certificate" | "Award" | "Appreciation";
-  preview: string;
   pdf: string;
+  aspectRatio: number;
 }
 
 export interface Internship {
@@ -23,12 +23,11 @@ export interface Internship {
   credentials: Credential[];
 }
 
-// Only include complete pairs of reviewed files present at startup or build.
+// Only include approved original PDFs present at startup or build.
 const available: string[] = import.meta.env.CREDENTIALS;
-function credential(key: string, kind: Credential["kind"] = "Certificate"): Credential[] {
+function credential(key: string, aspectRatio: number, kind: Credential["kind"] = "Certificate"): Credential[] {
   if (!available.includes(key)) return [];
-  const base = import.meta.env.BASE_URL + "credentials/" + key + "-redacted";
-  return [{ kind, preview: base + ".jpg", pdf: base + ".pdf" }];
+  return [{ kind, aspectRatio, pdf: import.meta.env.BASE_URL + "credentials/" + key + ".pdf" }];
 }
 
 export const experienceHeader = {
@@ -61,7 +60,7 @@ export const internships: Internship[] = [
     ],
     technologies: ["Python", "MERN Stack", "Generative AI", "GitHub", "Vercel", "Render", "Cloudflare"],
     recognition: "Emerging Leadership Excellence Intern Award",
-    credentials: [...credential("muquestionpapers"), ...credential("muquestionpapers-award", "Award")],
+    credentials: [...credential("muquestionpapers", 792 / 612), ...credential("muquestionpapers-award", 842.25 / 595.5, "Award")],
   },
   {
     id: "sies",
@@ -81,7 +80,7 @@ export const internships: Internship[] = [
       "Established reusable component patterns to make the portal easier to maintain and extend.",
     ],
     technologies: ["React.js", "Tailwind CSS", "REST APIs", "Figma", "Responsive Web Design"],
-    credentials: credential("sies"),
+    credentials: credential("sies", 842 / 595),
   },
   {
     id: "nelumbus",
@@ -101,6 +100,6 @@ export const internships: Internship[] = [
       "Contributed to REST API design, modular services and multi-port deployment configuration.",
     ],
     technologies: ["Java", "Spring Boot", "React.js", "Node.js", "MongoDB", "Cohere", "Pinecone"],
-    credentials: credential("nelumbus"),
+    credentials: credential("nelumbus", 596 / 842),
   },
 ];

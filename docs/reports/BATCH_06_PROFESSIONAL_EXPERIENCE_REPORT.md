@@ -1,5 +1,15 @@
 # Batch 06 • Professional experience and internship credentials
 
+## Credential correction after 9d63c33
+
+The owner approved public use of the exact four original PDFs, including all text, signatures and stamps. This supersedes the earlier redaction decision only for those documents. The viewer, new-tab link and download share one URL per credential. All written experience descriptions remain unchanged. The hash allowlist now covers the originals. Eight derivative files were removed.
+
+Following the credential correction, typecheck, lint, all 54 regression tests, production build, both npm audits and Git whitespace checks exited 0. An initial failed-preview test caught a non-bubbling PDF error and the revised capture handler passed the rerun. Chrome verified all four native previews, zoom, fit, Escape, focus return and PDF downloads. Downloaded files, staged files and production files matched the retained originals. Browsers without inline PDF support can open the original separately or download it. No deployment.
+
+## Historical delivery at 9d63c33
+
+The measurements, screenshots and derivative policy below describe the original checkpoint before the owner approved this correction. See [the current credential manifest](../CREDENTIAL_ASSET_MANIFEST.md).
+
 18 December 2026 • Local branch feat/phase-06-professional-experience from approved 06ef012 on feat/phase-05-complete-project-experience. The only initial changes were four owner-supplied untracked PDFs.
 
 ## Scope and design

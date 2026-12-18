@@ -25,13 +25,11 @@ for (const entry of readdirSync(publicDir, { recursive: true, withFileTypes: tru
   if (path === resume || !(/^(documents|credentials)\//i.test(path) || /\.pdf$/i.test(path))) continue
   const expected = approvedCredentials[path]
   if (!expected || createHash('sha256').update(readFileSync(new URL(path, publicDir))).digest('hex') !== expected) {
-    throw new Error('Unreviewed public document. Keep originals outside public and review redacted derivatives.')
+    throw new Error('Unreviewed public document. Verify owner approval and the file hash before serving it.')
   }
   verified.add(path)
 }
-const credentials = [...verified]
-  .filter(path => path.endsWith('-redacted.pdf') && verified.has(path.replace(/\.pdf$/, '.jpg')))
-  .map(path => path.slice('credentials/'.length, -'-redacted.pdf'.length))
+const credentials = [...verified].map(path => path.slice('credentials/'.length, -'.pdf'.length))
 
 // Discover approved image filenames at server startup and production build.
 const imageDir = new URL('./public/images/projects/', import.meta.url)

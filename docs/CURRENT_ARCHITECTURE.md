@@ -2,7 +2,7 @@
 
 ## Batch 06 • 18 December 2026
 
-App mounts Experience after Projects. The shared navigation config includes #experience. The end-of-page active link follows the last published item. The catalog in src/constants/experience.ts selects complete credentials using Vite’s CREDENTIALS definition. The build reads credential-hashes.json to verify public assets independently of the public content. See [media controls](CREDENTIAL_ASSET_MANIFEST.md). The selected entry loads CredentialViewer and its CSS only when requested. A native modal uses a matching image preview and a separate same-origin download, avoiding PDF embed limitations on mobile.
+App mounts Experience after Projects. The shared navigation config includes #experience. The end-of-page active link follows the last published item. The catalog in src/constants/experience.ts selects complete credentials using Vite’s CREDENTIALS definition. The build reads credential-hashes.json to verify public assets independently of the public content. See [media controls](CREDENTIAL_ASSET_MANIFEST.md). The selected entry loads CredentialViewer and its CSS only when requested. The native modal embeds the same owner-approved PDF used by its open and download links. A separate tab or download is available without an inline viewer.
 
 ## Batch 05 final • 16 December 2026
 
