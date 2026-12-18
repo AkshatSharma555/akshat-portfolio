@@ -8,6 +8,7 @@ import { TechStackMarquee } from "./components/ui/TechStackMarquee";
 import { About } from "./components/sections/About";
 import { Skills } from "./components/sections/Skills";
 import { Services } from "./components/sections/Services";
+import { Experience } from "./components/sections/Experience";
 import { Projects } from "./components/sections/Projects";
 import { useTheme } from "./hooks/useTheme";
 
@@ -51,6 +52,7 @@ const App = () => {
                 <Skills />
                 <Services />
                 <Projects />
+                <Experience />
               </>
             ) : <ProjectPages path={page.path} key={page.path} />}
             <PagePosition page={page} />

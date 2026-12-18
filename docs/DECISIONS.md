@@ -1,5 +1,11 @@
 # Decisions
 
+## Batch 06 • 18 December 2026
+
+- Use the owner-confirmed SIES dates of July 2025 through January 2026. Distinguish the formal MUQuestionPapers role from Project Lead responsibilities.
+- Use responsive vertical tabs at all sizes to keep every organization discoverable. Only the active panel mounts content.
+- Preserve original credentials privately and expose only reviewed, hash-pinned derivatives. Use an image for predictable in-page zoom and a redacted PDF for download. No embedded PDF dependency or document requests on initial render.
+
 ## Batch 05 final • 16 December 2026
 
 - Keep the verified 05A data and replace only the rejected project layout. Home supports scanning, /projects supports search, and details carry the engineering evidence.

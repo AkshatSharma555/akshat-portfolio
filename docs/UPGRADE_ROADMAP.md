@@ -1,5 +1,9 @@
 # Issue register and delivery order
 
+## Batch 06 • 18 December 2026
+
+The owner narrowed Batch 06 to professional internships, associated credentials and leadership context. Education remains deferred. Review the three entries and privacy-redacted documents before authorizing the next batch. Prepare a dated coding snapshot for Batch 07 only when requested.
+
 ## Batch 05 final • 16 December 2026
 
 The final project batch supersedes the separate 05B and 05C plans. It delivers the compact carousel, shared cards, gallery, detail routes, link rechecks and media discovery. Add owner-approved media using the [manifest](PROJECT_IMAGE_MANIFEST.md) when available. Verify deep links on an authorized Vercel preview before release. Batch 06 remains gated on owner approval and verified experience, education and leadership information.

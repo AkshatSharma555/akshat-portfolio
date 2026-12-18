@@ -1,5 +1,9 @@
 # Verification history
 
+## Batch 06 • 18 December 2026
+
+The 47-test baseline passed on 06ef012. Final typecheck, lint, 54 tests, production build, both audits and whitespace checks exited 0. Chrome covered eight widths in both themes, including real native dialog behavior, emulated touch and all four downloads. See [the Batch 06 evidence](reports/BATCH_06_PROFESSIONAL_EXPERIENCE_REPORT.md) for timings, privacy review, intermediate failures and remaining limits.
+
 ## Batch 05 final • 16 December 2026
 
 From 820dc2b, all 33 tests passed. The final 47 tests, TypeScript, ESLint, production build, both audits and whitespace checks exited 0 after addressing the newly reported transitive semver advisory. See [the final report](reports/BATCH_05_FINAL_PROJECT_EXPERIENCE_REPORT.md) for commands, intermediate issues, Chrome measurements and coverage.

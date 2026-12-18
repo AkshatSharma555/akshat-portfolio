@@ -2,6 +2,8 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { InternshipDetails } from "./components/sections/Experience";
+import { internships } from "./constants/experience";
 import App from "./App";
 import { ThemeProvider } from "./hooks/ThemeProvider";
 import { ResumeLink } from "./components/ui/HeroButtons";
@@ -88,7 +90,7 @@ it("provides unique targets for all published navigation links", () => {
   app();
   const links = within(screen.getByRole("navigation")).getAllByRole("link");
   const fragments = links.filter(link => link.getAttribute("href")?.startsWith("#"));
-  expect(fragments.map(link => link.getAttribute("href"))).toEqual(["#home", "#about", "#skills", "#services", "#projects"]);
+  expect(fragments.map(link => link.getAttribute("href"))).toEqual(["#home", "#about", "#skills", "#services", "#projects", "#experience"]);
   for (const link of fragments) {
     expect(document.querySelectorAll(link.getAttribute("href") ?? "")).toHaveLength(1);
   }
@@ -275,14 +277,14 @@ it("keeps heading semantics with and without supporting content", () => {
   expect(screen.getByText("Work")).toBeTruthy();
 });
 
-it("makes the skip link the first keyboard destination and exposes four section headings", async () => {
+it("makes the skip link the first keyboard destination and exposes five section headings", async () => {
   app();
   const user = userEvent.setup();
   await user.tab();
   const skip = screen.getByRole("link", { name: "Skip to content" });
   expect(document.activeElement).toBe(skip);
   expect(skip.getAttribute("href")).toBe("#" + screen.getByRole("main").id);
-  expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(4);
+  expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(5);
 });
 
 it("renders static, immediately readable content for reduced motion", () => {
@@ -294,6 +296,7 @@ it("renders static, immediately readable content for reduced motion", () => {
   expect(document.querySelector("canvas, .stack-track, .global-spotlight")).toBeNull();
   expect(screen.getByText("Software Engineer & AI Builder")).toBeTruthy();
   expect(screen.queryByRole("button", { name: "Pause animations" })).toBeNull();
+  expect(screen.getByRole("tabpanel", { name: /MUQuestionPapers/ })).toBeTruthy();
   for (const title of screen.getAllByRole("heading")) {
     expect(title.closest('[style*="opacity: 0"]')).toBeNull();
   }
@@ -409,9 +412,9 @@ it("distinguishes learning interests from the four ordered engineering stages", 
 it("publishes numbered sections in navigation order with unique IDs", () => {
   app();
   const sections = Array.from(document.querySelectorAll("main > section"));
-  expect(sections.map(section => section.id)).toEqual(["home", "about", "skills", "services", "projects"]);
+  expect(sections.map(section => section.id)).toEqual(["home", "about", "skills", "services", "projects", "experience"]);
   expect(sections.slice(1).map(section => section.querySelector("header p")?.textContent?.replace(/\s/g, ""))).toEqual([
-    "01—BEHINDTHECODE", "02—TECHNICALARSENAL", "03—WHATIDO", "04—FEATUREDWORK",
+    "01—BEHINDTHECODE", "02—TECHNICALARSENAL", "03—WHATIDO", "04—FEATUREDWORK", "05—PROFESSIONALEXPERIENCE",
   ]);
   const ids = Array.from(document.querySelectorAll("[id]"), node => node.id);
   expect(new Set(ids).size).toBe(ids.length);
@@ -573,4 +576,130 @@ it("offers a working gallery escape for unknown project addresses", async () => 
   expect(document.title).toContain("Page not found");
   await userEvent.click(screen.getByRole("link", { name: "Browse projects" }));
   expect(screen.getByRole("searchbox")).toBeTruthy();
+});
+
+it("opens the newest of exactly three approved internships and separates leadership from the role", () => {
+  app();
+  const experience = within(document.getElementById("experience")!);
+  const tabs = experience.getAllByRole("tab");
+  expect(tabs.map(tab => tab.querySelector("strong")!.textContent)).toEqual([
+    "MUQuestionPapers.com", "SIES Graduate School of Technology", "Nelumbus Technologies LLP",
+  ]);
+  expect(experience.getByRole("tab", { selected: true })).toBe(tabs[0]);
+  const panel = within(experience.getByRole("tabpanel"));
+  expect(panel.getByRole("heading").textContent).toBe("DevOps & Automation Engineer Intern");
+  expect(panel.getByText("Project Lead")).toBeTruthy();
+  expect(panel.getByText("March 2026 – July 2026")).toBeTruthy();
+  expect(panel.getByText("120 days")).toBeTruthy();
+  expect(panel.getByText(/Led three divisions/)).toBeTruthy();
+  expect(panel.getByText("Emerging Leadership Excellence Intern Award")).toBeTruthy();
+  expect(panel.getByRole("link").getAttribute("href")).toBe("https://www.linkedin.com/company/muquestionpapers/");
+  expect(document.querySelector('img[src*="/credentials/"]')).toBeNull();
+  expect(experience.queryByText(/700\+|9\.575|Download Resume|Explore My Work|Microsoft|Edunet|AICTE/i)).toBeNull();
+});
+
+it("switches work context with roving keyboard focus and wraps across both ends", async () => {
+  app();
+  const user = userEvent.setup();
+  const list = within(screen.getByRole("tablist", { name: "Internships" }));
+  const tabs = list.getAllByRole("tab");
+  tabs[0].focus();
+  await user.keyboard("{ArrowDown}");
+  expect(document.activeElement).toBe(tabs[1]);
+  expect(list.getByRole("tab", { selected: true })).toBe(tabs[1]);
+  let panel = within(document.getElementById("panel-sies")!);
+  expect(panel.getByText("July 2025 – January 2026")).toBeTruthy();
+  expect(panel.getByText("Institutional Alumni Portal")).toBeTruthy();
+  expect(panel.getByRole("heading").textContent).toBe("Frontend Web Developer Intern");
+  expect(panel.queryByRole("button", { name: "View Award" })).toBeNull();
+  expect(panel.queryByText(/Excellence/)).toBeNull();
+  await user.keyboard("{End}");
+  panel = within(document.getElementById("panel-nelumbus")!);
+  expect(panel.getByText("June 2025 – July 2025")).toBeTruthy();
+  expect(panel.getByRole("heading").textContent).toBe("Java Developer Intern");
+  expect(panel.getByText("DocAI — AI-Powered Document Interaction Platform")).toBeTruthy();
+  expect(panel.getByText(/Cohere Embed v3/)).toBeTruthy();
+  expect(panel.queryByRole("link")).toBeNull();
+  expect(panel.queryByRole("button", { name: /Appreciation/ })).toBeNull();
+  await user.keyboard("{ArrowDown}");
+  expect(document.activeElement).toBe(tabs[0]);
+  await user.keyboard("{ArrowUp}");
+  expect(document.activeElement).toBe(tabs[2]);
+  await user.keyboard("{Home}");
+  expect(document.activeElement).toBe(tabs[0]);
+});
+
+it("keeps work details accessible without any credential or recognition", () => {
+  render(<InternshipDetails entry={{ ...internships[0], credentials: [], recognition: undefined }} />);
+  expect(screen.getByText("Project Lead")).toBeTruthy();
+  expect(screen.queryByRole("button")).toBeNull();
+  expect(screen.queryByText(/Excellence/)).toBeNull();
+});
+
+function mockNativeDialog() {
+  // jsdom has no top layer. Browser QA exercises actual showModal and Escape.
+  const proto = HTMLDialogElement.prototype;
+  if (!proto.showModal) Object.defineProperty(proto, "showModal", {
+    configurable: true, value(this: HTMLDialogElement) { this.open = true; },
+  });
+  if (!proto.close) Object.defineProperty(proto, "close", {
+    configurable: true, value(this: HTMLDialogElement) { this.open = false; },
+  });
+}
+
+it("pairs each credential with its redacted preview and PDF and restores focus after dismissal", async () => {
+  mockNativeDialog();
+  app();
+  const user = userEvent.setup();
+  const tabs = within(screen.getByRole("tablist", { name: "Internships" })).getAllByRole("tab");
+  for (const [index, kind, file] of [
+    [0, "Certificate", "muquestionpapers"], [0, "Award", "muquestionpapers-award"],
+    [1, "Certificate", "sies"], [2, "Certificate", "nelumbus"],
+  ] as const) {
+    await user.click(tabs[index]);
+    const action = screen.getByRole("button", { name: "View " + kind });
+    await user.click(action);
+    const dialog = await screen.findByRole("dialog");
+    const viewer = within(dialog);
+    const close = viewer.getByRole("button", { name: "Close credential" });
+    expect(document.activeElement).toBe(close);
+    expect(viewer.getByRole("img").getAttribute("src")).toBe("/credentials/" + file + "-redacted.jpg");
+    const pdf = viewer.getByRole("link", { name: "Download PDF" });
+    expect(pdf.hasAttribute("download")).toBe(true);
+    expect(pdf.getAttribute("href")).toBe("/credentials/" + file + "-redacted.pdf");
+    await user.click(viewer.getByRole("button", { name: "Zoom in" }));
+    expect(viewer.getByRole("region").getAttribute("data-expanded")).toBe("true");
+    await user.click(viewer.getByRole("button", { name: "Fit to window" }));
+    if (kind === "Award") await user.click(close);
+    else fireEvent(dialog, new Event("cancel", { cancelable: true }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(document.activeElement).toBe(action);
+  }
+}, 15000);
+
+it("retains the safe PDF fallback if a credential preview fails", async () => {
+  mockNativeDialog();
+  app();
+  await userEvent.click(screen.getByRole("button", { name: "View Certificate" }));
+  const viewer = within(await screen.findByRole("dialog"));
+  fireEvent.error(viewer.getByRole("img"));
+  expect(viewer.getByRole("alert").textContent).toContain("Preview unavailable");
+  expect(viewer.queryByRole("button", { name: "Zoom in" })).toBeNull();
+  expect(viewer.getByRole("link").getAttribute("href")).toBe("/credentials/muquestionpapers-redacted.pdf");
+});
+
+it.each(["/projects", "/projects/engiverse"])("returns from %s to Experience with theme and pause preserved", async path => {
+  history.replaceState(null, "", path);
+  app();
+  await screen.findByRole("heading", { level: 1 });
+  await userEvent.click(themeButton());
+  await userEvent.click(screen.getByRole("button", { name: "Pause animations" }));
+  const link = screen.getByRole("link", { name: "Experience" });
+  expect(link.getAttribute("href")).toBe("/#experience");
+  await userEvent.click(link);
+  expect(location.pathname + location.hash).toBe("/#experience");
+  expect(document.activeElement).toBe(document.getElementById("experience"));
+  expect(rootTheme().contains("dark")).toBe(false);
+  expect(screen.getByRole("button", { name: "Resume animations" })).toBeTruthy();
+  expect(screen.getByRole("tabpanel", { name: /MUQuestionPapers/ })).toBeTruthy();
 });

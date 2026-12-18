@@ -1,5 +1,9 @@
 # Content and assets
 
+## Batch 06 • 18 December 2026
+
+Three completed internships appear in the [experience catalog](EXPERIENCE_CATALOG.md). The SIES end date was confirmed as January 2026. Four [privacy-reviewed credentials](CREDENTIAL_ASSET_MANIFEST.md) cover completion and the leadership award. No separate Nelumbus appreciation document was found.
+
 ## Batch 05A • 15 December 2026
 
 The current [project catalog](PROJECT_CATALOG.md) supersedes earlier project tables. Atlas replaces MCA Analyzer publicly. Preserve the former Smart India Hackathon context in [research notes](PROJECT_RESEARCH.md). The revised AI News award is owner-supplied. The collection has two supplied screenshots, eight pending files and sixteen working link destinations at HTTP level. No extra hero metrics or CTAs.

@@ -1,5 +1,9 @@
 # Content architecture
 
+## Batch 06 • 18 December 2026
+
+Experience owns professional responsibilities, dates, project context and internship credentials. Keep the Alumni Portal and DocAI within this context. Show the leadership award briefly on its associated internship. Avoid reusing the narrative in a future awards section. Do not duplicate the profile, metrics, services, skills list or resume CTA. See [the experience catalog](EXPERIENCE_CATALOG.md).
+
 Each public fact has one primary home. Keep the approved value in a typed content module, then let the owning section select it. Use stable IDs for references. Views own icons, formatting, emphasis and responsive behavior. A future CMS should supply the same records, subject to approval before publication.
 
 ## Ownership matrix

@@ -43,3 +43,10 @@ blob-report/
 *.tsbuildinfo
 *.tmp
 .tmp/
+
+# Keep private originals out of version control. Vite also checks document hashes.
+/public/documents/*
+!/public/documents/Akshat-Sharma-Resume.pdf
+/public/credentials/*
+!/public/credentials/*-redacted.jpg
+!/public/credentials/*-redacted.pdf

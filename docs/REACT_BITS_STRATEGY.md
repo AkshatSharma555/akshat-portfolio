@@ -1,5 +1,9 @@
 # React Bits integration
 
+## Batch 06 • 18 December 2026
+
+Experience reuses DotGrid, PillNav and the shared SectionHeading reveal. CSS handles selected borders and a small 4px detail entrance. Pause or reduced motion suppresses this entrance and the selector transition. No new pointer effects, continuous motion, packages or upstream code. The native credential viewer opens without a reveal delay.
+
 ## Batch 05 final • 16 December 2026
 
 Keep the page DotGrid and shared SectionHeading reveal. Use CSS for subtle fine-pointer image zoom and movement of the Atlas diagram. Native scroll snap owns carousel movement. Arrow actions request instant scrolling during pause or reduced motion. There is no autoplay, clone track, extra animation loop, new component import or license change. Skip tilt, glare and additional spotlights to keep small text and screenshots stable.

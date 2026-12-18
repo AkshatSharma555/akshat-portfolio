@@ -1,5 +1,9 @@
 # Feature inventory
 
+## Batch 06 • 18 December 2026
+
+Experience follows Projects on the homepage. A stacked vertical tab list selects one of three roles. Each has a certificate, and MUQuestionPapers.com has a leadership award. Preview, zoom, fit, PDF download, close, Escape and focus return are available. Navbar links also return to this section from the gallery and project details.
+
 ## Batch 05 final • 16 December 2026
 
 The homepage has one ten-card carousel with arrows, swipe, trackpad, keyboard control and position feedback. View All Projects opens a responsive searchable gallery with category selection, reset and empty state. Each approved slug has a case study with adjacent-project links. Missing media, invalid links and unknown pages have explicit handling. The 05A editorial treatment below is historical.

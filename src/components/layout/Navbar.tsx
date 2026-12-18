@@ -18,7 +18,7 @@ function useActiveSection(home: boolean) {
     const update = () => {
       const index = targets.findLastIndex(node => node && node.getBoundingClientRect().top <= 120);
       const atEnd = window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
-      setActive(atEnd ? "#projects" : navLinks[index]?.href ?? "");
+      setActive(atEnd ? navLinks[navLinks.length - 1].href : navLinks[index]?.href ?? "");
     };
     update();
     window.addEventListener("scroll", update, { passive: true });

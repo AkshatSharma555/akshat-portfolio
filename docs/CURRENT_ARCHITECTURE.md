@@ -1,5 +1,9 @@
 # Current architecture
 
+## Batch 06 • 18 December 2026
+
+App mounts Experience after Projects. The shared navigation config includes #experience. The end-of-page active link follows the last published item. The catalog in src/constants/experience.ts selects complete credentials using Vite’s CREDENTIALS definition. The build reads credential-hashes.json to verify public assets independently of the public content. See [media controls](CREDENTIAL_ASSET_MANIFEST.md). The selected entry loads CredentialViewer and its CSS only when requested. A native modal uses a matching image preview and a separate same-origin download, avoiding PDF embed limitations on mobile.
+
 ## Batch 05 final • 16 December 2026
 
 The public catalog feeds a single horizontal Projects row, a lazy /projects grid and one ProjectDetail template at /projects/:slug. App retains the theme provider, motion state, navigation and DotGrid across route changes. usePage handles same-origin path changes and popstate. PagePosition runs after Suspense resolves to restore scroll, track position and focus. Within a page, anchors, downloads and modified clicks use browser behavior. Gallery filters use q and category in the current URL. The page module sets and restores document titles.

@@ -1,5 +1,9 @@
 # Portfolio design system
 
+## Batch 06 • 18 December 2026
+
+Experience uses the shared heading and shell. A 1 to 2.05 grid puts a vertical selector beside the visible panel. At 920px and below the tabs stack above the panel. Neutral initials, a filled monogram, accent border and chevron identify selection. Retain full names, dates, wrapped contributions and tags. Use roving focus with Up, Down, Home and End. Keep dialog controls at least 44px and preserve document proportions, zoom scrolling and a visible download fallback.
+
 ## Batch 05 final • 16 December 2026
 
 Use one ProjectCard with h3 on home and h2 in the gallery. Keep 16:9 media, readable untruncated copy, compact tags and bottom-aligned actions. The electric-blue outline, diagram, status and distinction identify Atlas within the same footprint. Match gallery columns to visible carousel cards at 1 below 640px, 2 from 640px, 3 from 1024px and 4 from 1280px. Use a single grid row with auto-flow columns on home and a wrapping grid only on /projects. Provide keyboard access, labeled actions, visible focus and a measured progress bar. The 05A banner, pair and list are retired.

@@ -4,7 +4,7 @@ export const navLinks = [
   { label: "Skills", href: "#skills" },
   { label: "Services", href: "#services" },
   { label: "Projects", href: "#projects" },
-  { label: "Experience", href: "#experience", planned: true },
+  { label: "Experience", href: "#experience" },
   { label: "Achievements", href: "#achievements", planned: true },
   { label: "Contact", href: "#contact", planned: true },
 ].filter(link => !link.planned);

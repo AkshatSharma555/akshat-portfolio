@@ -1,5 +1,9 @@
 # Project status
 
+## Batch 06 • 18 December 2026
+
+Batch 06 implemented locally on feat/phase-06-professional-experience from approved 06ef012. Three professional internships, four redacted credentials and Experience navigation are ready for review. See [the implementation report](reports/BATCH_06_PROFESSIONAL_EXPERIENCE_REPORT.md). Education and additional internships remain outside this release. No push, merge, deployment or Batch 07 work.
+
 ## Batch 05 final • 16 December 2026
 
 Local Batch 05 engineering checkpoint on feat/phase-05-complete-project-experience from 820dc2b. The carousel replaces the rejected 05A layout. Gallery and ten detail routes are implemented. See [delivery and evidence](reports/BATCH_05_FINAL_PROJECT_EXPERIENCE_REPORT.md). Await owner review. Eight WebP files and an optional replacement MERN demonstration are outstanding. No push, merge, deployment or Batch 06 work.

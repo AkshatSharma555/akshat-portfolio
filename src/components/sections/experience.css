@@ -1,0 +1,113 @@
+#experience { padding-block: clamp(2.75rem, 4vw, 4rem); }
+#experience .type-section { font-size: min(var(--type-section), 2.625rem); margin-top: .65rem; }
+#experience .description { margin-top: .5rem; }
+.intern-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.05fr);
+  gap: clamp(1.25rem, 2.2vw, 2rem);
+  align-items: start;
+  margin-top: 1.65rem;
+}
+.intern-tabs { display: grid; gap: .55rem; }
+.intern-tabs button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  place-items: center start;
+  gap: .85rem;
+  text-align: left;
+  padding: 1.15rem 1rem;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border);
+  color: var(--muted-foreground);
+  background: var(--glass);
+}
+.intern-tabs button[aria-selected="true"] {
+  background: var(--accent-subtle);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.intern-mark {
+  width: 2.75rem;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-control);
+  background: var(--muted);
+  color: var(--secondary);
+  font-size: .875rem;
+  font-weight: 700;
+  letter-spacing: -.04em;
+}
+[aria-selected="true"] .intern-mark { background: var(--action); color: var(--on-action); }
+.intern-label { display: grid; gap: .25rem; font-size: var(--type-meta); line-height: 1.4; overflow-wrap: anywhere; }
+.intern-label strong { color: var(--foreground); font-size: 1rem; line-height: 1.3; letter-spacing: -.018em; }
+.intern-label span:first-of-type { color: var(--secondary); }
+.intern-panel { min-width: 0; padding: clamp(1.25rem, 2vw, 2rem); }
+.intern-detail { font-size: var(--type-support); line-height: 1.5; color: var(--secondary); }
+.intern-organization, .intern-meta, .intern-tools, .intern-actions {
+  display: flex;
+  align-items: center;
+  gap: .5rem 1rem;
+  flex-wrap: wrap;
+}
+.intern-organization {
+  justify-content: space-between;
+  color: var(--accent-ink);
+  font-size: .9rem;
+  font-weight: 600;
+}
+.intern-organization a, .intern-status, .intern-meta span, .intern-award {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+}
+.intern-organization a { min-height: 32px; margin-block: -.25rem; }
+.intern-organization a:hover { text-decoration: underline; text-underline-offset: .25rem; }
+.intern-status { color: var(--success); font-size: var(--type-meta); gap: .25rem; }
+.intern-detail h3 { font-size: clamp(1.35rem, 2vw, 1.75rem); margin-top: .5rem; }
+.intern-context { font-weight: 600; margin-top: .2rem; }
+.intern-meta { margin-top: .65rem; }
+.intern-summary { margin-block: 1rem .8rem; color: var(--foreground); }
+.intern-work { display: grid; gap: .45rem; padding-left: 1.1rem; list-style: disc; }
+.intern-work li { padding-left: .2rem; }
+.intern-work li::marker { color: var(--accent); }
+.intern-tools { margin-top: 1.1rem; gap: .4rem; }
+.intern-tools li { padding-inline: .65rem; }
+.intern-award { margin-top: 1rem; font-size: .875rem; color: var(--accent-ink); font-weight: 600; }
+.intern-award svg { flex-shrink: 0; }
+.intern-actions { border-top: 1px solid var(--border); padding-top: 1rem; margin-top: 1rem; gap: .65rem; }
+.intern-actions .btn { font-size: .875rem; }
+@media (hover: hover) and (pointer: fine) {
+  .intern-tabs button[aria-selected="false"]:hover { background: var(--surface); border-color: var(--border-strong); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-paused="false"] .intern-tabs button {
+    transition: background-color var(--fast), border-color var(--fast);
+  }
+  [data-paused="false"] .intern-detail { animation: experience-in var(--normal) var(--ease); }
+}
+@keyframes experience-in { from { opacity: .75; transform: translateY(4px); } }
+/* Keep the selector anchored when a shorter entry reaches the end of the page. */
+@media (min-width: 921px) {
+  #experience { min-height: min(52rem, 100svh - var(--offset)); }
+}
+@media (max-width: 1120px) {
+  .intern-tabs button { padding: .875rem .75rem; gap: .6rem; }
+  .intern-mark { width: 2.25rem; }
+  .intern-label strong { font-size: .94rem; }
+}
+@media (max-width: 920px) {
+  .intern-layout { grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-top: 1.25rem; }
+  .intern-tabs { gap: .375rem; }
+  .intern-tabs button { padding-block: .65rem; }
+  .intern-label { gap: .125rem; width: 100%; }
+  .intern-tabs button[aria-selected="true"] svg { transform: rotate(90deg); }
+}
+@media (max-width: 540px) {
+  .intern-detail { font-size: .9rem; }
+  .intern-panel { padding: 1rem; }
+  .intern-tabs .intern-label strong { font-size: .9rem; }
+  .intern-organization { font-size: .84rem; }
+  .intern-meta { gap: .4rem .6rem; }
+  .intern-actions .btn { flex: 1; padding-inline: .65rem; font-size: .8125rem; }
+}
